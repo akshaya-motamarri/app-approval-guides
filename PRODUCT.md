@@ -63,6 +63,21 @@ We read official pages for five apps and re-checked the key claims against the l
 | **Later** | Re-check guides on a schedule and report changes | Provider rules change often |
 | **Later** | Developers report their real waiting times | The best source for facts providers don't publish |
 
+**User flow**
+
+```mermaid
+flowchart TD
+  A["Type an app name, or pick a saved guide"] --> B{"Do we have a guide?"}
+  B -->|Yes| F["Read the guide: AI rule, path, steps"]
+  B -->|No| C["AI researches the app, usually 2 to 5 minutes"]
+  C --> D["Code checks each quote against its page"]
+  D -->|Guide ready| F
+  D -->|No guide| E["Honest message with what to try next"]
+  F --> G["Copy to a coding agent"]
+  F --> H["Tick off steps"]
+  F --> I["Share the link"]
+```
+
 ## 6. User stories and acceptance criteria
 
 **Story 1: Decide.** As a developer planning an integration, I want the difficulty, wait and biggest blocker first, so that I can decide whether to support the app.
@@ -151,3 +166,14 @@ Targets are proposals. Nothing has been measured yet.
 - **Corrected:** older Spotify advice requires 250,000 monthly users. Spotify removed that rule in December 2026.
 - **Not verified:** how far Spotify's AI agent rule reaches, Shopify's review time, and the cost of Google's security assessment and DocuSign's partner program.
 - **Not attempted:** we have not registered an OAuth app with any provider. The only live check was reading PostHog's public login settings.
+
+## 12. How we built it
+
+```mermaid
+flowchart LR
+  A["Read the brief"] --> B["Make a sample"] --> C["Research Composio and apps"] --> D["Write this PRD"]
+  D --> E["Build the site, live AI and checker"] --> F["Test real apps"] --> G["Fix what failed"]
+  G --> H["Improve the design"] --> I["Go online"]
+```
+
+Testing changed the product. It led to the AI rule in every guide, the 90 second limit on a silent AI model and the switch between free models.

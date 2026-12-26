@@ -49,7 +49,7 @@ npm run verify          # re-checks every quote in every guide against its live 
 - **Unknown is an answer.** We never fill in a waiting time the provider hasn't published.
 - **Reviewed guides are protected.** AI output can't replace them.
 
-The product thinking is in [PRODUCT.md](PRODUCT.md).
+The product thinking, user flow and build flow are in [PRODUCT.md](PRODUCT.md).
 
 ## Limitations
 
