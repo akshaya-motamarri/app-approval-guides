@@ -1,0 +1,117 @@
+{
+  "outcome": "guide",
+  "slug": "posthog-mcp",
+  "name": "PostHog MCP",
+  "website": "https://posthog.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Easy",
+  "summary": "There is no form to fill in. You put a small file on your own website, and PostHog reads it when a user connects.",
+  "effort": "Under an hour",
+  "wait": "No approval step found",
+  "blocker": {
+    "text": "You need a website you control",
+    "confirmed": true
+  },
+  "managed": "own",
+  "need": "Yes, but there is no manual sign-up. Composio does not offer a shared app, and lists this one as using automatic registration.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Write a small file",
+      "gate": false
+    },
+    {
+      "title": "Put it online",
+      "note": "On your own domain",
+      "gate": false
+    },
+    {
+      "title": "Try it",
+      "note": "Connect your own account",
+      "gate": false
+    },
+    {
+      "title": "Open to everyone",
+      "note": "No review step found",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Write the app description file",
+      "detail": "AI can write it: your app’s name, website and return addresses.",
+      "who": "ai"
+    },
+    {
+      "title": "Put the file on your website",
+      "detail": "Its web address becomes your app’s ID.",
+      "who": "you"
+    },
+    {
+      "title": "Build the connection",
+      "detail": "AI can read PostHog’s published settings and write the code.",
+      "who": "ai"
+    },
+    {
+      "title": "Connect your own account",
+      "detail": "Log in and click Allow to check that it works.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "PostHog rejects your app name",
+      "fix": "The name can’t contain “PostHog”."
+    },
+    {
+      "problem": "A new return address doesn’t work",
+      "fix": "PostHog may still be using a saved copy of your file. Wait for it to refresh."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "tested",
+      "text": "We read PostHog’s public login settings on 26 December 2026. They include an address for automatic registration. We did not register an app.",
+      "url": "https://oauth.posthog.com/.well-known/oauth-authorization-server",
+      "quote": "\"registration_endpoint\"",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "PostHog recommends hosting a file, so “you don’t pre-register”.",
+      "url": "https://posthog.com/docs/api/oauth",
+      "quote": "you don't pre-register your OAuth client with PostHog",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Composio lists its sign-in type as automatic registration.",
+      "url": "https://docs.composio.dev/toolkits/posthog_mcp.md",
+      "quote": "**Auth:** DCR_OAUTH",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "PostHog describes this as a way for AI agents to use its product.",
+      "url": "https://posthog.com/docs/model-context-protocol",
+      "quote": "lets your AI agent use PostHog",
+      "check": "found"
+    },
+    {
+      "kind": "estimate",
+      "text": "Under an hour of work if you already have a website.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether PostHog limits or reviews busy apps later.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "PostHog built this connection for AI agents. We did not find a rule that limits them.",
+  "aiStatus": "allowed"
+}

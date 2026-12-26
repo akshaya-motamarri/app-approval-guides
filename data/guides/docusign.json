@@ -1,0 +1,138 @@
+{
+  "outcome": "guide",
+  "slug": "docusign",
+  "name": "DocuSign",
+  "website": "https://www.docusign.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Medium",
+  "summary": "Testing is free and the review is short. The bigger hurdle is joining the partner program before other companies can use your app.",
+  "effort": "A few days",
+  "wait": "Usually 24–48 hours if reviewed by hand",
+  "blocker": {
+    "text": "Must join the partner program",
+    "confirmed": true
+  },
+  "managed": "own",
+  "need": "Yes. Composio does not offer a shared app for this, so you must provide your own.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Free developer account",
+      "gate": false
+    },
+    {
+      "title": "Works for testing",
+      "note": "In the demo environment",
+      "gate": false
+    },
+    {
+      "title": "Go-Live review",
+      "note": "Some apps pass automatically",
+      "gate": true
+    },
+    {
+      "title": "Open to everyone",
+      "note": "Partner program required",
+      "gate": true
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create a free developer account",
+      "detail": "This gives you a safe demo environment.",
+      "who": "you"
+    },
+    {
+      "title": "Create your app’s key",
+      "detail": "DocuSign calls it an integration key. It can’t be deleted later.",
+      "who": "you"
+    },
+    {
+      "title": "Build and test the connection",
+      "detail": "AI can write the code and avoid checking documents too often.",
+      "who": "ai"
+    },
+    {
+      "title": "Join the partner program",
+      "detail": "Needed when other DocuSign customers will use your app.",
+      "who": "you"
+    },
+    {
+      "title": "Get a production account",
+      "detail": "It must be paid, though partners may qualify for a free one.",
+      "who": "you"
+    },
+    {
+      "title": "Start Go-Live",
+      "detail": "Choose the right app type, because it also affects billing.",
+      "who": "you"
+    },
+    {
+      "title": "Set up production again",
+      "detail": "AI gives you the checklist. Secrets and return addresses are not copied over.",
+      "who": "ai"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Go-Live is declined",
+      "fix": "Download the review log. Checking a document’s status more than once every 15 minutes is one cause."
+    },
+    {
+      "problem": "Login works in demo but not production",
+      "fix": "Add your return address and a new secret in production, then switch to the production login address."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Public integrations must join the DocuSign Partner Program.",
+      "url": "https://developers.docusign.com/platform/go-live/",
+      "quote": "you must join the Docusign Partner Program",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Manual reviews are typically completed within 24–48 hours.",
+      "url": "https://developers.docusign.com/platform/go-live/",
+      "quote": "Manual reviews are typically completed within 24–48 hours",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Secrets and return addresses must be set up again in production.",
+      "url": "https://developers.docusign.com/platform/go-live/",
+      "quote": "Configuration settings such as secrets and redirect URIs are not copied automatically",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "One status check per document every 15 minutes.",
+      "url": "https://developers.docusign.com/platform/resource-limits",
+      "quote": "one GET status request per unique envelope per 15 minutes",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "What DocuSign’s developer terms say about AI. Our reader could not open the page.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "estimate",
+      "text": "A few days of work, not counting the partner program.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "How long joining the partner program takes, and what it costs.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We could not open DocuSign’s developer terms. Read them before you build.",
+  "aiStatus": "unclear"
+}

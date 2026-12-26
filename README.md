@@ -1,0 +1,62 @@
+# App approval guides
+
+Helps a developer answer one question before connecting an app to their AI agent: **can I launch with this app, when, and what could stop me?**
+
+Look up an app to get a guide with a verdict, the rules on AI agents, a path to launch, steps marked "You" or "Your agent", and the evidence behind it. If the app isn't in the library, an AI agent researches it and writes a guide with its own link.
+
+## Run it
+
+You need Node 22 or newer.
+
+```bash
+npm install
+cp .env.example .env    # then add your two free keys to .env
+npm start               # http://localhost:3000
+```
+
+The ten saved guides work without keys: five researched with AI and then checked, five written by the live AI. Live research needs two, and both services have a free plan:
+
+- `GEMINI_API_KEY` from [Google AI Studio](https://aistudio.google.com/apikey)
+- `TAVILY_API_KEY` from [Tavily](https://app.tavily.com)
+
+```bash
+npm test                # automated tests, no key or cost
+npm run verify          # re-checks every quote in every guide against its live page
+```
+
+## Put it online
+
+`render.yaml` holds the settings for a free [Render](https://render.com) site. In Render, create a Blueprint from this repo and paste the secrets when it asks. To keep new guides after a restart, add the two optional [Upstash](https://upstash.com) values from `.env.example`.
+
+## How it works
+
+1. **Research.** Google Gemini decides what to look up. Tavily searches, and our code opens the pages (`lib/web.mjs`). Gemini then answers in a fixed format (`lib/agent.mjs`).
+2. **Check.** Plain code, not AI, looks for each exact quote in the text of its cited page (`lib/verify.mjs`). A claim whose quote isn't found is shown as "Not confirmed". A waiting time without a confirmed quote is removed.
+3. **Directory lookup.** Plain code checks whether Composio already offers a shared app (`lib/directory.mjs`).
+4. **Save.** The guide is stored as a file and gets its own link (`data/guides`).
+
+**For AI agents:** add `.md` to any guide link for plain text, or read `/llms.txt` for the full list. The website and the plain text share the same wording (`public/format.js`).
+
+## Key decisions
+
+- **Verdict before steps.** People decide whether to support an app before they follow instructions.
+- **The AI rule sits above the path.** A ban can end a project, so it comes first. Each guide answers "Are AI agents allowed?" with Yes, With limits, No, or We couldn't confirm.
+- **Colour means one thing.** Green: go ahead. Yellow: approval. Red: check the rules. Icons and words repeat it.
+- **Light and dark.** The site follows the computer's setting, and one button switches it.
+- **"Do you need your own app?"** is in every guide. The answer can save weeks.
+- **The AI doesn't check its own work.** A separate program compares quotes with pages.
+- **Free services only.** Anyone can run this at no cost. The trade-off is daily limits.
+- **Unknown is an answer.** We never fill in a waiting time the provider hasn't published.
+- **Reviewed guides are protected.** AI output can't replace them.
+
+The product thinking is in [PRODUCT.md](PRODUCT.md).
+
+## Limitations
+
+- **Live research has had a small real test:** seven finished runs on six names on 26 December 2026. Five more stopped at the free daily limit, which led to the fix below. See [PRODUCT.md](PRODUCT.md), section 11.
+- A matching quote proves the words are on the page. It doesn't prove the AI understood them correctly, and it can't notice something the AI missed.
+- Some pages need JavaScript to load. If neither the AI's reading tool nor our checker returns their text, claims from them show as "Couldn't check".
+- We haven't registered an OAuth app with any provider.
+- Free hosts wipe new files when they sleep. Upstash keeps new guides, but research in progress is lost and usage limits reset. The first visit after a quiet spell can take about a minute.
+- Free plans have limits. Gemini's main model allowed 20 requests a day in our test, and a guide used 5 to 7. When one model runs out, the next of four free models takes over. When all run out, new guides stop until the limit resets.
+- On Gemini's free plan, Google may use what we send to improve its products. We send only what the visitor typed and public web pages.

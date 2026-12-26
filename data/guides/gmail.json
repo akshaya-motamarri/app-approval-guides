@@ -1,0 +1,143 @@
+{
+  "outcome": "guide",
+  "slug": "gmail",
+  "name": "Gmail",
+  "website": "https://mail.google.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Hard",
+  "summary": "Easy to try with up to 100 test users. Reading email for the public needs a Google review, and usually a yearly security assessment.",
+  "effort": "Several days",
+  "wait": "About 6 weeks to read email, 10 business days to only send",
+  "blocker": {
+    "text": "Yearly security assessment",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Create a Google project",
+      "gate": false
+    },
+    {
+      "title": "Works for testing",
+      "note": "Up to 100 test users",
+      "gate": false
+    },
+    {
+      "title": "Google review",
+      "note": "Longer for reading email",
+      "gate": true
+    },
+    {
+      "title": "Open to everyone",
+      "note": "Security assessment repeats yearly",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Choose the smallest permission you need",
+      "detail": "Sending email is “sensitive”. Reading it is “restricted”, which has a longer review and a security assessment.",
+      "who": "ai"
+    },
+    {
+      "title": "Create a project in Google Cloud",
+      "detail": "Sign in with your Google account and set up the consent screen.",
+      "who": "you"
+    },
+    {
+      "title": "Prepare a homepage and privacy policy",
+      "detail": "AI can draft both. They must sit on a domain you own and have verified.",
+      "who": "ai"
+    },
+    {
+      "title": "Add test users and try it",
+      "detail": "Test connections expire after 7 days, so people must reconnect.",
+      "who": "you"
+    },
+    {
+      "title": "Explain each permission",
+      "detail": "AI can draft why your app needs it and why a smaller one won’t do.",
+      "who": "ai"
+    },
+    {
+      "title": "Record a demo video",
+      "detail": "Show the full Allow flow in English and how the app uses the permission.",
+      "who": "you"
+    },
+    {
+      "title": "Submit, then watch your email",
+      "detail": "Google’s review team only writes to the project owners and editors.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Users see an “unverified app” screen",
+      "fix": "You are limited to 100 new users in total until you are verified. That limit can never be reset."
+    },
+    {
+      "problem": "You are asked for a security assessment",
+      "fix": "Check whether sending only is enough. Assessments apply to apps that handle restricted data through a server."
+    },
+    {
+      "problem": "The review is slow or rejected",
+      "fix": "Reply to the last email from the review team. You will need to resubmit all the material."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Estimates are 2–3 business days for brand checks, 10 for sensitive and 6 weeks for restricted permissions. Google says these are not guaranteed.",
+      "url": "https://support.google.com/cloud/answer/13463817",
+      "quote": "these estimates are not guaranteed",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Another Google page says verification “might require several months”.",
+      "url": "https://support.google.com/cloud/answer/7454865",
+      "quote": "verification might require several months",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Testing allows 100 users and connections expire after 7 days.",
+      "url": "https://support.google.com/cloud/answer/15549945",
+      "quote": "limited to up to 100 test users",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Restricted permissions need an annual security assessment.",
+      "url": "https://support.google.com/cloud/answer/13465431",
+      "quote": "must undergo an annual security assessment",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Google lists email apps that provide “generative AI summaries” as allowed, but bans using people’s data to train wider AI models.",
+      "url": "https://developers.google.com/workspace/workspace-api-user-data-developer-policy",
+      "quote": "create, train, or improve a machine learning or artificial intelligence model beyond that specific user’s personalized model",
+      "check": "found"
+    },
+    {
+      "kind": "estimate",
+      "text": "Several days of your own work. Google does not publish this.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "What the security assessment costs. Google charges no fee, but an outside assessor may.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "You may use AI in your app, for example to summarise emails. You may not use people’s email data to train AI, except a model personal to that user.",
+  "aiStatus": "limited"
+}

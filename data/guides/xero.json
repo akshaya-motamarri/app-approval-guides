@@ -1,0 +1,145 @@
+{
+  "outcome": "guide",
+  "slug": "xero",
+  "name": "Xero",
+  "website": "https://www.xero.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "generated",
+  "difficulty": "Medium",
+  "summary": "Building the OAuth 2.0 login is straightforward, and you can start for free with up to 5 connected organisations. Growing past 50 connections requires a paid plan starting at $245 AUD per month and passing Xero's certification review.",
+  "effort": "A few hours to a few days",
+  "wait": "No published time found",
+  "blocker": {
+    "text": "Certification and paid plan needed to scale",
+    "confirmed": true
+  },
+  "ai": "Xero forbids using API data to train, fine tune, adapt, or enhance any AI models.",
+  "managed": "own",
+  "need": "Yes. Composio does not offer a shared app for this, so you must provide your own.",
+  "path": [
+    {
+      "title": "Create Xero app",
+      "note": "Free Starter plan allows 5 connections",
+      "gate": false
+    },
+    {
+      "title": "Test with demo",
+      "note": "Use demo company and API Explorer",
+      "gate": false
+    },
+    {
+      "title": "Upgrade to Core",
+      "note": "Pay $35 AUD monthly for 50 connections",
+      "gate": false
+    },
+    {
+      "title": "Pass app certification",
+      "note": "Required for Plus plan and 1,000 connections",
+      "gate": true
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create a free Xero account",
+      "detail": "Sign up on Xero so you can access the developer portal and turn on the free demo company.",
+      "who": "you"
+    },
+    {
+      "title": "Register your OAuth app",
+      "detail": "Open My Apps in the Xero Developer Centre, choose a multi organisation app, and save your client ID and secret.",
+      "who": "you"
+    },
+    {
+      "title": "Choose your OAuth flow",
+      "detail": "Use the standard authorization code flow for a web server or PKCE if your agent runs locally without a client secret.",
+      "who": "ai"
+    },
+    {
+      "title": "Implement token refresh logic",
+      "detail": "Write code to refresh access tokens every 30 minutes and store each new rotating refresh token before it expires in 60 days.",
+      "who": "ai"
+    },
+    {
+      "title": "Test against the demo company",
+      "detail": "Connect your app to Xero's built in demo company or use Xero's Remote MCP server to test reads and writes safely.",
+      "who": "ai"
+    },
+    {
+      "title": "Upgrade and certify to scale",
+      "detail": "Add a credit card on your app's Manage Plan page to buy Core for up to 50 connections, or apply for Plus and complete certification.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Users cannot connect after you reach 5 organisations on the free Starter plan.",
+      "fix": "Upgrade to the Core plan for $35 AUD per month to raise the limit to 50 connections without certification."
+    },
+    {
+      "problem": "Access stops working after 60 days of inactivity or a failed token refresh.",
+      "fix": "Store the newest refresh token on every refresh call, retry within the 30 minute grace window on errors, or ask the user to sign in again."
+    },
+    {
+      "problem": "Wildcard redirect URLs or single page browser apps get rejected during login.",
+      "fix": "Register exact https callback addresses without wildcards and route OAuth through a backend server or native PKCE client."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Xero's developer terms forbid using API data to train, fine tune, adapt, or enhance any AI models.",
+      "url": "https://developer.xero.com/xero-developer-platform-terms-conditions",
+      "quote": "API Data cannot be used to train, fine tune, adapt, or enhance any AI Models.",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Multi organisation apps can buy the Core plan directly, while upgrading to the Plus plan requires passing Xero's certification review.",
+      "url": "https://developer.xero.com/faq/pricing-and-policy-updates",
+      "quote": "Choose buy for Core, apply for Plus (your app will need to pass certification), or request Advanced features once you're on Core.",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "The number of Xero organisations an app can connect to depends on its app type and paid plan.",
+      "url": "https://developer.xero.com/documentation/guides/oauth2/overview",
+      "quote": "How many tenants your app can connect to depends on its type and plan.",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Xero offers a Remote MCP server for AI agents that uses OAuth 2.0 with PKCE.",
+      "url": "https://developer.xero.com/faq/remote-mcp",
+      "quote": "The server authorises through Xero's OAuth 2.0 flow with PKCE, so your client needs to be able to start that flow.",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Unused Xero refresh tokens expire after 60 days, after which users must connect again.",
+      "url": "https://developer.xero.com/faq/oauth2",
+      "quote": "Unused refresh tokens expire after 60 days.",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Developers can test Xero API calls for free using the demo company and API Explorer.",
+      "url": "https://developer.xero.com/faq/getting-started",
+      "quote": "The quickest way to try out the API is to set up your demo company and dive into the API Explorer.",
+      "check": "found"
+    },
+    {
+      "kind": "estimate",
+      "text": "Setting up the OAuth flow, handling token rotation, and testing against the demo company takes a few hours to a few days.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "Xero does not publish a typical review time for app certification or premium API approval.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "aiStatus": "limited"
+}

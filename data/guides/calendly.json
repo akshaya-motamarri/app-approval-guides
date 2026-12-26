@@ -1,0 +1,166 @@
+{
+  "outcome": "guide",
+  "slug": "calendly",
+  "name": "Calendly",
+  "website": "https://calendly.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "generated",
+  "difficulty": "Easy",
+  "summary": "Calendly is straightforward for outside developers and works even on free user accounts. You can create a Production OAuth app right in Developer tools, or skip manual app setup entirely by connecting AI agents through Calendly's hosted MCP server.",
+  "effort": "A few hours",
+  "wait": "No published time found",
+  "blocker": {
+    "text": "Free tier allows five bookings per day",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Create Calendly account",
+      "note": "Free account works for testing API",
+      "gate": false
+    },
+    {
+      "title": "Register Sandbox app",
+      "note": "Pick scopes and save secrets once",
+      "gate": false
+    },
+    {
+      "title": "Build OAuth flow",
+      "note": "Add PKCE and single use tokens",
+      "gate": false
+    },
+    {
+      "title": "Create Production app",
+      "note": "Use HTTPS redirect for real users",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Sign in to Calendly",
+      "detail": "Log in or create a free Calendly account to reach Developer tools from your profile menu.",
+      "who": "you"
+    },
+    {
+      "title": "Choose your connection path",
+      "detail": "Use a standard OAuth app for full API control, or connect your AI agent to the hosted Calendly MCP server so it registers itself automatically.",
+      "who": "you"
+    },
+    {
+      "title": "Create a Sandbox OAuth app",
+      "detail": "Open Developer tools, choose Create OAuth app, enter a name and one redirect address, select Sandbox, and pick only the scopes your app needs.",
+      "who": "you"
+    },
+    {
+      "title": "Save your app credentials",
+      "detail": "Copy your client ID, client secret, and webhook signing key right away because Calendly never shows them again.",
+      "who": "you"
+    },
+    {
+      "title": "Write the OAuth login flow",
+      "detail": "Implement the authorization code flow with PKCE using the S256 method, which adds an extra security check to every login request.",
+      "who": "ai"
+    },
+    {
+      "title": "Add token rotation and limits",
+      "detail": "Replace the stored refresh token immediately on every refresh because tokens work only once, and handle HTTP 429 rate limit responses with backoff.",
+      "who": "ai"
+    },
+    {
+      "title": "Create a Production OAuth app",
+      "detail": "Register a second app set to Production with an HTTPS redirect address when you are ready for real users.",
+      "who": "you"
+    },
+    {
+      "title": "Publish a privacy policy",
+      "detail": "Draft a clear privacy policy and instructions explaining how users connect Calendly and get support, as required by the Developer Policy.",
+      "who": "ai"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "You leave the creation screen and cannot find your client ID or client secret.",
+      "fix": "Calendly does not show those values again, so delete the app in Developer tools and create a new one while saving the values immediately."
+    },
+    {
+      "problem": "Users on Free or Trial plans get errors when your AI agent books too many meetings.",
+      "fix": "The Create Event Invitee endpoint allows 5 requests per user per day on Free and Trial plans, so explain this limit to users or prompt them to upgrade."
+    },
+    {
+      "problem": "Refreshing a user connection fails with an invalid_grant error.",
+      "fix": "Calendly enforces single use refresh tokens, so make sure your database always overwrites the old refresh token with the new one and never retries an old token."
+    },
+    {
+      "problem": "An MCP client asks you to paste a client ID and client secret.",
+      "fix": "Calendly's hosted MCP server only supports automatic Dynamic Client Registration, so either use a compatible MCP client or build a standard OAuth app instead."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Calendly limits the Create Event Invitee booking endpoint on Free and Trial plans to five calls per user each day.",
+      "url": "https://developer.calendly.com/api-docs/overview/rate-limits.md",
+      "quote": "5 requests per user per day",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Calendly hides your app secrets after you close the creation screen and you cannot view them again.",
+      "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app.md",
+      "quote": "You cannot view the client secret or the webhook signing key again.",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Every Calendly OAuth login request must include a PKCE code challenge or it fails.",
+      "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app.md",
+      "quote": "If the authorization request does not include a code challenge, the request fails.",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Outside developers can call Calendly API endpoints on behalf of users on any plan, including the Free plan, except for a few Enterprise endpoints.",
+      "url": "https://developer.calendly.com/docs/getting-started/frequently-asked-questions.md",
+      "quote": "Developers can make GET and POST requests to API endpoints on behalf of a Calendly user on any subscription plan, including the Free plan",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Calendly offers a hosted MCP server that lets compatible AI clients register themselves automatically without creating an OAuth app in the console.",
+      "url": "https://developer.calendly.com/docs/mcp/calendly-mcp-server.md",
+      "quote": "After setting the server URL, the client and server navigate the auth flow automatically.",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Calendly requires single use refresh token rotation, so reusing an old refresh token fails.",
+      "url": "https://developer.calendly.com/docs/authentication/refresh-token-rotation-guide.md",
+      "quote": "If your integration tries to reuse a refresh token that has already been used, the request will fail after this change.",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "The Developer Policy requires every developer to maintain an industry standard privacy policy describing how user data is used.",
+      "url": "https://calendly.com/legal/developer-policy",
+      "quote": "All Developers must have an industry standard privacy policy in place that accurately describes the specifics of data usage",
+      "check": "found"
+    },
+    {
+      "kind": "estimate",
+      "text": "Creating the app and building a basic OAuth flow with PKCE and single use refresh token rotation takes a few hours of hands-on work.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "No published app review process or approval wait time was found for standard Calendly OAuth apps in the official documentation.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "aiStatus": "unclear",
+  "ai": "We found no rule about AI in Calendly’s developer policy. Check its other terms before you build."
+}

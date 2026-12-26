@@ -1,0 +1,213 @@
+import { AI, aiStatus, isStop, gatesOf, verdict, toMarkdown, forAgent, factLabel } from "/format.js";
+
+const main = document.getElementById("main");
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const link = (u) => (/^https:\/\//.test(u ?? "") ? esc(u) : null);
+const date = (d) => new Date(`${d}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+let view = 0;
+
+const draw = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  yes: draw('<path d="M4.5 12.5l5 5 10-11"/>'),
+  wait: draw('<circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/>'),
+  no: draw('<circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/>'),
+  ask: draw('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.6M12 16.8v.1"/>'),
+  sun: draw('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'),
+  moon: draw('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'),
+  some: draw('<path d="M12 3.5l9.5 16.5h-19zM12 10v4.5M12 17.2v.1"/>'),
+};
+const AI_ICON = { allowed: ICON.yes, limited: ICON.some, banned: ICON.no, unclear: ICON.ask };
+
+async function api(url, body) {
+  let res;
+  try { res = await fetch(url, body && { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); }
+  catch { throw new Error("We could not reach the site. Check your connection, then try again."); }
+  const data = await res.json().catch(() => ({ error: "The site sent an unexpected answer." }));
+  if (!res.ok) throw Object.assign(new Error(data.error), { status: res.status });
+  return data;
+}
+
+const search = (value = "", hint = "App name or website") => `<div class="find"><form role="search"><div class="field"><input type="text" name="q" aria-label="App name or website" placeholder="${hint}" value="${esc(value)}" minlength="2" maxlength="120" autocomplete="off" required><kbd aria-hidden="true">/</kbd></div><button class="btn main">Get the guide</button></form><p class="alert" role="alert"></p></div>`;
+// Follows the computer's setting until the visitor picks one. The choice stays in this browser.
+const isDark = () => (document.documentElement.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+const modeButton = () => { const name = `Switch to ${isDark() ? "light" : "dark"} mode`; return `<button type="button" class="mode" aria-label="${name}" title="${name}">${isDark() ? ICON.sun : ICON.moon}</button>`; };
+const redrawMode = () => { const b = document.querySelector(".mode"); if (!b) return; const had = b === document.activeElement; b.outerHTML = modeButton(); if (had) document.querySelector(".mode").focus(); };
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redrawMode);
+const top = (withSearch) => `<header class="top wrap"><a class="site" href="/">App approval guides</a>${withSearch ? search("", "Find an app") : ""}<a class="all" href="/#guides">All guides</a>${modeButton()}</header>`;
+const foot = `<footer class="wrap"><p>AI does the research. A separate program looks for every quote on its page. Rules change, so open the source before you rely on it. AI agents can read the <a href="/llms.txt">plain text list of guides</a>.</p></footer>`;
+
+function paint(title, html, { home } = {}) {
+  document.title = title;
+  main.innerHTML = top(!home) + html + foot;
+  scrollTo(0, 0);
+}
+function go(path, replace) {
+  history[replace ? "replaceState" : "pushState"](null, "", path);
+  route();
+  main.focus({ preventScroll: true });
+}
+
+// go: do it alone. wait: approval happens here. after: only once approved. stop: check the rules first.
+function stages(gates, stop) {
+  const first = gates.indexOf(true);
+  return gates.map((gate, i) => (stop ? "s" : first < 0 || i < first ? "g" : gate ? "w" : "a"));
+}
+const chip = (status) => `<span class="chip ${status}">${AI_ICON[status]}<span><span class="about">AI agents: </span>${AI[status]}</span></span>`;
+
+const FILTERS = [
+  ["All", () => true],
+  ["No approval needed", (g) => g.gates && !g.gates.includes(true) && !isStop(g)],
+  ["AI agents allowed", (g) => ["allowed", "limited"].includes(aiStatus(g))],
+  ["Composio has a shared app", (g) => g.managed === "managed"],
+];
+
+async function home() {
+  const me = ++view;
+  paint("App approval guides", `<section class="wrap home"><h1>Get your OAuth app approved, step by step</h1><p class="big">Type the app you want your AI agent to connect to. You get a guide with the steps, the wait for approval and the rules on AI agents.</p>${search()}<p>If we don’t have a guide yet, AI researches the app and writes one, usually in 2 to 5 minutes.</p></section>
+    <section class="wrap" id="guides"><div class="bar"><div><h2>Or open a saved guide</h2><p class="lead">See how far you can get on your own, and where approval starts.</p></div><div class="tabs" id="tabs">${FILTERS.map(([name], i) => `<button type="button" aria-pressed="${!i}">${name}</button>`).join("")}</div></div>
+    <div class="key"><span><i class="g"></i>Go ahead</span><span><i class="w"></i>Approval needed</span><span><i class="a"></i>After approval</span><span><i class="s"></i>Check the rules first</span></div>
+    <div class="heads" aria-hidden="true"><span>App</span><span>Path to launch</span><span>Are AI agents allowed?</span><span>Biggest problem</span></div><div class="apps" id="apps" aria-live="polite"></div></section>`, { home: true });
+  const box = document.getElementById("apps");
+  try {
+    const guides = await api("/api/guides");
+    if (me !== view) return;
+    const order = (g) => (g.origin === "reviewed" ? 0 : 1);
+    guides.sort((a, b) => order(a) - order(b) || a.name.localeCompare(b.name));
+    const show = (n) => {
+      const list = guides.filter(FILTERS[n][1]);
+      box.innerHTML = list.map((g) => `<a href="/g/${esc(g.slug)}"><div><h3>${esc(g.name)}</h3><small>${esc(g.difficulty)}</small></div><div class="mini" aria-hidden="true">${g.gates ? stages(g.gates, isStop(g)).map((s) => `<i class="${s}"></i>`).join("") : ""}</div>${chip(aiStatus(g))}<p>${esc(g.blocker.text)}</p></a>`).join("") || `<p class="none">No guide matches this yet. Search for an app to add one.</p>`;
+    };
+    const tabs = [...document.querySelectorAll("#tabs button")];
+    tabs.forEach((b, n) => { b.onclick = () => { tabs.forEach((x) => x.setAttribute("aria-pressed", x === b)); show(n); }; });
+    show(0);
+    if (location.hash === "#guides") document.getElementById("guides").scrollIntoView();
+  } catch (e) { if (me === view) box.innerHTML = `<p class="none">${esc(e.message)}</p>`; }
+}
+
+function fact(f) {
+  const url = link(f.url), label = factLabel(f), good = f.check === "found";
+  const note = f.check === "missing" ? "The AI gave a source, but we did not find its quote on that page." : f.check === "unreadable" ? "The AI gave a source, but our checker could not open the page." : f.quote ? `The page says: “${f.quote}”` : "";
+  return `<li><b class="${good ? "yes" : ""}">${good ? ICON.yes : ICON.ask}${label}</b><div>${esc(f.text)}${url ? ` <a href="${url}" target="_blank" rel="noopener noreferrer">See the page</a>` : ""}${note ? `<small>${esc(note)}</small>` : ""}</div></li>`;
+}
+
+async function copy(button, text) {
+  const old = button.dataset.label ??= button.textContent;
+  try { await navigator.clipboard.writeText(text); button.textContent = "Copied"; } catch { button.textContent = "Copying was blocked"; }
+  setTimeout(() => { button.textContent = old; }, 2000);
+}
+
+async function guide(slug) {
+  const me = ++view;
+  paint("Loading guide", `<section class="wrap"><p>Loading guide…</p></section>`);
+  let g;
+  try { g = await api(`/api/guides/${encodeURIComponent(slug)}`); }
+  catch (e) {
+    if (me === view) paint("Guide not found", `<section class="wrap home"><h1>${e.status === 404 ? "There is no guide here yet" : "We couldn’t open this guide"}</h1><p class="big">${esc(e.message)} You can search for the app instead.</p>${search()}</section>`);
+    return;
+  }
+  if (me !== view) return;
+  const sure = g.facts.filter((f) => f.check === "found").length;
+  const made = g.origin === "generated" ? "Written by AI and not reviewed by a person." : "Researched with AI, with the main facts checked.";
+  const facts = `<section class="wrap"><h2>How sure are we?</h2><p class="lead">${sure} of these ${g.facts.length} points have a quote we found on the source page. ${made} Checked ${date(g.checkedOn)}.</p><ul class="known">${g.facts.map(fact).join("")}</ul></section>`;
+  const plain = `<a class="btn" href="/g/${esc(g.slug)}.md">Plain text</a>`;
+  if (g.outcome === "no_oauth") {
+    return paint(`${g.name}: no OAuth found`, `<section class="wrap"><h1>We found no OAuth for ${esc(g.name)}</h1><p class="big">${esc(g.message)}</p><div class="acts">${plain}</div></section>${facts}`);
+  }
+  const status = aiStatus(g), stop = isStop(g), gates = gatesOf(g.path), kinds = gates ? stages(gates, stop) : g.path.map(() => "a"), first = gates ? gates.indexOf(true) : -1;
+  const icon = { g: ICON.yes, w: ICON.wait, a: ICON.wait, s: ICON.some };
+  const tag = (i) => (stop && i === 0 ? "Check the rules first" : i === first ? "Approval needed" : "");
+  const item = (label, value, note) => `<div><dt>${label}</dt><dd>${esc(value)}${note ? `<small>${note}</small>` : ""}</dd></div>`;
+  paint(`Connect to ${g.name}`, `<section class="wrap"><h1>Connect your agent to ${esc(g.name)}</h1><p class="big">${esc(verdict(g) || g.summary)}</p>
+    <div class="acts"><button class="btn main" id="agent">Copy for my coding agent</button><button class="btn" id="share">Copy link</button>${plain}</div></section>
+    <section class="wrap flush"><div class="rule ${status}">${AI_ICON[status]}<b>Are AI agents allowed? ${AI[status]}</b><p>${esc(g.ai || "We found no clear rule. Read the developer terms before you build.")}</p></div>
+    <ol class="path" aria-label="Path to launch">${g.path.map((p, i) => `<li class="${kinds[i]}">${icon[kinds[i]]}<b>${esc(p.title)}</b><span>${esc(p.note)}</span>${tag(i) ? `<em>${tag(i)}</em>` : ""}</li>`).join("")}</ol>
+    <dl class="quick">${item("Difficulty", g.difficulty)}${item("Your work", g.effort, "Our estimate")}${item("Waiting for approval", g.wait)}${item("Biggest problem", g.blocker.text, g.blocker.confirmed ? "" : "Not confirmed by a source")}</dl>
+    <div class="own">${verdict(g) ? `<p>${esc(g.summary)}</p><p class="lead">` : "<p>"}<b>Do you need your own app?</b> ${esc(g.need)}</p></div></section>
+    <section class="wrap"><div class="bar"><h2>What to do</h2><div class="tabs" id="tabs">${["All steps", "Your agent", "You"].map((n, i) => `<button type="button" aria-pressed="${!i}">${n}</button>`).join("")}</div></div><p class="lead" id="prog" aria-live="polite"></p>
+    <ol class="steps" id="steps">${g.steps.map((s, i) => `<li data-who="${s.who === "ai" ? "ai" : "you"}"><label><input type="checkbox" id="s${i}"><span><b>${i + 1}. ${esc(s.title)}</b><small>${esc(s.detail)}</small></span><span class="who ${s.who === "ai" ? "ai" : ""}">${s.who === "ai" ? "Your agent" : "You"}</span></label></li>`).join("")}</ol></section>
+    ${g.stuck.length ? `<section class="wrap"><h2>If you get stuck</h2><dl class="stuck">${g.stuck.map((s) => `<div><dt>${esc(s.problem)}</dt><dd>${esc(s.fix)}</dd></div>`).join("")}</dl></section>` : ""}${facts}`);
+  document.getElementById("share").onclick = (e) => copy(e.currentTarget, location.origin + location.pathname);
+  document.getElementById("agent").onclick = (e) => copy(e.currentTarget, forAgent(g));
+  const tabs = [...document.querySelectorAll("#tabs button")];
+  tabs.forEach((b, n) => { b.onclick = () => { tabs.forEach((x) => x.setAttribute("aria-pressed", x === b)); for (const li of document.querySelectorAll("#steps li")) li.hidden = n > 0 && li.dataset.who !== ["", "ai", "you"][n]; }; });
+  // Ticks are remembered in this browser only.
+  const key = `steps:${g.slug}:${g.checkedOn}`, boxes = [...document.querySelectorAll("#steps input")];
+  try { JSON.parse(localStorage.getItem(key) ?? "[]").forEach((v, i) => { if (boxes[i]) boxes[i].checked = v; }); } catch { /* storage off */ }
+  const helped = g.steps.filter((s) => s.who === "ai").length;
+  const count = () => { document.getElementById("prog").textContent = `${boxes.filter((b) => b.checked).length} of ${boxes.length} steps done. ${helped ? `Your agent can do most of the work in ${helped} of them.` : ""} Signing in, paying and submitting stay with you.`; };
+  document.getElementById("steps").onchange = () => { count(); try { localStorage.setItem(key, JSON.stringify(boxes.map((b) => b.checked))); } catch { /* storage off */ } };
+  count();
+}
+
+async function watch(id) {
+  const me = ++view;
+  paint("Writing your guide", `<section class="wrap home"><h1 id="t">Writing your guide</h1><p class="big" id="note">This usually takes 2 to 5 minutes. You can keep this page open or come back to this address.</p><ul class="work" id="work" aria-live="polite"></ul><div id="end"></div></section>`);
+  let shown = 0, misses = 0;
+  while (me === view) {
+    try {
+      const j = await api(`/api/jobs/${encodeURIComponent(id)}`);
+      if (me !== view) return;
+      misses = 0;
+      document.getElementById("t").textContent = `Writing a guide for ${j.query}`;
+      const ul = document.getElementById("work");
+      for (; shown < j.steps.length; shown++) { ul.lastElementChild?.classList.remove("now"); ul.insertAdjacentHTML("beforeend", `<li class="now">${esc(j.steps[shown])}</li>`); }
+      if (j.status === "done") return go(`/g/${j.slug}`, true);
+      if (j.status !== "working") return ended(j.status === "not_found" ? "We couldn’t tell which app you mean" : "We couldn’t finish this guide", j.message, j.query);
+    } catch (e) {
+      if (me !== view) return;
+      if (e.status === 404 || ++misses >= 5) return ended("We lost track of this research", e.message, "");
+    }
+    await new Promise((r) => setTimeout(r, 1200));
+  }
+}
+function ended(title, message, query) {
+  document.getElementById("t").textContent = title;
+  document.title = title;
+  document.getElementById("note").textContent = message;
+  const work = document.getElementById("work");
+  work.querySelector(".now")?.classList.remove("now");
+  if (!work.children.length) work.remove();
+  document.getElementById("end").innerHTML = `${search(query)}<p>Try again, or use the app’s website address.</p>`;
+}
+
+main.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const button = e.target.querySelector("button"), err = e.target.parentElement.querySelector(".alert"), query = e.target.q.value;
+  button.disabled = true; err.textContent = "";
+  try {
+    const r = await api("/api/research", { query });
+    go(r.slug ? `/g/${r.slug}` : `/research/${r.job}`);
+  } catch (x) {
+    button.disabled = false;
+    if (e.target.closest(".top")) return problem(x.message, query); // the small search box has no room for a message
+    err.textContent = x.message;
+  }
+});
+function problem(message, query) {
+  view++;
+  paint("We couldn’t start this guide", `<section class="wrap home"><h1>We couldn’t start this guide</h1><p class="big">${esc(message)}</p>${search(query)}</section>`);
+}
+document.addEventListener("click", (e) => {
+  if (e.target.closest(".mode")) {
+    const next = isDark() ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch { /* storage off */ }
+    return redrawMode();
+  }
+  const a = e.target.closest('a[href^="/"]');
+  if (!a || /\.(md|txt)$/.test(a.pathname) || (a.hash && location.pathname === "/") || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+  e.preventDefault(); go(a.getAttribute("href"));
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey || e.target.closest("input[type=text],textarea")) return;
+  const box = main.querySelector("section input[name=q]") ?? main.querySelector("input[name=q]");
+  if (box) { e.preventDefault(); box.focus(); box.select(); }
+});
+addEventListener("popstate", route);
+function route() {
+  const [, kind, id] = location.pathname.split("/");
+  if (kind === "g" && id) guide(decodeURIComponent(id));
+  else if (kind === "research" && id) watch(id);
+  else home();
+}
+route();

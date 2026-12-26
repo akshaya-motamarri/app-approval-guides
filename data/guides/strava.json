@@ -1,0 +1,166 @@
+{
+  "outcome": "guide",
+  "slug": "strava",
+  "name": "Strava",
+  "website": "https://www.strava.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "generated",
+  "difficulty": "May be blocked",
+  "summary": "Strava lets outside developers connect users with OAuth 2.0, starting in single user mode with a self upgrade to 10 users. However, its 2026 API Policy bans using Strava data in AI applications, so launching a third party AI agent may be blocked.",
+  "effort": "One to two days",
+  "wait": "No published time found",
+  "blocker": {
+    "text": "Policy bans AI agent data use",
+    "confirmed": true
+  },
+  "managed": "unlisted",
+  "need": "Probably. We did not find this app in Composio’s directory of OAuth apps.",
+  "path": [
+    {
+      "title": "Create Strava app",
+      "note": "Requires paid Strava subscription",
+      "gate": false
+    },
+    {
+      "title": "Test with yourself",
+      "note": "Starts in single player mode",
+      "gate": false
+    },
+    {
+      "title": "Upgrade to 10 users",
+      "note": "Instant upgrade in dashboard",
+      "gate": false
+    },
+    {
+      "title": "Apply for review",
+      "note": "Needed past 10 connected users",
+      "gate": true
+    }
+  ],
+  "steps": [
+    {
+      "title": "Check AI policy fit",
+      "detail": "Review Section 5.3 of Strava's API Policy before building, because it bans feeding Strava data into AI applications or context windows.",
+      "who": "you"
+    },
+    {
+      "title": "Get a Strava subscription",
+      "detail": "Subscribe to Strava on your developer account, because Strava requires an active paid subscription to create an API application.",
+      "who": "you"
+    },
+    {
+      "title": "Register your OAuth app",
+      "detail": "Sign in to Strava's API settings page, create an application, and set your callback domain to localhost while testing.",
+      "who": "you"
+    },
+    {
+      "title": "Build OAuth 2.0 flow",
+      "detail": "Write code that sends users to Strava's authorization page, exchanges the code for tokens, and refreshes tokens that expire every six hours.",
+      "who": "ai"
+    },
+    {
+      "title": "Set up webhooks",
+      "detail": "Implement Strava webhooks to detect when users disconnect your app or change activity privacy instead of repeatedly checking the API.",
+      "who": "ai"
+    },
+    {
+      "title": "Upgrade to 10 users",
+      "detail": "Once your app is configured, upgrade it directly in your API Settings Dashboard to connect up to 10 athletes for testing.",
+      "who": "you"
+    },
+    {
+      "title": "Prepare review materials",
+      "detail": "Ensure your app follows Strava brand guidelines, displays proper attribution, and captures screenshots of the Connect with Strava button.",
+      "who": "ai"
+    },
+    {
+      "title": "Submit for review",
+      "detail": "Fill out Strava's Developer Program review form once you reach 10 connected athletes and need higher capacity or rate limits.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Your AI agent violates Strava's API Policy.",
+      "fix": "Do not pass API data into AI models, embeddings, or context windows; for personal use only, connect your own account through Strava's official MCP."
+    },
+    {
+      "problem": "You cannot create an app or connect more than one user.",
+      "fix": "Make sure your developer account has an active Strava subscription, then upgrade from single player mode to 10 athletes in the API Settings Dashboard."
+    },
+    {
+      "problem": "Your app hits the 10 athlete limit or 429 rate errors.",
+      "fix": "Use webhooks instead of polling, respect rate limit headers, and submit the Developer Program review form before connecting more than 10 users."
+    },
+    {
+      "problem": "Token refreshes start failing after one request.",
+      "fix": "Save the new refresh token returned on every token refresh call, because Strava immediately cancels the old refresh token."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Strava bans using API data to develop, train, evaluate, or operate any AI application, including context windows and retrieval methods.",
+      "url": "https://www.strava.com/legal/api_policy",
+      "quote": "in connection with the development, training, evaluation, or operation of any AI Application.",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Strava's official MCP is only allowed for a subscriber's personal use of their own data, not for commercial or third party apps.",
+      "url": "https://www.strava.com/legal/api_policy",
+      "quote": "The Strava MCP is not authorized for, and may not be used to enable, any commercial or third-party access",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "You must have an active Strava subscription on your account to create an API application.",
+      "url": "https://developers.strava.com/docs/getting-started",
+      "quote": "A Strava subscription is a prerequisite for creating an app.",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "New apps start limited to one user, and you can upgrade in your dashboard to connect up to 10 athletes before needing review.",
+      "url": "https://developers.strava.com/docs/rate-limits",
+      "quote": "All newly created apps will have an athlete capacity of 1, aka \"Single Player Mode\".",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Strava decides on program admissions and capacity increases at its own discretion with no guaranteed approval or fixed review timeline.",
+      "url": "https://www.strava.com/legal/api_policy",
+      "quote": "Strava does not commit to a fixed review-time service-level agreement; you will hear from Strava if you are admitted",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Strava access tokens expire after six hours, and each refresh request can invalidate your previous refresh token immediately.",
+      "url": "https://developers.strava.com/docs/authentication",
+      "quote": "Once a new refresh token is returned, the older refresh token is invalidated immediately.",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Strava is introducing a new API base address at api-v3.strava.com starting January 4, 2027.",
+      "url": "https://developers.strava.com/docs/changelog",
+      "quote": "The new base URL will be available starting January 4, 2027",
+      "check": "found"
+    },
+    {
+      "kind": "estimate",
+      "text": "Building and testing the OAuth flow, token refresh logic, and webhooks takes about one to two days of hands-on work.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "No published review time was found; Strava explicitly states it does not commit to a fixed review timeline.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "aiStatus": "banned",
+  "ai": "Strava’s policy bans using its data to build or run any AI application. Its own MCP server is only for a person using their own data."
+}

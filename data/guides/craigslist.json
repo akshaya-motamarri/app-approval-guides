@@ -1,0 +1,122 @@
+{
+  "outcome": "no_oauth",
+  "slug": "craigslist",
+  "name": "Craigslist",
+  "website": "https://www.craigslist.org",
+  "message": "Craigslist does not offer public OAuth for outside developers to connect user accounts. Its bulk posting API is restricted to approved high volume paid posters in specific U.S. categories, and its terms ban unauthorized software from interacting with the site. If you work with a qualifying business poster, you can apply for a paid posting account, or otherwise build without a direct Craigslist account connection.",
+  "checkedOn": "2026-12-26",
+  "origin": "generated",
+  "difficulty": "May be blocked",
+  "summary": "Craigslist does not provide a public OAuth system for outside developers to connect user accounts. Its terms ban unauthorized software from interacting with the site, and its bulk posting API is limited to approved high volume paid posters.",
+  "effort": "Not available",
+  "wait": "No published time found",
+  "blocker": {
+    "text": "No public OAuth for outside developers",
+    "confirmed": true
+  },
+  "ai": null,
+  "managed": "unlisted",
+  "need": "Probably. We did not find this app in Composio’s directory of OAuth apps.",
+  "path": [
+    {
+      "title": "Check eligibility",
+      "note": "Only high volume paid posters qualify"
+    },
+    {
+      "title": "Apply for account",
+      "note": "Request a paid posting account"
+    },
+    {
+      "title": "Call for bulk API",
+      "note": "Case by case approval required"
+    },
+    {
+      "title": "No user OAuth",
+      "note": "Outside user connections are unavailable"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Review the terms of use",
+      "detail": "Read the Craigslist Terms of Use to confirm that unauthorized software cannot interact with user accounts.",
+      "who": "you"
+    },
+    {
+      "title": "Check bulk posting eligibility",
+      "detail": "Verify whether your use case involves hundreds of paid postings per month in eligible U.S. categories.",
+      "who": "you"
+    },
+    {
+      "title": "Apply for a paid posting account",
+      "detail": "Submit the online application for a paid posting account if your business qualifies as a high volume poster.",
+      "who": "you"
+    },
+    {
+      "title": "Contact Craigslist for API access",
+      "detail": "Call the bulk posting line to request case by case approval for the bulk posting interface.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "You want everyday users to connect their personal Craigslist accounts with OAuth.",
+      "fix": "Craigslist does not offer public OAuth, so you cannot build this login flow."
+    },
+    {
+      "problem": "Your AI agent needs to read listings or post on behalf of general users.",
+      "fix": "Do not scrape or automate the site without a separate written or electronic agreement, as the terms include liquidated damages."
+    },
+    {
+      "problem": "You cannot read the bulk posting API documentation page.",
+      "fix": "Contact Craigslist directly if you qualify as a high volume paid poster, because the documentation page did not load readable text."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Craigslist Terms of Use prohibit using or providing software that interacts with Craigslist unless licensed in a separate agreement.",
+      "url": "https://www.craigslist.org/about/terms.of.use.en",
+      "quote": "Unless licensed by us in a separate written or electronic agreement, you agree not to use or provide software",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Craigslist Terms of Use ban copying or collecting content using robots, scripts, scrapers, or any automated equivalent.",
+      "url": "https://www.craigslist.org/about/terms.of.use.en",
+      "quote": "You agree not to copy/collect CL content via robots, spiders, scripts, scrapers, crawlers, or any automated or manual equivalent",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Access to the bulk posting interface is granted on a case by case basis only to high volume posters in specific paid U.S. categories.",
+      "url": "https://www.craigslist.org/about/bulk_posting_interface",
+      "quote": "Access to the bulk posting interface is granted to high volume posters (hundreds of postings per month or more) on a case-by-case basis",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Paid posting account applications can take up to seven business days to activate.",
+      "url": "https://www.craigslist.org/about/help/billing/paid-posting-account/features",
+      "quote": "This process is usually quick, but please allow up to seven (7) business days.",
+      "check": "found"
+    },
+    {
+      "kind": "estimate",
+      "text": "Public OAuth is not available, so there is no standard OAuth setup effort to estimate for outside developers.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "I read the Craigslist Terms of Use and Privacy Policy and found no specific mention of AI or training models.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "No public OAuth review time is published, and the bulk posting API documentation page returned no readable text.",
+      "url": null,
+      "quote": null
+    }
+  ]
+}

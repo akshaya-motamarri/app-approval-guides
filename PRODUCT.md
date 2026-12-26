@@ -1,0 +1,153 @@
+# App approval guides: product document (PRD)
+
+Status: draft, 26 December 2026. Five guides are researched. Live research works and has had a small real test.
+
+## 1. Problem
+
+A developer building an AI agent wants users to connect an app such as Gmail. First they may need to register an OAuth app with the provider and get it approved.
+
+They can't easily tell whether that takes an hour or several weeks, or whether something will block them completely. The rules are spread over many pages and they change.
+
+**The question we answer: "Can I launch with this app, when, and what could stop me?"**
+
+## 2. Who it is for
+
+| User | What they need |
+|---|---|
+| **Main:** a developer at a small team building an AI agent | Decide whether to support an app, then get through setup |
+| **Second:** a teammate who receives the guide, such as a founder or lawyer | Understand their part without a call |
+| **Third:** the developer's coding agent | Clear steps it can carry out |
+
+**Job to be done:** *When I plan to add an app to my agent, I want to know the effort, the wait and the blockers, so I can choose what to build and start the slow parts early.*
+
+These users come from the assignment brief. We have not interviewed developers, so this is an assumption to test.
+
+## 3. What we learned from research
+
+We read official pages for five apps and re-checked the key claims against the live pages.
+
+| App | What we found | What it means for the product |
+|---|---|---|
+| Gmail | Composio already offers a shared app. Your own app can need a review of about 6 weeks and a yearly security assessment. | Ask "do you need this at all?" first |
+| Spotify | The policy restricts AI agents and assistants. How far the rule goes is unclear. | Check for policy blockers before listing steps |
+| Shopify | The one-store or many-stores choice can't be changed later. | Warn about permanent choices early |
+| DocuSign | Manual review usually takes 24–48 hours, but public apps must join a partner program. | A short review does not mean a short path |
+| PostHog MCP | No manual registration. You host a small file. | Some apps need a very different, much shorter guide |
+
+**Main insight:** the hard part is often not the form. It is a rule or choice that developers discover too late.
+
+## 4. Goals and non-goals
+
+**Goals**
+1. A developer understands the difficulty, wait and biggest blocker from the top of the guide.
+2. Every important claim shows whether it was tested, sourced, estimated or unknown.
+3. An unfamiliar app gets a useful, shareable guide while the developer waits.
+
+**Not doing now**
+- All 100 guides. The brief asks for a few varied ones.
+- User accounts, payments or saved workspaces.
+- Submitting applications for the developer. That needs their identity, legal acceptance and credentials.
+
+## 5. What we will build, in order
+
+| Priority | Feature | Why |
+|---|---|---|
+| **Must** | Live research for any app name or website | The reviewers will test it, and it is the riskiest part |
+| **Must** | Guide with verdict, path, steps, blockers and evidence | This is the core value |
+| **Must** | A permanent link for each guide | Guides must be shareable |
+| **Must** | Honest results for "no OAuth", "not found" and "unclear" | A confident wrong answer costs weeks |
+| **Should** | "Copy for my coding agent", and a plain text version of every guide | Agents can do part of the setup, so our guides should work for agents too |
+| **Should** | "Are AI agents allowed?" Yes, with limits, no, or we couldn't confirm | Our users build agents, so a ban can end the project |
+| **Should** | Filters on the home page | Finding an app you can launch now gets harder as the library grows |
+| **Should** | Draft email to the provider when a fact is missing | Gives a next step at a dead end |
+| **Later** | Re-check guides on a schedule and report changes | Provider rules change often |
+| **Later** | Developers report their real waiting times | The best source for facts providers don't publish |
+
+## 6. User stories and acceptance criteria
+
+**Story 1: Decide.** As a developer planning an integration, I want the difficulty, wait and biggest blocker first, so that I can decide whether to support the app.
+- [ ] The verdict appears before the steps.
+- [ ] The guide says whether Composio already offers a shared app.
+- [ ] A policy that could block the product appears in the verdict, not only in the details.
+
+**Story 2: Trust.** As a developer, I want to see where each claim comes from, so that I know what to rely on.
+- [ ] Every sourced claim links to a page and has a quote that was found on that page.
+- [ ] If no waiting time is found, the guide says so and gives no number.
+- [ ] Our own estimates are labelled as estimates.
+
+**Story 3: Ask about any app.** As a developer, I want to enter an app that isn't in the library, so that I am not stuck.
+- [ ] A name or a website both work.
+- [ ] Progress is visible while the agent works.
+- [ ] An app with no OAuth gets a clear answer, not an invented OAuth guide.
+- [ ] A made-up or unclear name is reported as not found.
+- [ ] If research fails, the page says what happened and offers another try.
+
+**Story 4: Share.** As a developer, I want to send the guide to a teammate, so that they can do their part.
+- [ ] Each guide has its own link that opens without new research.
+- [ ] The guide makes sense without extra explanation.
+
+**Story 5: Divide the work.** As a developer, I want to know what an agent can do and what I must do, so that nothing waits on the wrong one.
+- [ ] Every step is marked "You" or "AI can help".
+- [ ] Sign-ins, legal terms and payments are always marked "You".
+
+## 7. How live research should work
+
+1. Identify the right company and its official website.
+2. Check Composio's directory: is there already a shared app?
+3. Find how sign-in works: OAuth, automatic registration, or neither.
+4. Look for policy blockers, then setup, review rules and waiting times.
+5. Check each quoted claim against the page it came from. Drop or mark any that don't match.
+6. Publish the guide, including what was not found.
+
+## 8. How we will know it works
+
+Targets are proposals. Nothing has been measured yet.
+
+| Measure | Target |
+|---|---|
+| **Main:** guides where a developer completes the first step | Set after first real use |
+| Sourced claims that match their source, checked by hand | 95% or more |
+| Invented waiting times | 0 |
+| Unfamiliar apps that get a useful guide or an honest "can't tell" | 9 of 10 test apps |
+| Time to generate a guide | Under 3 minutes |
+
+## 9. Risks
+
+| Risk | What we do |
+|---|---|
+| The AI states something false | Check claims against sources and show uncertainty |
+| A source is out of date | Show the date checked. Prefer the newest official page |
+| Two official pages disagree | Show both, as we do for Gmail's review time |
+| A web page tries to give the AI instructions | Treat page text as information only |
+| Free AI and search allowances run out | Daily limit, saved guides, a second free model and a clear message |
+| A free AI model makes more mistakes | Check quotes with separate code, and test on unfamiliar apps before launch |
+
+## 10. Key decisions
+
+| Decision | Reason | What we gave up |
+|---|---|---|
+| Put the verdict before the steps | Developers must decide before they follow steps | Steps are lower on the page |
+| Draw the path in stages: green to go ahead, yellow where approval is needed, red if the rules may ban AI agents | "How far can I get on my own?" is the question behind every guide | The point where approval starts is our reading of the sources, not a quoted fact |
+| Open with "Do you need your own app?" | It can save weeks of work | Some visitors will leave early, which is fine |
+| Label our time estimates as ours | Providers don't publish hands-on time | The page looks less certain |
+| Use free AI and search services | The project has no budget, and anyone can run it at no cost | Daily limits, possibly slower or weaker answers, and Google may use what we send to improve its products |
+| Host free on Render and keep new guides in Upstash | Shared links must keep working after the free host restarts | One more account, and a slow first visit after a quiet spell |
+| Replace Slack, GitHub and LinkedIn from the first sample | Composio already manages all three | We lose some familiar names |
+
+## 11. Corrections and gaps so far
+
+- **Corrected:** the first sample said Gmail could take "weeks". Google estimates 6 weeks for reading email and 10 business days for sending only.
+- **Tested live on 26 December 2026:** Strava, Calendly, Xero, Craigslist and a made-up company.
+  - Successful runs took about 1 min 40 s to 2 min 25 s, except the second Xero run, which took 4 min 33 s because we had to wait for a free AI slot. That one missed the 3 minute target.
+  - Craigslist correctly got "no OAuth", and the made-up company correctly got "not found".
+  - Every quote in the finished guides was found on its page. We also compared the main claims for Strava, Calendly and Xero with the official pages by hand.
+- **Corrected after that check:** the first Xero guide missed that Xero bans using its data to train AI. Every new guide now has to answer "What are the rules on AI?"
+- **Added after that check:** AI rules for the five ready-made guides. Shopify's ban on AI training has exceptions that a short quote alone would have hidden. DocuSign's developer terms could not be opened.
+- **Still wrong sometimes:** both Xero guides said no waiting time was found. Xero gives 5 to 10 working days to review its security assessment, on a page the second run did not open.
+- **Typeform, tested the same day:** the first run hung because a free AI model never answered. We now give up on a silent model after 90 seconds and try the next. The second run finished in about 5 minutes, over the 3 minute target.
+- **Corrected in that guide:** the AI rule it found covers Typeform's own AI features, not agents that connect to it. We changed the answer to "We couldn't confirm". A matching quote does not mean the AI chose the right rule.
+- **Not finished live yet:** the newest instruction, which asks the AI to sort each app into allowed, limited or banned. We tried it on Todoist, but the day's free allowance ran out and the backup models were busy. We set that label ourselves in the nine saved guides that have one.
+- **Learned:** the main free AI model allows 20 requests a day. The site now switches between four free models.
+- **Corrected:** older Spotify advice requires 250,000 monthly users. Spotify removed that rule in December 2026.
+- **Not verified:** how far Spotify's AI agent rule reaches, Shopify's review time, and the cost of Google's security assessment and DocuSign's partner program.
+- **Not attempted:** we have not registered an OAuth app with any provider. The only live check was reading PostHog's public login settings.

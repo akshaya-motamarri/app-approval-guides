@@ -1,0 +1,132 @@
+{
+  "outcome": "guide",
+  "slug": "typeform",
+  "name": "Typeform",
+  "website": "https://www.typeform.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "generated",
+  "difficulty": "Easy",
+  "summary": "Creating an OAuth application on Typeform is self-service and available with standard accounts. You can generate your app credentials immediately without waiting for an app review.",
+  "effort": "Under an hour",
+  "wait": "No approval step found",
+  "blocker": {
+    "text": "No major blocker found",
+    "confirmed": false
+  },
+  "ai": "The only AI rule we found covers Typeform’s own AI features, not agents that connect to it. Check the developer terms before you build.",
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Create developer app",
+      "note": "Immediate self-service credentials",
+      "gate": false
+    },
+    {
+      "title": "Build OAuth flow",
+      "note": "Implement authorization code exchange",
+      "gate": false
+    },
+    {
+      "title": "Test integration",
+      "note": "Test API requests locally",
+      "gate": false
+    },
+    {
+      "title": "Launch to users",
+      "note": "Connect end users directly",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Sign in to Typeform",
+      "detail": "Log into your standard Typeform account using your login credentials.",
+      "who": "you"
+    },
+    {
+      "title": "Open Developer Apps",
+      "detail": "Click your organization menu in the upper-left corner and select Developer Apps under the Organization section.",
+      "who": "you"
+    },
+    {
+      "title": "Register your application",
+      "detail": "Click Register a new app and fill in your application name, website URL, and OAuth redirect URIs.",
+      "who": "you"
+    },
+    {
+      "title": "Save client credentials",
+      "detail": "Copy your client secret immediately as it is only displayed once, along with your assigned client ID.",
+      "who": "you"
+    },
+    {
+      "title": "Implement authorization request",
+      "detail": "Redirect users to Typeform's authorize endpoint with your required scopes to request account permissions.",
+      "who": "ai"
+    },
+    {
+      "title": "Exchange code for access token",
+      "detail": "Send a POST request with the authorization code and client secret to receive an access token.",
+      "who": "ai"
+    },
+    {
+      "title": "Configure token refresh",
+      "detail": "Include the offline scope during initial authorization to receive refresh tokens for long-term access.",
+      "who": "ai"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Access tokens expire after seven days.",
+      "fix": "Include the offline scope during user authorization to obtain a refresh token for generating new access tokens automatically."
+    },
+    {
+      "problem": "API calls fail due to rate limits.",
+      "fix": "Ensure your integration stays under the limit of two API requests per second per account."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Typeform uses OAuth 2.0 to grant third-party applications access to its APIs.",
+      "url": "https://www.typeform.com/developers/get-started/applications",
+      "quote": "Typeform uses OAuth 2.0 to secure the endpoints for the Create, Responses, and Webhooks APIs.",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Developer features and API access are available to standard Typeform account holders.",
+      "url": "https://www.typeform.com/developers/get-started",
+      "quote": "All you need is a Typeform account to use our APIs — there's no special developer account.",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Typeform limits API calls to two requests per second per account.",
+      "url": "https://www.typeform.com/developers/get-started",
+      "quote": "For the Create and Responses APIs, you can send two requests per second, per Typeform account.",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Typeform requires users of its AI features to avoid misleading people about AI-generated output and refrain from sending spam.",
+      "url": "https://www.typeform.com/ai-services",
+      "quote": "shall not mislead any person that the Output were solely human generated, and (iii) shall not generate spam.",
+      "check": "found"
+    },
+    {
+      "kind": "estimate",
+      "text": "We estimate setting up an OAuth application and basic API connection takes under an hour.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "We did not find a published approval timeframe or mandatory review requirement for self-registered OAuth apps.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "aiStatus": "unclear"
+}

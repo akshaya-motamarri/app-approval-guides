@@ -1,0 +1,143 @@
+{
+  "outcome": "guide",
+  "slug": "shopify",
+  "name": "Shopify",
+  "website": "https://www.shopify.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Hard",
+  "summary": "Connecting one store needs no review. Connecting many different stores means publishing in the Shopify App Store and passing its review.",
+  "effort": "Days to weeks",
+  "wait": "Shopify gives no time",
+  "blocker": {
+    "text": "App Store review",
+    "confirmed": true
+  },
+  "managed": "own",
+  "need": "Yes. Composio does not offer a shared app for this, so you must provide your own.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Create the app",
+      "gate": false
+    },
+    {
+      "title": "Works for testing",
+      "note": "Free development stores",
+      "gate": false
+    },
+    {
+      "title": "App Store review",
+      "note": "Shopify assigns a reviewer",
+      "gate": true
+    },
+    {
+      "title": "Open to everyone",
+      "note": "Any store can install it",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Decide: one store or many?",
+      "detail": "You can’t change this later. Many stores means “public distribution”.",
+      "who": "you"
+    },
+    {
+      "title": "Create the app and a development store",
+      "detail": "You can test with customer data here before review.",
+      "who": "you"
+    },
+    {
+      "title": "Build the three required privacy messages",
+      "detail": "AI can write the code that handles customer data requests and deletions.",
+      "who": "ai"
+    },
+    {
+      "title": "Ask for customer data access",
+      "detail": "Public apps need a review to read customer data.",
+      "who": "you"
+    },
+    {
+      "title": "Pay the App Store registration fee",
+      "detail": "A one-time $19 per Partner account.",
+      "who": "you"
+    },
+    {
+      "title": "Prepare your listing and test instructions",
+      "detail": "AI drafts them. Include a working login for the reviewer.",
+      "who": "ai"
+    },
+    {
+      "title": "Submit and reply to the reviewer",
+      "detail": "Ignoring review emails can delay your next attempt.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "You chose the wrong distribution type",
+      "fix": "It can’t be changed, so create a new app."
+    },
+    {
+      "problem": "The review fails",
+      "fix": "Common causes are missing test logins, broken pages and not opening the permission screen right after install."
+    },
+    {
+      "problem": "You don’t want a public listing",
+      "fix": "Choose “limited visibility”. It is still an App Store app."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Public apps need approval. Custom apps don’t, but are limited to one store or one Plus organization.",
+      "url": "https://shopify.dev/docs/apps/launch/distribution",
+      "quote": "Can be installed on multiple Shopify stores",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "The distribution method can’t be changed after you select it.",
+      "url": "https://shopify.dev/docs/apps/launch/distribution",
+      "quote": "You can't change the distribution method after you select it",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "The one-time registration fee is $19.",
+      "url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share",
+      "quote": "one-time fee of $19 USD per Partner account",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "App Store apps must handle three privacy messages.",
+      "url": "https://shopify.dev/docs/apps/build/compliance/privacy-law-compliance",
+      "quote": "must subscribe to the following compliance webhook topics",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Shopify’s terms ban using its data to build or train AI, with some exceptions listed in the same section.",
+      "url": "https://www.shopify.com/legal/api-terms",
+      "quote": "create, develop, train, fine tune, or improve any machine learning or artificial intelligence systems, models, or technologies",
+      "check": "found"
+    },
+    {
+      "kind": "estimate",
+      "text": "Days to weeks of work, because you are building a full App Store app.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "How long review takes. We found no figure on the official pages we read.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "You may not use Shopify data to create, train or improve AI. There are exceptions, such as written consent from Shopify.",
+  "aiStatus": "limited"
+}

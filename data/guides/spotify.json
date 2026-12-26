@@ -1,0 +1,132 @@
+{
+  "outcome": "guide",
+  "slug": "spotify",
+  "name": "Spotify",
+  "website": "https://www.spotify.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "May be blocked",
+  "summary": "Setup is simple for up to five people. But Spotify’s rules restrict AI agents, so check that before you build.",
+  "effort": "Under an hour to test",
+  "wait": "Spotify gives no time",
+  "blocker": {
+    "text": "Rules against AI agents",
+    "confirmed": true
+  },
+  "managed": "own",
+  "need": "Yes. Composio does not offer a shared app for this, so you must provide your own.",
+  "path": [
+    {
+      "title": "Read the rules",
+      "note": "AI agents are restricted",
+      "gate": false
+    },
+    {
+      "title": "Personal access",
+      "note": "You and up to 5 people",
+      "gate": false
+    },
+    {
+      "title": "Apply for Business",
+      "note": "Registered companies only",
+      "gate": true
+    },
+    {
+      "title": "Open to everyone",
+      "note": "If Spotify approves",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Check your idea against Spotify’s policy",
+      "detail": "AI can compare them, but a person must decide.",
+      "who": "ai"
+    },
+    {
+      "title": "Ask Spotify if the rule is unclear",
+      "detail": "AI drafts a question for the developer community. You post it.",
+      "who": "ai"
+    },
+    {
+      "title": "Get Spotify Premium",
+      "detail": "The app owner needs a paid Premium account.",
+      "who": "you"
+    },
+    {
+      "title": "Create the app in the dashboard",
+      "detail": "Use 127.0.0.1 for local testing. Spotify rejects “localhost”.",
+      "who": "you"
+    },
+    {
+      "title": "Add up to five testers",
+      "detail": "Only people you list can connect.",
+      "who": "you"
+    },
+    {
+      "title": "Apply for Business access",
+      "detail": "You need a registered business and must pass verification.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Your product is an AI agent",
+      "fix": "Don’t build further until Spotify confirms it is allowed."
+    },
+    {
+      "problem": "You are not a registered business",
+      "fix": "You can only stay on Personal access, with up to five other people."
+    },
+    {
+      "problem": "Your application is rejected",
+      "fix": "We found no official appeal process."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "The policy says: “Do not create an agent or assistant (including any AI agent or AI assistant)”.",
+      "url": "https://developer.spotify.com/policy",
+      "quote": "Do not create an agent or assistant (including any AI agent or AI assistant)",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "How far that rule goes. The same sentence also talks about voice control, so it could be read more narrowly.",
+      "url": "https://developer.spotify.com/policy",
+      "quote": "or any SDA that enables a user to control Spotify with their voice",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Personal access covers the owner and up to five others. Business needs a registered company.",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/access-tiers",
+      "quote": "The app owner and up to five other Spotify users",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "The old rule requiring 250,000 monthly users has been removed. Older advice may be out of date.",
+      "url": "https://developer.spotify.com/documentation/web-api/references/changes/december-2026",
+      "quote": "The requirement for 250,000 monthly active users has been removed",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Spotify makes no promise on processing times.",
+      "url": "https://developer.spotify.com/policy",
+      "quote": "Spotify makes no guarantees or promises on processing times",
+      "check": "found"
+    },
+    {
+      "kind": "estimate",
+      "text": "Under an hour to set up testing.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "Spotify’s policy says not to create an AI agent or assistant. Ask Spotify before you build.",
+  "aiStatus": "banned"
+}
