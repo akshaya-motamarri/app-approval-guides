@@ -63,7 +63,11 @@ const FILTERS = [
 
 async function home() {
   const me = ++view;
-  paint("App approval guides", `<section class="wrap home"><h1>Get your OAuth app approved, step by step</h1><p class="big">Type the app you want your AI agent to connect to. You get a guide with the steps, the wait for approval and the rules on AI agents.</p>${search()}<p>If we don’t have a guide yet, AI researches the app and writes one, usually in 2 to 5 minutes.</p></section>
+  paint("App approval guides", `<section class="wrap home"><h1>Get your OAuth app approved, step by step</h1><p class="big">Type the app you want your AI agent to connect to. You get a guide with the steps, the wait for approval and the rules on AI agents.</p>${search()}<p>If we don’t have a guide yet, AI researches the app and writes one, usually in 2 to 5 minutes.</p>
+    <details class="learn"><summary>New to OAuth? Start here</summary><dl>
+    <div><dt>What is OAuth?</dt><dd>It lets people connect their account to your app without giving you their password. They see what your app wants to access, and they can remove that access later.</dd></div>
+    <div><dt>Why do I need an OAuth app?</dt><dd>You register your app with the company, such as Google. That tells the company which app is asking and what it wants to access. Sometimes you can use an app that Composio has already registered.</dd></div>
+    <div><dt>Why does approval take time?</dt><dd>Some companies check your app before everyone can use it, especially if it reads private data such as emails. Others need no approval at all.</dd></div></dl></details></section>
     <section class="wrap" id="guides"><div class="bar"><div><h2>Or open a saved guide</h2><p class="lead">See how far you can get on your own, and where approval starts.</p></div><div class="tabs" id="tabs">${FILTERS.map(([name], i) => `<button type="button" aria-pressed="${!i}">${name}</button>`).join("")}</div></div>
     <div class="key"><span><i class="g"></i>Go ahead</span><span><i class="w"></i>Approval needed</span><span><i class="a"></i>After approval</span><span><i class="s"></i>Check the rules first</span></div>
     <div class="heads" aria-hidden="true"><span>App</span><span>Path to launch</span><span>Are AI agents allowed?</span><span>Biggest problem</span></div><div class="apps" id="apps" aria-live="polite"></div></section>`, { home: true });

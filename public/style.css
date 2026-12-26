@@ -44,6 +44,9 @@ kbd{position:absolute;right:14px;top:50%;translate:0 -50%;min-width:26px;padding
 .btn.main{background:var(--act);border-color:var(--act);color:var(--onact)}.btn.main:hover{text-decoration:underline}
 form .btn{min-height:58px;padding:0 26px}.btn:disabled{opacity:.6;cursor:wait}
 .find+p{margin-top:12px;color:var(--soft)}
+.learn{margin-top:14px;max-width:720px}
+.learn summary{display:list-item;width:fit-content;padding:9px 0;color:var(--act);font-weight:700;cursor:pointer}.learn summary:hover{text-decoration:underline}
+.learn dl{display:grid;gap:18px;margin-top:6px;padding:20px 22px;border-radius:10px;background:var(--panel)}.learn dt{font-weight:700}.learn dd{margin-top:3px}
 .alert:not(:empty){margin-top:14px;padding:13px 16px;border-radius:10px;background:var(--stop);color:var(--onstop)}
 
 .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 8px;border-radius:7px;font-size:15px;font-weight:700;white-space:nowrap;justify-self:start}

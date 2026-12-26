@@ -1,6 +1,6 @@
 # App approval guides: product document (PRD)
 
-Status: draft, 26 December 2026. Five guides are researched. Live research works and has had a small real test.
+Status: online at https://app-approval-guides.onrender.com, 26 December 2026. Five guides were researched with AI and had their main facts checked. Five more were written by the live research. Live research has finished guides on our own computer, but not yet on the public site.
 
 ## 1. Problem
 
@@ -155,7 +155,7 @@ Targets are proposals. Nothing has been measured yet.
 - **Tested live on 26 December 2026:** Strava, Calendly, Xero, Craigslist and a made-up company.
   - Successful runs took about 1 min 40 s to 2 min 25 s, except the second Xero run, which took 4 min 33 s because we had to wait for a free AI slot. That one missed the 3 minute target.
   - Craigslist correctly got "no OAuth", and the made-up company correctly got "not found".
-  - Every quote in the finished guides was found on its page. We also compared the main claims for Strava, Calendly and Xero with the official pages by hand.
+  - Every quote in the finished guides was found on its page. We also used an AI assistant to compare the main claims for Strava, Calendly and Xero with the official pages.
 - **Corrected after that check:** the first Xero guide missed that Xero bans using its data to train AI. Every new guide now has to answer "What are the rules on AI?"
 - **Added after that check:** AI rules for the five ready-made guides. Shopify's ban on AI training has exceptions that a short quote alone would have hidden. DocuSign's developer terms could not be opened.
 - **Still wrong sometimes:** both Xero guides said no waiting time was found. Xero gives 5 to 10 working days to review its security assessment, on a page the second run did not open.
