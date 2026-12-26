@@ -1,0 +1,121 @@
+{
+  "outcome": "guide",
+  "slug": "uber",
+  "name": "Uber",
+  "website": "https://www.uber.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Hard",
+  "summary": "You can build and test ride booking with your own account. To let other people book rides, Uber must approve your finished app.",
+  "effort": "Several days",
+  "wait": "No published time found",
+  "blocker": {
+    "text": "Uber must approve ride booking",
+    "confirmed": true
+  },
+  "managed": "unlisted",
+  "need": "Probably. We did not find this app in Composio’s directory of OAuth apps.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Create the app",
+      "gate": false
+    },
+    {
+      "title": "Test it",
+      "note": "Your own team only",
+      "gate": false
+    },
+    {
+      "title": "Uber review",
+      "note": "Your app must be finished",
+      "gate": true
+    },
+    {
+      "title": "Open to everyone",
+      "note": "People can book rides",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Check your idea against Uber’s rules",
+      "detail": "Comparing Uber with other ride apps is not allowed.",
+      "who": "ai"
+    },
+    {
+      "title": "Create the app",
+      "detail": "Use the Uber developer dashboard.",
+      "who": "you"
+    },
+    {
+      "title": "Build and test it",
+      "detail": "Use Uber’s test mode so no real car comes.",
+      "who": "ai"
+    },
+    {
+      "title": "Ask the user before booking",
+      "detail": "A ride costs money, so get a clear yes.",
+      "who": "ai"
+    },
+    {
+      "title": "Write a public privacy policy",
+      "detail": "Say how you store and use people’s data.",
+      "who": "ai"
+    },
+    {
+      "title": "Ask for Full Access",
+      "detail": "Send a video or screenshots of your finished app.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Other people can’t book rides",
+      "fix": "Ask for Full Access. Before that, only your team can."
+    },
+    {
+      "problem": "Your app compares ride prices",
+      "fix": "Uber’s terms don’t allow this. Show Uber on its own."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Booking rides is limited to your team at first.",
+      "url": "https://developer.uber.com/docs/riders/guides/scopes",
+      "quote": "By default, privileged scopes are limited to your development team",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Your app must be finished before the review.",
+      "url": "https://developer.uber.com/docs/riders/guides/scopes",
+      "quote": "your application must be complete when requesting Full Access",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "You may not train AI on Uber data.",
+      "url": "https://developer.uber.com/docs/riders/terms-of-use",
+      "quote": "develop, train, or fine-tune any artificial intelligence, machine learning",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "You may not show Uber next to its competitors.",
+      "url": "https://developer.uber.com/docs/riders/terms-of-use",
+      "quote": "include any underlying Uber platform or product with competitors in any aggregated view",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "How long Uber’s review takes.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no ban on AI agents. You may not train AI on Uber data or show Uber next to its competitors.",
+  "aiStatus": "limited"
+}

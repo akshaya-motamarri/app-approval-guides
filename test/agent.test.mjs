@@ -117,3 +117,9 @@ test("a model that goes silent is replaced", async (t) => {
   assert.equal(r.draft.name, "Acme");
   assert.deepEqual(sent, ["quiet", "ok"]);
 });
+
+test("the free allowance resets at midnight Pacific time, in winter and summer", async () => {
+  const { nextReset } = await import("../lib/agent.mjs");
+  assert.equal(nextReset(Date.parse("2026-12-26T15:30:12.345Z")), "2026-12-27T08:00:00.000Z");
+  assert.equal(nextReset(Date.parse("2026-07-01T06:59:00Z")), "2026-07-01T07:00:00.000Z");
+});

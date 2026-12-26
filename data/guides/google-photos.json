@@ -1,0 +1,116 @@
+{
+  "outcome": "guide",
+  "slug": "google-photos",
+  "name": "Google Photos",
+  "website": "https://photos.google.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Medium",
+  "summary": "People can pick photos to share with your app. Your app can’t see their whole library, and Google must review it first.",
+  "effort": "A few days",
+  "wait": "No published time found",
+  "blocker": {
+    "text": "Your app can’t see the whole library",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Create a Google project",
+      "gate": false
+    },
+    {
+      "title": "Works for testing",
+      "note": "Up to 100 test users",
+      "gate": false
+    },
+    {
+      "title": "Google review",
+      "note": "Needed for every public app",
+      "gate": true
+    },
+    {
+      "title": "Open to everyone",
+      "note": "People pick the photos",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create a project in Google Cloud",
+      "detail": "Turn on the Google Photos Picker API.",
+      "who": "you"
+    },
+    {
+      "title": "Plan around picked photos",
+      "detail": "Your app only gets what people choose.",
+      "who": "ai"
+    },
+    {
+      "title": "Add test users and try it",
+      "detail": "You can add up to 100 people.",
+      "who": "you"
+    },
+    {
+      "title": "Prepare a homepage and privacy policy",
+      "detail": "AI can draft both. They must sit on a domain you own.",
+      "who": "ai"
+    },
+    {
+      "title": "Submit for Google’s review",
+      "detail": "Record a short video of your app.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Your app needs the whole library",
+      "fix": "Google removed this for outside apps. Ask people to pick photos."
+    },
+    {
+      "problem": "Users see an “unverified app” screen",
+      "fix": "This is normal before verification. It goes away once Google verifies your app."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "To use someone’s own photos, they must pick them.",
+      "url": "https://developers.google.com/photos/support/updates",
+      "quote": "Apps needing users to select from their entire library should migrate to the new Google Photos Picker API",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Google must review your app before a public launch.",
+      "url": "https://developers.google.com/photos/overview/configure-your-app",
+      "quote": "your app must be reviewed by Google",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Testing allows 100 users.",
+      "url": "https://support.google.com/cloud/answer/15549945",
+      "quote": "limited to up to 100 test users",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "You may not use people’s photos to train wider AI models.",
+      "url": "https://developers.google.com/photos/support/api-policy",
+      "quote": "improve a machine learning or artificial intelligence model beyond that specific user's personalized model",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "How long this review takes. Google says about 10 business days for “sensitive” permissions, but we couldn’t confirm that Photos is in that group.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no ban on AI agents. You may not use people’s photos to train AI, except a model personal to that user.",
+  "aiStatus": "limited"
+}

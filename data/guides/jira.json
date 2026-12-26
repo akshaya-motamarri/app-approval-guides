@@ -1,0 +1,109 @@
+{
+  "outcome": "guide",
+  "slug": "jira",
+  "name": "Jira",
+  "website": "https://www.atlassian.com/software/jira",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Medium",
+  "summary": "You can share your app by link without a review. People will see a warning until Atlassian approves it.",
+  "effort": "A few days",
+  "wait": "10–15 business days",
+  "blocker": {
+    "text": "A warning until you are approved",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Only you can use it",
+      "gate": false
+    },
+    {
+      "title": "Share by link",
+      "note": "People see a warning",
+      "gate": false
+    },
+    {
+      "title": "Atlassian review",
+      "note": "Removes the warning",
+      "gate": true
+    },
+    {
+      "title": "Open to everyone",
+      "note": "No warning",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create the app",
+      "detail": "Use the Atlassian developer console.",
+      "who": "you"
+    },
+    {
+      "title": "Choose the smallest permissions",
+      "detail": "AI can list what each feature needs.",
+      "who": "ai"
+    },
+    {
+      "title": "Build the OAuth connection",
+      "detail": "AI can write the sign-in and Jira code.",
+      "who": "ai"
+    },
+    {
+      "title": "Turn on sharing",
+      "detail": "Then copy the link for your users.",
+      "who": "you"
+    },
+    {
+      "title": "Submit for review",
+      "detail": "This is done through the Marketplace.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Only you can install the app",
+      "fix": "Turn on sharing in the Distribution page."
+    },
+    {
+      "problem": "The app can’t do something",
+      "fix": "It can only do what the user is allowed to do in Jira."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "People see a warning before approval.",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+      "quote": "are warned that the app has not yet been reviewed by Atlassian",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Your app is private at first.",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+      "quote": "it's private by default",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Approval takes 10–15 business days.",
+      "url": "https://developer.atlassian.com/platform/marketplace/app-approval-guidelines/",
+      "quote": "Approvals take 10-15 business days",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether Atlassian limits AI agents. We found no clear rule on the pages we read.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no clear rule. Read the developer terms before you build.",
+  "aiStatus": "unclear"
+}

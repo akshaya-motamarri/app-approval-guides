@@ -1,0 +1,115 @@
+{
+  "outcome": "guide",
+  "slug": "trello",
+  "name": "Trello",
+  "website": "https://trello.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Easy",
+  "summary": "Create a Power-Up, get a key, and people can connect. We found no approval step for this.",
+  "effort": "Under a day",
+  "wait": "No approval step found",
+  "blocker": {
+    "text": "You must create a Power-Up first",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Create a Power-Up",
+      "gate": false
+    },
+    {
+      "title": "Get your key",
+      "note": "From the Power-Up’s settings",
+      "gate": false
+    },
+    {
+      "title": "Test it",
+      "note": "Use your own boards",
+      "gate": false
+    },
+    {
+      "title": "Open to everyone",
+      "note": "People click Allow",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create a Power-Up",
+      "detail": "This is Trello’s name for an app.",
+      "who": "you"
+    },
+    {
+      "title": "Get your API key",
+      "detail": "Find it in the Power-Up’s settings.",
+      "who": "you"
+    },
+    {
+      "title": "Build the connection",
+      "detail": "AI can write the Allow page link and the code.",
+      "who": "ai"
+    },
+    {
+      "title": "Choose the smallest access",
+      "detail": "Ask only to read if you don’t change boards.",
+      "who": "ai"
+    },
+    {
+      "title": "Try it on a test board",
+      "detail": "Then share your app.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "You can’t find the API key",
+      "fix": "Create a Power-Up first. The key is inside it."
+    },
+    {
+      "problem": "The connection stops working",
+      "fix": "The token may have expired. Ask the user to connect again."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "You need a Power-Up to get a key.",
+      "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/api-introduction/",
+      "quote": "you first need to have created a Trello Power-Up",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Your app never sees people’s passwords.",
+      "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/api-introduction/",
+      "quote": "your application never has to deal with storing or handling usernames or passwords",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "People can remove your app’s access at any time.",
+      "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/authorization/",
+      "quote": "Users are able to revoke a token by clicking on the Revoke button",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether a public Power-Up listing needs a review. We could not open Trello’s page about it.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether Trello limits AI agents. We found no clear rule on the pages we read.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no clear rule. Read the developer terms before you build.",
+  "aiStatus": "unclear"
+}

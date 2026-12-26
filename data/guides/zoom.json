@@ -1,0 +1,116 @@
+{
+  "outcome": "guide",
+  "slug": "zoom",
+  "name": "Zoom",
+  "website": "https://zoom.us",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Medium",
+  "summary": "Private apps for your own Zoom account need no review. Public and unlisted apps go through a full review with a security test.",
+  "effort": "Several days",
+  "wait": "No published time found",
+  "blocker": {
+    "text": "Security review for outside users",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Create the app",
+      "gate": false
+    },
+    {
+      "title": "Your own account",
+      "note": "Private and beta apps",
+      "gate": false
+    },
+    {
+      "title": "Zoom review",
+      "note": "Includes a security test",
+      "gate": true
+    },
+    {
+      "title": "Open to everyone",
+      "note": "Public or unlisted",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create the app",
+      "detail": "Sign in to the Zoom App Marketplace.",
+      "who": "you"
+    },
+    {
+      "title": "Choose and explain permissions",
+      "detail": "Zoom may reject any you don’t need.",
+      "who": "ai"
+    },
+    {
+      "title": "Build and test the connection",
+      "detail": "Test with people in your own Zoom account.",
+      "who": "ai"
+    },
+    {
+      "title": "Write the security details",
+      "detail": "Describe your technology and how you handle data.",
+      "who": "ai"
+    },
+    {
+      "title": "Submit for review",
+      "detail": "Reply to any feedback from Zoom.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Someone outside your account can’t connect",
+      "fix": "Private and beta apps only work inside your account. Submit for review."
+    },
+    {
+      "problem": "Zoom rejects a permission",
+      "fix": "Remove it, or explain why your app needs it."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Public and unlisted apps are reviewed.",
+      "url": "https://developers.zoom.us/docs/distribute/app-review-process/",
+      "quote": "Public and unlisted apps undergo a dedicated review process",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Private and beta apps don’t need a review.",
+      "url": "https://developers.zoom.us/docs/distribute/app-review-process/",
+      "quote": "Private and beta apps do not require review",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Beta apps only work for people in your Zoom account.",
+      "url": "https://developers.zoom.us/docs/integrations/create/",
+      "quote": "we allow beta app access only to members of the developer's Zoom account",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Zoom limits the use of customer content for AI training.",
+      "url": "https://explore.zoom.us/en/legal/zoom-api-license-and-tou/",
+      "quote": "to train, develop, evaluate, test, improve, or modify AI models",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "How long Zoom’s review takes.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "Zoom’s API terms cover AI products. You may not use customer content to train AI without permission.",
+  "aiStatus": "limited"
+}

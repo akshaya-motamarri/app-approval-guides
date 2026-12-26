@@ -1,0 +1,116 @@
+{
+  "outcome": "guide",
+  "slug": "canva",
+  "name": "Canva",
+  "website": "https://www.canva.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Medium",
+  "summary": "A public app must pass Canva’s review. A private app for your own team needs Canva’s Enterprise plan.",
+  "effort": "A few days",
+  "wait": "Canva gives no time",
+  "blocker": {
+    "text": "Canva review for public apps",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Choose who it’s for",
+      "note": "You can’t change this later",
+      "gate": false
+    },
+    {
+      "title": "Build and test",
+      "note": "Use your own account",
+      "gate": false
+    },
+    {
+      "title": "Canva review",
+      "note": "For public apps",
+      "gate": true
+    },
+    {
+      "title": "Open to everyone",
+      "note": "Any Canva user",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Choose public or private",
+      "detail": "Think first. You can’t change it later.",
+      "who": "you"
+    },
+    {
+      "title": "Create the app",
+      "detail": "Use Canva’s developer portal.",
+      "who": "you"
+    },
+    {
+      "title": "Build the OAuth connection",
+      "detail": "AI can write the sign-in and design code.",
+      "who": "ai"
+    },
+    {
+      "title": "Go through the checklist",
+      "detail": "AI can compare your app with Canva’s list.",
+      "who": "ai"
+    },
+    {
+      "title": "Submit for review",
+      "detail": "Add a test login and clear steps.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "You chose the wrong type",
+      "fix": "Create a new app. The choice is fixed."
+    },
+    {
+      "problem": "You need a private app but have no Enterprise plan",
+      "fix": "Build a public app, or ask your company to upgrade."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Public apps must pass a review.",
+      "url": "https://www.canva.dev/docs/connect/submission-checklist/",
+      "quote": "it must go through and pass Canva's review process",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "You choose public or private once.",
+      "url": "https://www.canva.dev/docs/connect/creating-integrations/",
+      "quote": "You can't change this after the app is created",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Canva won’t give an average review time.",
+      "url": "https://www.canva.dev/docs/apps/app-review-process/",
+      "quote": "it's not practical for us to provide an average or expected duration",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "You may not present AI-made work as made by a person.",
+      "url": "https://www.canva.dev/docs/apps/restricted-uses/",
+      "quote": "presenting AI-generated Outputs as human-created",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "If the holidays slow it down. A Canva community post says reviewers are away until 4 January 2027.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no ban on AI agents. You may not present AI-made designs as made by a person.",
+  "aiStatus": "limited"
+}

@@ -1,0 +1,113 @@
+{
+  "outcome": "guide",
+  "slug": "figma",
+  "name": "Figma",
+  "website": "https://www.figma.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Medium",
+  "summary": "Apps for your own team need no review. A public app must be approved by Figma before anyone outside can connect.",
+  "effort": "A few days",
+  "wait": "No official time. Forum posts say 5–10 business days or longer",
+  "blocker": {
+    "text": "Figma review for public apps",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Your app is a draft",
+      "gate": false
+    },
+    {
+      "title": "Your own team",
+      "note": "Publish it as private",
+      "gate": false
+    },
+    {
+      "title": "Figma review",
+      "note": "For public apps",
+      "gate": true
+    },
+    {
+      "title": "Open to everyone",
+      "note": "Any Figma user",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create the app",
+      "detail": "It starts as a draft.",
+      "who": "you"
+    },
+    {
+      "title": "Choose private or public",
+      "detail": "Private works only for your team or organisation.",
+      "who": "you"
+    },
+    {
+      "title": "Choose the smallest permissions",
+      "detail": "AI can list what each feature needs.",
+      "who": "ai"
+    },
+    {
+      "title": "Build the OAuth connection",
+      "detail": "AI can write the sign-in and design code.",
+      "who": "ai"
+    },
+    {
+      "title": "Write test steps for the reviewer",
+      "detail": "Add a video if you can.",
+      "who": "ai"
+    },
+    {
+      "title": "Submit for review",
+      "detail": "Give the reviewer a login that works.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Teammates can’t connect",
+      "fix": "The app is still a draft. Publish it as private."
+    },
+    {
+      "problem": "The review takes weeks",
+      "fix": "Ask in Figma’s forum. Others report waits of a month."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Figma reviews every public app.",
+      "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+      "quote": "When you publish a public OAuth app, Figma reviews it",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "A draft can’t be used by your team.",
+      "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+      "quote": "The app can’t be used to make requests on behalf of other users, including those in your team or organization",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "How long the review takes. Figma staff mention 5–10 business days on the forum, but some people waited a month.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether Figma limits AI agents. We found no clear rule on the pages we read.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no clear rule. Read the developer terms before you build.",
+  "aiStatus": "unclear"
+}

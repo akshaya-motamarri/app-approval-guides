@@ -1,0 +1,134 @@
+{
+  "outcome": "guide",
+  "slug": "fitbit",
+  "name": "Fitbit",
+  "website": "https://www.fitbit.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Hard",
+  "summary": "Fitbit now uses the new Google Health API. Testing is easy, but a public app needs Google’s review and a paid security check.",
+  "effort": "Several days",
+  "wait": "Google review, plus 2–6 weeks for the security check",
+  "blocker": {
+    "text": "A yearly security check that costs money",
+    "confirmed": true
+  },
+  "managed": "own",
+  "need": "Yes. Composio does not offer a shared app for this, so you must provide your own.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Create a Google project",
+      "gate": false
+    },
+    {
+      "title": "Works for testing",
+      "note": "Up to 100 test users",
+      "gate": false
+    },
+    {
+      "title": "Google review",
+      "note": "Plus a paid security check",
+      "gate": true
+    },
+    {
+      "title": "Open to everyone",
+      "note": "Security check every year",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create a project in Google Cloud",
+      "detail": "Turn on the Google Health API, not the old Fitbit one.",
+      "who": "you"
+    },
+    {
+      "title": "Add test users",
+      "detail": "Add each person’s email address.",
+      "who": "you"
+    },
+    {
+      "title": "Choose the smallest permissions",
+      "detail": "Ask only for the health data you need.",
+      "who": "ai"
+    },
+    {
+      "title": "Explain the data inside your app",
+      "detail": "Say what you collect and why. A privacy policy is not enough.",
+      "who": "ai"
+    },
+    {
+      "title": "Submit for Google’s review",
+      "detail": "Explain each permission clearly.",
+      "who": "you"
+    },
+    {
+      "title": "Complete the security check",
+      "detail": "An outside company does this, and you pay.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "You found an old Fitbit guide",
+      "fix": "Don’t follow it. Use Google’s Health API pages."
+    },
+    {
+      "problem": "Your review is delayed",
+      "fix": "Give a different, clear reason for each permission."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "The security check is repeated every year.",
+      "url": "https://developers.google.com/health/app-verification",
+      "quote": "must also complete an annual security assessment",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "It costs between $500 and $4,500.",
+      "url": "https://developers.google.com/health/app-verification",
+      "quote": "ranging from $500 to $4,500 USD",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "It takes 2–3 weeks, or 4–6 weeks for stricter checks.",
+      "url": "https://developers.google.com/health/app-verification",
+      "quote": "The security assessment can take 2-3 weeks for tier-2 applications and 4-6 weeks for tier-3 applications",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Without review, the limit is 100 users.",
+      "url": "https://developers.google.com/health/app-verification",
+      "quote": "If your app isn't verified, it's limited to 100 users",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Google Health replaces the old Fitbit API.",
+      "url": "https://developers.google.com/health",
+      "quote": "The Google Health API is the next generation of the Fitbit Web API",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "If the old Fitbit API still works. Other websites say it was switched off in late 2026, but we didn’t see a date on Google’s page.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether Google Health limits AI agents. We found no clear rule on the pages we read.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no clear rule. Read the developer terms before you build.",
+  "aiStatus": "unclear"
+}

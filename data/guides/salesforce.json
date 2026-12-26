@@ -1,0 +1,120 @@
+{
+  "outcome": "guide",
+  "slug": "salesforce",
+  "name": "Salesforce",
+  "website": "https://www.salesforce.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Hard",
+  "summary": "Each customer’s Salesforce admin must install your app before their team can use it. A public listing needs a security review.",
+  "effort": "Several days",
+  "wait": "No published time found",
+  "blocker": {
+    "text": "Each customer’s admin must install it",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Create an app in a test account",
+      "gate": false
+    },
+    {
+      "title": "Test it",
+      "note": "Use your own account",
+      "gate": false
+    },
+    {
+      "title": "Other companies",
+      "note": "Their admin installs your app",
+      "gate": true
+    },
+    {
+      "title": "Public listing",
+      "note": "Needs a security review",
+      "gate": true
+    }
+  ],
+  "steps": [
+    {
+      "title": "Get a free developer account",
+      "detail": "Use it only for testing.",
+      "who": "you"
+    },
+    {
+      "title": "Create an External Client App",
+      "detail": "Salesforce suggests this over a Connected App.",
+      "who": "you"
+    },
+    {
+      "title": "Build the OAuth connection",
+      "detail": "AI can write the sign-in and data code.",
+      "who": "ai"
+    },
+    {
+      "title": "Write steps for admins",
+      "detail": "Show how to install and approve your app.",
+      "who": "ai"
+    },
+    {
+      "title": "Test with one customer",
+      "detail": "Ask their admin to install it.",
+      "who": "you"
+    },
+    {
+      "title": "Apply for a listing",
+      "detail": "Only if you want to be on AgentExchange.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Users see an OAuth error",
+      "fix": "Their admin hasn’t installed your app yet. Send them your steps."
+    },
+    {
+      "problem": "You can’t create a Connected App",
+      "fix": "New ones are restricted. Create an External Client App."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Apps that an admin hasn’t installed are blocked for most users.",
+      "url": "https://admin.salesforce.com/blog/2025/get-ready-for-changes-to-connected-app-usage-restrictions",
+      "quote": "uninstalled connected apps will no longer be accessible to most users",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Salesforce suggests External Client Apps.",
+      "url": "https://developer.salesforce.com/docs/platform/mobile-sdk/guide/connected-apps-howto.html",
+      "quote": "we recommend using external client apps instead",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "A public listing needs a security review.",
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.packagingGuide.meta/packagingGuide/security_review_overview.htm",
+      "quote": "they must pass our security review",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "How long the security review takes, and what it costs.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "What Salesforce’s AI policy allows. We could not open that page.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no clear rule. Read the developer terms before you build.",
+  "aiStatus": "unclear"
+}

@@ -1,0 +1,115 @@
+{
+  "outcome": "guide",
+  "slug": "reddit",
+  "name": "Reddit",
+  "website": "https://www.reddit.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "May be blocked",
+  "summary": "You need Reddit’s approval before you start. A business use needs a separate agreement, so ask before you build.",
+  "effort": "A few days to apply",
+  "wait": "No published time found",
+  "blocker": {
+    "text": "Business use needs an agreement",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Read the rules",
+      "note": "They cover AI agents",
+      "gate": false
+    },
+    {
+      "title": "Ask Reddit",
+      "note": "Explain exactly what you will do",
+      "gate": true
+    },
+    {
+      "title": "Build it",
+      "note": "Only what Reddit approved",
+      "gate": false
+    },
+    {
+      "title": "Open to everyone",
+      "note": "Business use needs an agreement",
+      "gate": true
+    }
+  ],
+  "steps": [
+    {
+      "title": "Check your idea against Reddit’s rules",
+      "detail": "AI can compare them. A person must decide.",
+      "who": "ai"
+    },
+    {
+      "title": "Draft your request",
+      "detail": "Say what data you need and why.",
+      "who": "ai"
+    },
+    {
+      "title": "Send the request",
+      "detail": "Do this before you write any code.",
+      "who": "you"
+    },
+    {
+      "title": "Wait for a clear yes",
+      "detail": "Don’t use Reddit data before that.",
+      "who": "you"
+    },
+    {
+      "title": "Build only what was approved",
+      "detail": "AI can write the code.",
+      "who": "ai"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "You hear nothing back",
+      "fix": "Reddit says it only replies to proposals that fit its rules. Change your plan or choose another source."
+    },
+    {
+      "problem": "You want to charge for your app",
+      "fix": "Ask Reddit for a business agreement first."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Business use needs a separate agreement.",
+      "url": "https://redditinc.com/policies/data-api-terms",
+      "quote": "you will need to enter into a separate agreement with Reddit",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "You may not train AI on people’s posts without permission.",
+      "url": "https://redditinc.com/policies/data-api-terms",
+      "quote": "such as for training a machine learning or AI model, without the express permission of rightsholders",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Reddit can charge for access.",
+      "url": "https://redditinc.com/policies/developer-terms",
+      "quote": "Reddit reserves the right to charge fees for access and use of Reddit Services and Data",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "Reddit’s help page says you need approval before using any data, and that this covers AI agents. We read it in a browser, but our checker can’t open it.",
+      "url": "https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy",
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "How long Reddit takes to reply.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "Reddit’s rules cover AI agents too. You may not train AI on people’s posts without permission.",
+  "aiStatus": "limited"
+}

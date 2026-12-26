@@ -1,0 +1,120 @@
+{
+  "outcome": "guide",
+  "slug": "paypal",
+  "name": "PayPal",
+  "website": "https://www.paypal.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Hard",
+  "summary": "Letting people sign in with PayPal is simple. Taking payments for other businesses needs PayPal’s approval.",
+  "effort": "Several days",
+  "wait": "No published time found",
+  "blocker": {
+    "text": "Approval to handle others’ payments",
+    "confirmed": true
+  },
+  "managed": "own",
+  "need": "Yes. Composio does not offer a shared app for this, so you must provide your own.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Create a test app",
+      "gate": false
+    },
+    {
+      "title": "Test it",
+      "note": "No real money moves",
+      "gate": false
+    },
+    {
+      "title": "PayPal review",
+      "note": "Stricter for payments",
+      "gate": true
+    },
+    {
+      "title": "Go live",
+      "note": "With a verified business account",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Decide what you need",
+      "detail": "Sign-in only, or payments for other businesses?",
+      "who": "you"
+    },
+    {
+      "title": "Create a test app",
+      "detail": "Use PayPal’s developer dashboard.",
+      "who": "you"
+    },
+    {
+      "title": "Build it with test accounts",
+      "detail": "AI can write the sign-in and payment code.",
+      "who": "ai"
+    },
+    {
+      "title": "Ask the user before any payment",
+      "detail": "Never let an agent pay without a clear yes.",
+      "who": "ai"
+    },
+    {
+      "title": "Verify your business account",
+      "detail": "You need this to go live.",
+      "who": "you"
+    },
+    {
+      "title": "Apply to go live",
+      "detail": "PayPal contacts you if you need partner approval.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "You get a “401 Unauthorized” error",
+      "fix": "Your account may not be approved for that feature."
+    },
+    {
+      "problem": "Sign-in doesn’t work live",
+      "fix": "PayPal checks your privacy and terms links first. Make sure they open."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Taking payments for other businesses is only for approved partners.",
+      "url": "https://developer.paypal.com/docs/multiparty/get-started/",
+      "quote": "The PayPal Complete Payments platform is available only to approved partners",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "PayPal checks your privacy and terms links before sign-in works.",
+      "url": "https://developer.paypal.com/docs/log-in-with-paypal/integrate/",
+      "quote": "The PayPal privacy and security team reviews these URLs",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "To go live, you need a verified account.",
+      "url": "https://developer.paypal.com/api/rest/production/",
+      "quote": "you need a verified Premier or verified Business PayPal account",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "How long partner approval takes. PayPal gives 24–72 hours for some older payment features, but no time for partners.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether PayPal limits AI agents. We found no clear rule on the pages we read.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no clear rule. Read the developer terms before you build.",
+  "aiStatus": "unclear"
+}

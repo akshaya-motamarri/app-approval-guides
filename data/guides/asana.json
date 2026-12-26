@@ -1,0 +1,109 @@
+{
+  "outcome": "guide",
+  "slug": "asana",
+  "name": "Asana",
+  "website": "https://asana.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Easy",
+  "summary": "You can set your app to work in any workspace and share a link. Asana’s pages disagree on whether you also need a review.",
+  "effort": "A day or two",
+  "wait": "First reply within one week, if you need a review",
+  "blocker": {
+    "text": "Asana’s pages disagree about a review",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Create the app",
+      "gate": false
+    },
+    {
+      "title": "Test it",
+      "note": "Use your own workspace",
+      "gate": false
+    },
+    {
+      "title": "Share by link",
+      "note": "Set it to “Any workspace”",
+      "gate": false
+    },
+    {
+      "title": "Asana review",
+      "note": "Needed for the App Directory",
+      "gate": true
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create the app",
+      "detail": "Use the Asana developer console.",
+      "who": "you"
+    },
+    {
+      "title": "Choose the smallest permissions",
+      "detail": "AI can list what each feature needs.",
+      "who": "ai"
+    },
+    {
+      "title": "Build the OAuth connection",
+      "detail": "AI can write the sign-in and task code.",
+      "who": "ai"
+    },
+    {
+      "title": "Choose “Any workspace”",
+      "detail": "This lets others connect with your link.",
+      "who": "you"
+    },
+    {
+      "title": "Ask Asana if you need a review",
+      "detail": "Or submit your app to be safe.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Someone outside your workspace can’t connect",
+      "fix": "Check that sharing is set to “Any workspace”."
+    },
+    {
+      "problem": "Your review is slow",
+      "fix": "Apps that add panels inside Asana can take longer."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "One Asana page says anyone with your link can connect.",
+      "url": "https://developers.asana.com/docs/manage-distribution",
+      "quote": "This will allow users from any Asana workspace to authorize the app if they are given the authorization URL",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Another Asana page says to submit your app if other companies will use it.",
+      "url": "https://developers.asana.com/docs/app-review-process",
+      "quote": "Make your app available to users in any Asana workspace, beyond your own organization or development environment",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Asana aims to reply within one week.",
+      "url": "https://developers.asana.com/docs/app-review-process",
+      "quote": "We aim to provide an initial response on app submissions within one week",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether Asana limits AI agents. We found no clear rule on the pages we read.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no clear rule. Read the developer terms before you build.",
+  "aiStatus": "unclear"
+}

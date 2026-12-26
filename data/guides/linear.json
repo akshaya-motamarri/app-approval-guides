@@ -1,0 +1,122 @@
+{
+  "outcome": "guide",
+  "slug": "linear",
+  "name": "Linear",
+  "website": "https://linear.app",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Medium",
+  "summary": "Linear welcomes AI agents. It’s simple in your own workspace. To reach others, Linear asks you to submit to its directory.",
+  "effort": "A day or two",
+  "wait": "No published time found",
+  "blocker": {
+    "text": "Linear prefers apps from companies",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Create the app",
+      "gate": false
+    },
+    {
+      "title": "Your own workspace",
+      "note": "An admin installs it",
+      "gate": false
+    },
+    {
+      "title": "Submit to Linear",
+      "note": "For its integration directory",
+      "gate": true
+    },
+    {
+      "title": "Open to everyone",
+      "note": "Other workspaces can add it",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create a separate workspace for the app",
+      "detail": "Linear recommends this.",
+      "who": "you"
+    },
+    {
+      "title": "Create the OAuth app",
+      "detail": "An admin must do this.",
+      "who": "you"
+    },
+    {
+      "title": "Build the agent",
+      "detail": "AI can use Linear’s guides and code library.",
+      "who": "ai"
+    },
+    {
+      "title": "Make it clear it’s an AI",
+      "detail": "Linear’s guidelines ask for this.",
+      "who": "ai"
+    },
+    {
+      "title": "Submit to the directory",
+      "detail": "Explain how it helps Linear’s users.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "You are not a company",
+      "fix": "Email Linear and explain your app. It may still say yes."
+    },
+    {
+      "problem": "Someone can’t install your agent",
+      "fix": "They need to be an admin of their workspace."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Linear supports building AI agents.",
+      "url": "https://linear.app/developers/agents",
+      "quote": "You can build agents for internal use within your own workspace or for distribution to other organizations",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Linear prefers integrations built by companies.",
+      "url": "https://linear.app/docs/integration-directory",
+      "quote": "are built by formal companies",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "To reach other workspaces, submit to the directory.",
+      "url": "https://linear.app/developers/agents",
+      "quote": "To make your agent available to other workspaces, submit your agent",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "An agent should always say it’s an agent.",
+      "url": "https://linear.app/developers/aig",
+      "quote": "An agent should always disclose that it’s an agent",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "How long Linear takes to review a submission.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether other workspaces can connect before you are listed.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "Linear supports AI agents and has guides for building them.",
+  "aiStatus": "allowed"
+}

@@ -1,0 +1,109 @@
+{
+  "outcome": "guide",
+  "slug": "pinterest",
+  "name": "Pinterest",
+  "website": "https://www.pinterest.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Medium",
+  "summary": "Pinterest checks your app before you can even test it. A second check, with a video, lets other people see the Pins you create.",
+  "effort": "A few days",
+  "wait": "No published time found",
+  "blocker": {
+    "text": "Two approvals, one before testing",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Ask for Trial access",
+      "note": "Pinterest reviews your request",
+      "gate": true
+    },
+    {
+      "title": "Test it",
+      "note": "Only you can see new Pins",
+      "gate": false
+    },
+    {
+      "title": "Ask for Standard access",
+      "note": "Send a video of your app",
+      "gate": true
+    },
+    {
+      "title": "Open to everyone",
+      "note": "New Pins are public",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create the app and ask for Trial access",
+      "detail": "Add a name, purpose and privacy policy.",
+      "who": "you"
+    },
+    {
+      "title": "Build the OAuth connection",
+      "detail": "AI can write the sign-in and Pin code.",
+      "who": "ai"
+    },
+    {
+      "title": "Test it",
+      "detail": "Pins you create stay visible only to you.",
+      "who": "you"
+    },
+    {
+      "title": "Record a video",
+      "detail": "Show the sign-in and one action in Pinterest.",
+      "who": "you"
+    },
+    {
+      "title": "Ask for Standard access",
+      "detail": "Send the video with your request.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Nobody else can see your Pins",
+      "fix": "That is normal with Trial access. Ask for Standard access."
+    },
+    {
+      "problem": "Your request is refused",
+      "fix": "Check that your video shows the whole sign-in."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Pinterest reviews every app request.",
+      "url": "https://developers.pinterest.com/docs/getting-started/set-up-app/",
+      "quote": "Application requests are reviewed by Pinterest",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Standard access needs a video.",
+      "url": "https://developers.pinterest.com/docs/key-concepts/access-tiers/",
+      "quote": "Prepare a video recording of your app completing an action using the Pinterest API",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "You may not train AI on Pinterest content without permission.",
+      "url": "https://policy.pinterest.com/en/developer-guidelines",
+      "quote": "Using any Pinterest Materials to train, fine-tune, or otherwise improve or develop any artificial intelligence or machine learning models",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "How long each review takes.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no ban on AI agents. You may not train AI on Pinterest content without permission.",
+  "aiStatus": "limited"
+}

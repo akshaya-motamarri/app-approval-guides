@@ -1,0 +1,120 @@
+{
+  "outcome": "guide",
+  "slug": "bigquery",
+  "name": "BigQuery",
+  "website": "https://cloud.google.com/bigquery",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Medium",
+  "summary": "Free to try, and simple for your own data. If other people sign in with Google, you may need Google’s review.",
+  "effort": "A day or two",
+  "wait": "Depends on Google’s review of your permissions",
+  "blocker": {
+    "text": "Google review past 100 users",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Create a Google project",
+      "gate": false
+    },
+    {
+      "title": "Your own data",
+      "note": "No sign-in screen needed",
+      "gate": false
+    },
+    {
+      "title": "Up to 100 users",
+      "note": "People see a warning",
+      "gate": false
+    },
+    {
+      "title": "Google review",
+      "note": "To go past 100 users",
+      "gate": true
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create a Google Cloud project",
+      "detail": "The free sandbox needs no credit card.",
+      "who": "you"
+    },
+    {
+      "title": "Decide whose data you need",
+      "detail": "For your own data, a service account is simpler.",
+      "who": "ai"
+    },
+    {
+      "title": "Choose the smallest permissions",
+      "detail": "Read-only is enough for reports.",
+      "who": "ai"
+    },
+    {
+      "title": "Set up the consent screen",
+      "detail": "Needed when other people sign in.",
+      "who": "you"
+    },
+    {
+      "title": "Build the connection",
+      "detail": "AI can write the sign-in and query code.",
+      "who": "ai"
+    },
+    {
+      "title": "Submit for verification",
+      "detail": "Do this before you reach 100 users.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "People see an “unverified app” screen",
+      "fix": "This is normal before Google verifies your app."
+    },
+    {
+      "problem": "Your costs grow",
+      "fix": "Set a limit on how much data each query can read."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "To go past 100 users, your app must be verified.",
+      "url": "https://support.google.com/cloud/answer/13464323",
+      "quote": "Such apps will need to complete a verification, if they want to grow their user base beyond 100",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Your own data needs no verification if you use a service account.",
+      "url": "https://support.google.com/cloud/answer/13464323",
+      "quote": "The app only accesses its own data (using a Service Account)",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "You can try BigQuery without a credit card.",
+      "url": "https://docs.cloud.google.com/bigquery/docs/sandbox",
+      "quote": "without providing a credit card or creating a billing account",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "Which BigQuery permissions need a full Google review. Google shows this when you add them to your project.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether BigQuery limits AI agents. We found no clear rule on the pages we read.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no clear rule. Read the developer terms before you build.",
+  "aiStatus": "unclear"
+}

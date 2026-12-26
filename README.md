@@ -16,7 +16,7 @@ cp .env.example .env    # then add your two free keys to .env
 npm start               # http://localhost:3000
 ```
 
-The ten saved guides work without keys: five researched with AI and then checked, five written by the live AI. Live research needs two, and both services have a free plan:
+The 49 saved guides work without keys. We prepared 45 in advance with an AI assistant (Claude), which read official pages. A program then checked every quote. The site’s own live AI wrote the other four. Live research needs two, and both services have a free plan:
 
 - `GEMINI_API_KEY` from [Google AI Studio](https://aistudio.google.com/apikey)
 - `TAVILY_API_KEY` from [Tavily](https://app.tavily.com)
@@ -59,6 +59,8 @@ The product thinking, user flow and build flow are in [PRODUCT.md](PRODUCT.md).
 - A matching quote proves the words are on the page. It doesn't prove the AI understood them correctly, and it can't notice something the AI missed.
 - Some pages need JavaScript to load. If neither the AI's reading tool nor our checker returns their text, claims from them show as "Couldn't check".
 - We haven't registered an OAuth app with any provider.
+- The 45 prepared guides were researched on 26 December 2026. Rules change, so each guide shows its date and links to its sources.
+- A person has not read every guide line by line.
 - Free hosts wipe new files when they sleep. Upstash keeps new guides, but research in progress is lost and usage limits reset. The first visit after a quiet spell can take about a minute.
 - Free plans have limits. Gemini's main model allowed 20 requests a day in our test, and a guide used 5 to 7. When one model runs out, the next of four free models takes over. When all run out, new guides stop until the limit resets.
 - On Gemini's free plan, Google may use what we send to improve its products. We send only what the visitor typed and public web pages.

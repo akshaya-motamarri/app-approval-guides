@@ -1,0 +1,121 @@
+{
+  "outcome": "guide",
+  "slug": "whatsapp",
+  "name": "WhatsApp",
+  "website": "https://www.whatsapp.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "May be blocked",
+  "summary": "Fine for things like order updates and support. But if an AI assistant is your main product, WhatsApp’s terms ban it in most countries.",
+  "effort": "Several days",
+  "wait": "Usually less than one week, after business checks",
+  "blocker": {
+    "text": "Not for apps that are mainly an AI assistant",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Read the rules",
+      "note": "AI can’t be the main product",
+      "gate": false
+    },
+    {
+      "title": "Test it",
+      "note": "Use your own business number",
+      "gate": false
+    },
+    {
+      "title": "Business check, then App Review",
+      "note": "In that order",
+      "gate": true
+    },
+    {
+      "title": "Serve other businesses",
+      "note": "Limits rise after approval",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Check your idea against the AI rule",
+      "detail": "AI can compare them. A person must decide.",
+      "who": "ai"
+    },
+    {
+      "title": "Create a Meta developer app",
+      "detail": "Add the WhatsApp product.",
+      "who": "you"
+    },
+    {
+      "title": "Verify your business",
+      "detail": "You need this before App Review.",
+      "who": "you"
+    },
+    {
+      "title": "Build the connection",
+      "detail": "AI can write the sign-up and message code.",
+      "who": "ai"
+    },
+    {
+      "title": "Record two videos",
+      "detail": "Show a message being sent and a template being made.",
+      "who": "you"
+    },
+    {
+      "title": "Submit for App Review",
+      "detail": "Fix any feedback and send it again.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Your product is a general AI assistant",
+      "fix": "Don’t build further until Meta confirms it is allowed."
+    },
+    {
+      "problem": "You can’t start App Review",
+      "fix": "Finish business verification first."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "AI companies can’t use the platform when AI is the main product, except in certain countries.",
+      "url": "https://www.whatsapp.com/legal/business-solution-terms",
+      "quote": "when such technologies are the primary (rather than incidental or ancillary) functionality being made available for use",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Your business must be verified before App Review.",
+      "url": "https://developers.facebook.com/docs/whatsapp/solution-providers/get-started-for-tech-providers",
+      "quote": "Your business must be verified before you can start the app review process",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "You can add 10 new accounts a week at first.",
+      "url": "https://developers.facebook.com/docs/whatsapp/embedded-signup",
+      "quote": "you can onboard up to 10 new WhatsApp accounts in a rolling 7-day window",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Meta usually processes a review in less than one week.",
+      "url": "https://developers.facebook.com/docs/app-review/introduction",
+      "quote": "It typically takes us less than one week to process your submission",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "How long business verification takes.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "AI can be a small part of your product. It can’t be the main thing you offer, except in some countries.",
+  "aiStatus": "limited"
+}

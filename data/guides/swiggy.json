@@ -1,0 +1,128 @@
+{
+  "outcome": "guide",
+  "slug": "swiggy",
+  "name": "Swiggy",
+  "website": "https://www.swiggy.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Medium",
+  "summary": "Swiggy invites developers to build AI agents. You can start on your own computer today, but Swiggy reviews your app before real customers can use it.",
+  "effort": "A few days",
+  "wait": "No fixed time for developers. Often 4+ weeks for companies",
+  "blocker": {
+    "text": "Swiggy reviews every app",
+    "confirmed": true
+  },
+  "managed": "unlisted",
+  "need": "Probably. We did not find this app in Composio’s directory of OAuth apps.",
+  "path": [
+    {
+      "title": "Build on your computer",
+      "note": "No approval needed",
+      "gate": false
+    },
+    {
+      "title": "Apply to Swiggy",
+      "note": "Send a short video",
+      "gate": true
+    },
+    {
+      "title": "Use Swiggy’s test system",
+      "note": "No real orders",
+      "gate": false
+    },
+    {
+      "title": "Open to everyone",
+      "note": "After 2 days without problems",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Build the agent on your computer",
+      "detail": "AI can follow Swiggy’s guides, made for coding agents.",
+      "who": "ai"
+    },
+    {
+      "title": "Always confirm the order",
+      "detail": "Show the items and price before the agent orders.",
+      "who": "ai"
+    },
+    {
+      "title": "Record a short video",
+      "detail": "Show the whole flow working.",
+      "who": "you"
+    },
+    {
+      "title": "Apply for access",
+      "detail": "Send the video and your return address.",
+      "who": "you"
+    },
+    {
+      "title": "Test on Swiggy’s test system",
+      "detail": "It must run well for at least 48 hours.",
+      "who": "ai"
+    },
+    {
+      "title": "Go live",
+      "detail": "Tell Swiggy a week before any big launch.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Sign-in fails on your live site",
+      "fix": "Swiggy must add your return address to its list first."
+    },
+    {
+      "problem": "Swiggy asks more questions",
+      "fix": "Explain your use clearly and send a better video."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Swiggy reviews every application.",
+      "url": "https://mcp.swiggy.com/builders/docs/operate/access/",
+      "quote": "We review every application",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Swiggy encourages AI assistants.",
+      "url": "https://mcp.swiggy.com/builders/access/",
+      "quote": "AI-powered assistants and copilots that use MCP to automate commerce workflows",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "You go live after at least 48 hours of good testing.",
+      "url": "https://mcp.swiggy.com/builders/docs/operate/access/",
+      "quote": "Production access once staging has been green for ≥ 48 hours",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Companies usually wait 4 weeks or more.",
+      "url": "https://mcp.swiggy.com/builders/docs/operate/access/",
+      "quote": "typically 4+ weeks because commercial terms are negotiated per-partner",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "You need clear consent to train AI on Swiggy data.",
+      "url": "https://mcp.swiggy.com/builders/docs/operate/data-and-compliance/",
+      "quote": "Do not use Swiggy-originated data for analytics, advertising, or model training without explicit user consent",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "How long the review takes for a single developer.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "Swiggy welcomes AI agents. They should confirm each order, and you can’t train AI on Swiggy data without clear consent.",
+  "aiStatus": "allowed"
+}

@@ -1,0 +1,117 @@
+{
+  "outcome": "guide",
+  "slug": "x",
+  "name": "X",
+  "website": "https://x.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Medium",
+  "summary": "You can sign up and start without a long review. But you pay for each request, and large products need a bigger plan.",
+  "effort": "A day or two",
+  "wait": "We found no review step for basic access",
+  "blocker": {
+    "text": "You pay for every request",
+    "confirmed": true
+  },
+  "managed": "own",
+  "need": "Yes. Composio does not offer a shared app for this, so you must provide your own.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Create a developer account",
+      "gate": false
+    },
+    {
+      "title": "Buy credits",
+      "note": "You pay for what you use",
+      "gate": false
+    },
+    {
+      "title": "Share your app",
+      "note": "For a small number of users",
+      "gate": false
+    },
+    {
+      "title": "Grow bigger",
+      "note": "Ask for an Enterprise plan",
+      "gate": true
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create a developer account",
+      "detail": "Sign in with your X account and accept the terms.",
+      "who": "you"
+    },
+    {
+      "title": "Buy credits",
+      "detail": "Set a small budget first.",
+      "who": "you"
+    },
+    {
+      "title": "Estimate your costs",
+      "detail": "AI can work it out from the price list.",
+      "who": "ai"
+    },
+    {
+      "title": "Build the OAuth connection",
+      "detail": "AI can write the sign-in and posting code.",
+      "who": "ai"
+    },
+    {
+      "title": "Label bot accounts",
+      "detail": "Say it is a bot and who runs it.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Your costs grow fast",
+      "fix": "Read less often and save results. Links in posts cost more."
+    },
+    {
+      "problem": "You have many users",
+      "fix": "The basic plan is for small apps. Ask X about Enterprise."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "X charges for what you use.",
+      "url": "https://docs.x.com/x-api/getting-started/pricing",
+      "quote": "The X API uses pay-per-usage pricing",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "The basic plan stops at 3 million post reads a month.",
+      "url": "https://docs.x.com/x-api/getting-started/pricing",
+      "quote": "Pay-per-usage plans are capped at 3 million Post reads per monthly billing cycle",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "The basic plan is meant for small apps.",
+      "url": "https://docs.x.com/developer-terms/policy",
+      "quote": "supporting applications with limited end-users",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Bots must say what they are.",
+      "url": "https://docs.x.com/developer-terms/policy",
+      "quote": "you must clearly indicate what the account is and who is responsible for it",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "You may not train large AI models on X data.",
+      "url": "https://docs.x.com/developer-terms/agreement",
+      "quote": "fine-tune or train a foundation or frontier model",
+      "check": "found"
+    }
+  ],
+  "ai": "We found no ban on AI agents. Bots must say they are bots, and you may not train large AI models on X data.",
+  "aiStatus": "limited"
+}

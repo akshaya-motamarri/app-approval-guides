@@ -1,0 +1,104 @@
+{
+  "outcome": "guide",
+  "slug": "zomato",
+  "name": "Zomato",
+  "website": "https://www.zomato.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "May be blocked",
+  "summary": "Zomato isn’t allowing outside apps right now. People can only use it inside a few approved AI tools.",
+  "effort": "Under an hour to ask",
+  "wait": "No published time found",
+  "blocker": {
+    "text": "Outside apps aren’t allowed now",
+    "confirmed": true
+  },
+  "managed": "unlisted",
+  "need": "Probably. We did not find this app in Composio’s directory of OAuth apps.",
+  "path": [
+    {
+      "title": "Read the rules",
+      "note": "No outside apps for now",
+      "gate": false
+    },
+    {
+      "title": "Ask Zomato",
+      "note": "Explain your idea",
+      "gate": true
+    },
+    {
+      "title": "Build it",
+      "note": "Only if Zomato agrees",
+      "gate": false
+    },
+    {
+      "title": "Open to everyone",
+      "note": "If Zomato approves",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Don’t build yet",
+      "detail": "Zomato says its AI connection is only for testing.",
+      "who": "you"
+    },
+    {
+      "title": "Draft a message to Zomato",
+      "detail": "Say who you are, what you want to build and why.",
+      "who": "ai"
+    },
+    {
+      "title": "Send it and wait for a clear yes",
+      "detail": "Zomato must add your app to its list.",
+      "who": "you"
+    },
+    {
+      "title": "Plan another choice",
+      "detail": "Swiggy accepts applications from developers.",
+      "who": "ai"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Sign-in fails in your app",
+      "fix": "Zomato only accepts a short list of AI tools. Yours must be added."
+    },
+    {
+      "problem": "Zomato doesn’t reply",
+      "fix": "Leave it out for now and check again later."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Zomato isn’t allowing outside apps right now.",
+      "url": "https://github.com/Zomato/mcp-server-manifest",
+      "quote": "We are not allowing any third party apps to be built on top of Zomato MCP right now",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Only listed AI tools can sign people in.",
+      "url": "https://github.com/Zomato/mcp-server-manifest",
+      "quote": "we have only whitelisted the following redirect URIs for OAuth authentication",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "It is meant only for testing.",
+      "url": "https://github.com/Zomato/mcp-server-manifest",
+      "quote": "This is only for testing purposes",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "When Zomato will open this to outside apps.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "Zomato isn’t allowing outside apps for now, and that includes your own agent. It does work inside some approved AI tools.",
+  "aiStatus": "banned"
+}

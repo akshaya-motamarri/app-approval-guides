@@ -1,0 +1,121 @@
+{
+  "outcome": "guide",
+  "slug": "linkedin",
+  "name": "LinkedIn",
+  "website": "https://www.linkedin.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Hard",
+  "summary": "Signing in and posting for a person are open to all. Almost everything else needs LinkedIn’s approval.",
+  "effort": "A few days, more for company pages",
+  "wait": "No published time found",
+  "blocker": {
+    "text": "Most permissions need approval",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Create an app",
+      "gate": false
+    },
+    {
+      "title": "Sign in and post",
+      "note": "For one person",
+      "gate": false
+    },
+    {
+      "title": "LinkedIn approval",
+      "note": "Company pages, ads and more",
+      "gate": true
+    },
+    {
+      "title": "Full access",
+      "note": "A second review with a video",
+      "gate": true
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create the app",
+      "detail": "Link it to a LinkedIn company page.",
+      "who": "you"
+    },
+    {
+      "title": "Add “Share on LinkedIn”",
+      "detail": "This lets people post through your app.",
+      "who": "you"
+    },
+    {
+      "title": "Build the OAuth connection",
+      "detail": "AI can write the sign-in and posting code.",
+      "who": "ai"
+    },
+    {
+      "title": "Draft your use case",
+      "detail": "Needed if you want to manage company pages.",
+      "who": "ai"
+    },
+    {
+      "title": "Apply for more access",
+      "detail": "Use the Products tab in the developer portal.",
+      "who": "you"
+    },
+    {
+      "title": "Record a demo",
+      "detail": "Needed for full access to company pages.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "A permission is missing",
+      "fix": "Check the Products tab. You may need to apply for it."
+    },
+    {
+      "problem": "LinkedIn rejects your app",
+      "fix": "You must create a new app before you can apply again."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Most permissions need LinkedIn’s approval.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+      "quote": "Most permissions and partner programs require explicit approval from LinkedIn",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Full access to company page tools needs a screen recording.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+      "quote": "submit a screen recording of your app",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "A rejected app can’t apply again.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+      "quote": "You won't be able to re-apply for Development tier access with your existing app",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "LinkedIn bans getting its content by scraping.",
+      "url": "https://www.linkedin.com/legal/l/api-terms-of-use",
+      "quote": "scraping, crawling, spidering",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether LinkedIn limits AI agents that post for people. We found no clear rule on the pages we read.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no clear rule. Read the developer terms before you build.",
+  "aiStatus": "unclear"
+}

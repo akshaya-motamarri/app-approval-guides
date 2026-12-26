@@ -61,6 +61,22 @@ const FILTERS = [
   ["Composio has a shared app", (g) => g.managed === "managed"],
 ];
 
+// Groups for the saved guides. A guide that isn't listed here still shows under "All apps".
+const TYPES = {
+  "Email and calendar": ["gmail", "google-calendar", "outlook", "calendly"],
+  "Chat and meetings": ["slack", "microsoft-teams", "zoom", "discord", "whatsapp"],
+  "Social media": ["instagram", "facebook", "linkedin", "x", "youtube", "reddit", "pinterest"],
+  "Files and notes": ["google-drive", "google-sheets", "onedrive", "dropbox", "notion", "airtable", "docusign"],
+  "Developer tools": ["github", "linear", "jira", "posthog-mcp"],
+  "Data": ["bigquery", "snowflake", "google-sheets", "airtable", "posthog-mcp"],
+  "Project planning": ["asana", "trello", "jira", "linear", "notion"],
+  "Sales and business": ["hubspot", "salesforce", "shopify", "xero", "docusign", "typeform", "calendly"],
+  "Design": ["figma", "canva"],
+  "Shopping and money": ["etsy", "ebay", "shopify", "paypal", "zerodha"],
+  "Food and travel": ["swiggy", "zomato", "uber"],
+  "Music, photos and health": ["spotify", "google-photos", "fitbit", "strava"],
+};
+
 async function home() {
   const me = ++view;
   paint("App approval guides", `<section class="wrap home"><h1>Get your OAuth app approved, step by step</h1><p class="big">Want people to connect apps like Gmail to your AI agent? The company behind the app may need to approve you first. Type an app to see the steps, the wait and the rules on AI agents.</p>${search()}<p>If we don’t have a guide yet, AI researches the app and writes one, usually in 2 to 5 minutes.</p>
@@ -70,20 +86,24 @@ async function home() {
     <div><dt>Why does approval take time?</dt><dd>Some companies check your app before everyone can use it, especially if it reads private data such as emails. Others need no approval at all.</dd></div>
     <div><dt>What is Composio?</dt><dd>A service that connects AI agents to other apps. For some apps it has a shared OAuth app, so you may not need to make your own.</dd></div></dl></details></section>
     <section class="wrap" id="guides"><div class="bar"><div><h2>Or open a saved guide</h2><p class="lead">Each bar is the path from getting started to opening your agent to everyone. Yellow shows where you need approval.</p></div><div class="tabs" id="tabs">${FILTERS.map(([name], i) => `<button type="button" aria-pressed="${!i}">${name}</button>`).join("")}</div></div>
+    <label class="type">Type of app <select id="type"><option>All apps</option>${Object.keys(TYPES).map((n) => `<option>${n}</option>`).join("")}</select></label>
     <div class="key"><span><i class="g"></i>Go ahead</span><span><i class="w"></i>Approval needed</span><span><i class="a"></i>After approval</span><span><i class="s"></i>Check the rules first</span></div>
     <div class="heads" aria-hidden="true"><span>App</span><span>Path to launch</span><span>Are AI agents allowed?</span><span>Biggest problem</span></div><div class="apps" id="apps" aria-live="polite"></div></section>`, { home: true });
   const box = document.getElementById("apps");
   try {
     const guides = await api("/api/guides");
     if (me !== view) return;
-    const order = (g) => (g.origin === "reviewed" ? 0 : 1);
-    guides.sort((a, b) => order(a) - order(b) || a.name.localeCompare(b.name));
+    guides.sort((a, b) => a.name.localeCompare(b.name));
+    const type = document.getElementById("type");
+    let current = 0;
     const show = (n) => {
-      const list = guides.filter(FILTERS[n][1]);
+      current = n;
+      const list = guides.filter((g) => FILTERS[n][1](g) && (TYPES[type.value]?.includes(g.slug) ?? true));
       box.innerHTML = list.map((g) => `<a href="/g/${esc(g.slug)}"><div><h3>${esc(g.name)}</h3><small>${esc(g.difficulty)}</small></div><div class="mini" aria-hidden="true">${g.gates ? stages(g.gates, isStop(g)).map((s) => `<i class="${s}"></i>`).join("") : ""}</div>${chip(aiStatus(g))}<p>${esc(g.blocker.text)}</p></a>`).join("") || `<p class="none">No guide matches this yet. Search for an app to add one.</p>`;
     };
     const tabs = [...document.querySelectorAll("#tabs button")];
     tabs.forEach((b, n) => { b.onclick = () => { tabs.forEach((x) => x.setAttribute("aria-pressed", x === b)); show(n); }; });
+    type.onchange = () => show(current);
     show(0);
     if (location.hash === "#guides") document.getElementById("guides").scrollIntoView();
   } catch (e) { if (me === view) box.innerHTML = `<p class="none">${esc(e.message)}</p>`; }
@@ -146,7 +166,7 @@ async function guide(slug) {
 
 async function watch(id) {
   const me = ++view;
-  paint("Writing your guide", `<section class="wrap home"><h1 id="t">Writing your guide</h1><p class="big" id="note">This usually takes 2 to 5 minutes. You can keep this page open or come back to this address.</p><ul class="work" id="work" aria-live="polite"></ul><div id="end"></div></section>`);
+  paint("Writing your guide", `<section class="wrap home"><h1 id="t">Writing your guide</h1><p class="big" id="note">This usually takes 2 to 5 minutes. You can keep this page open or come back to this address.</p><div id="end"></div><ul class="work" id="work" aria-live="polite"></ul></section>`);
   let shown = 0, misses = 0;
   while (me === view) {
     try {
@@ -157,7 +177,7 @@ async function watch(id) {
       const ul = document.getElementById("work");
       for (; shown < j.steps.length; shown++) { ul.lastElementChild?.classList.remove("now"); ul.insertAdjacentHTML("beforeend", `<li class="now">${esc(j.steps[shown])}</li>`); }
       if (j.status === "done") return go(`/g/${j.slug}`, true);
-      if (j.status !== "working") return ended(j.status === "not_found" ? "We couldn’t tell which app you mean" : "We couldn’t finish this guide", j.message, j.query);
+      if (j.status !== "working") return ended(j.status === "not_found" ? "We couldn’t tell which app you mean" : "We couldn’t finish this guide", j.message, j.query, j.resetsAt);
     } catch (e) {
       if (me !== view) return;
       if (e.status === 404 || ++misses >= 5) return ended("We lost track of this research", e.message, "");
@@ -165,14 +185,20 @@ async function watch(id) {
     await new Promise((r) => setTimeout(r, 1200));
   }
 }
-function ended(title, message, query) {
+const saved = `<div class="acts">${[["gmail", "Gmail"], ["spotify", "Spotify"], ["shopify", "Shopify"]].map(([slug, name]) => `<a class="btn" href="/g/${slug}">Open the ${name} guide</a>`).join("")}<a class="btn" href="/#guides">See all guides</a></div>`;
+function ended(title, message, query, resetsAt) {
+  if (resetsAt) {
+    const when = new Date(resetsAt).toLocaleString("en-GB", { day: "numeric", month: "long", hour: "numeric", minute: "2-digit", hour12: true });
+    title = "We’ve used today’s free AI";
+    message = `So we couldn’t finish the guide for “${query}”. New guides should work again after ${when}, your time. Until then, you can open a saved guide.`;
+  }
   document.getElementById("t").textContent = title;
   document.title = title;
   document.getElementById("note").textContent = message;
   const work = document.getElementById("work");
-  work.querySelector(".now")?.classList.remove("now");
+  work.querySelector(".now")?.classList.replace("now", "bad");
   if (!work.children.length) work.remove();
-  document.getElementById("end").innerHTML = `${search(query)}<p>Try again, or use the app’s website address.</p>`;
+  document.getElementById("end").innerHTML = resetsAt ? saved : `${search(query)}<p>Try again, or use the app’s website address. You can also open a saved guide.</p>${saved}`;
 }
 
 main.addEventListener("submit", async (e) => {
@@ -190,7 +216,7 @@ main.addEventListener("submit", async (e) => {
 });
 function problem(message, query) {
   view++;
-  paint("We couldn’t start this guide", `<section class="wrap home"><h1>We couldn’t start this guide</h1><p class="big">${esc(message)}</p>${search(query)}</section>`);
+  paint("We couldn’t start this guide", `<section class="wrap home"><h1>We couldn’t start this guide</h1><p class="big">${esc(message)}</p>${search(query)}${saved}</section>`);
 }
 document.addEventListener("click", (e) => {
   if (e.target.closest(".mode")) {

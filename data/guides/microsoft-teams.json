@@ -1,0 +1,127 @@
+{
+  "outcome": "guide",
+  "slug": "microsoft-teams",
+  "name": "Microsoft Teams",
+  "website": "https://teams.microsoft.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Hard",
+  "summary": "Only work and school accounts can connect. An admin must approve your app before it can read channel messages.",
+  "effort": "Several days",
+  "wait": "No published time found",
+  "blocker": {
+    "text": "An admin must approve reading",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Register the app",
+      "gate": false
+    },
+    {
+      "title": "Test it",
+      "note": "Use your own work account",
+      "gate": false
+    },
+    {
+      "title": "Get verified",
+      "note": "Needs a Microsoft partner account",
+      "gate": true
+    },
+    {
+      "title": "Other companies",
+      "note": "Each admin must approve reading",
+      "gate": true
+    }
+  ],
+  "steps": [
+    {
+      "title": "Get a work or school account",
+      "detail": "Personal accounts can’t use these features.",
+      "who": "you"
+    },
+    {
+      "title": "Register the app",
+      "detail": "Use the Microsoft Entra admin center.",
+      "who": "you"
+    },
+    {
+      "title": "Choose the smallest permissions",
+      "detail": "Sending a message needs less than reading them.",
+      "who": "ai"
+    },
+    {
+      "title": "Build the connection",
+      "detail": "AI can write the Microsoft Graph code.",
+      "who": "ai"
+    },
+    {
+      "title": "Get verified as a publisher",
+      "detail": "Join the partner program with your company.",
+      "who": "you"
+    },
+    {
+      "title": "Ask each company’s admin",
+      "detail": "Send them the approval link.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "People see “Need admin approval”",
+      "fix": "Reading channel messages always needs an admin."
+    },
+    {
+      "problem": "A personal account doesn’t work",
+      "fix": "Teams messages need a work or school account."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Reading channel messages needs admin approval.",
+      "url": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+      "quote": "Allows an app to read a channel's messages in Microsoft Teams, on behalf of the signed-in user. AdminConsentRequired Yes Yes",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "New apps from unverified publishers can be blocked for people in other organisations.",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+      "quote": "users can't consent to most newly registered multitenant apps that aren't publisher verified",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Verification needs a verified Microsoft partner account.",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+      "quote": "The developer must have a Partner One ID for a valid Microsoft AI Cloud Partner Program account that has completed the verification process",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Microsoft advises organisations to let people approve only apps from verified publishers.",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+      "quote": "we recommend that you allow user consent only for applications that have been published by a verified publisher",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "How long publisher verification takes.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether Microsoft limits AI agents. We found no clear rule on the pages we read.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no clear rule. Read the developer terms before you build.",
+  "aiStatus": "unclear"
+}

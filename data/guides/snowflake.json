@@ -1,0 +1,114 @@
+{
+  "outcome": "guide",
+  "slug": "snowflake",
+  "name": "Snowflake",
+  "website": "https://www.snowflake.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Medium",
+  "summary": "There is no central review that we found. Instead, each customer’s Snowflake admin sets up the connection for you.",
+  "effort": "A day or two",
+  "wait": "Depends on each customer’s admin",
+  "blocker": {
+    "text": "Each customer’s admin must set it up",
+    "confirmed": true
+  },
+  "managed": "own",
+  "need": "Yes. Composio does not offer a shared app for this, so you must provide your own.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Get a Snowflake account",
+      "gate": false
+    },
+    {
+      "title": "Test it",
+      "note": "Set up the connection yourself",
+      "gate": false
+    },
+    {
+      "title": "Ask the customer’s admin",
+      "note": "They run a short setup",
+      "gate": true
+    },
+    {
+      "title": "Their team can connect",
+      "note": "Repeat for each customer",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Get a Snowflake account",
+      "detail": "You need admin rights for testing.",
+      "who": "you"
+    },
+    {
+      "title": "Write the setup command",
+      "detail": "AI can draft it. An admin must run it.",
+      "who": "ai"
+    },
+    {
+      "title": "Build the OAuth connection",
+      "detail": "AI can write the sign-in and query code.",
+      "who": "ai"
+    },
+    {
+      "title": "Test with a normal role",
+      "detail": "Admin roles are blocked by default.",
+      "who": "you"
+    },
+    {
+      "title": "Write a guide for customers’ admins",
+      "detail": "Include the command and what it allows.",
+      "who": "ai"
+    },
+    {
+      "title": "Send it to each customer",
+      "detail": "Their admin runs it and sends back the details safely.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "An admin can’t sign in",
+      "fix": "Snowflake blocks admin roles by default. Use a normal role."
+    },
+    {
+      "problem": "Your app can’t see a table",
+      "fix": "The user’s role needs access to that table."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Only an admin, or someone given that right, can set it up.",
+      "url": "https://docs.snowflake.com/en/user-guide/oauth-custom",
+      "quote": "Only account administrators (users with the ACCOUNTADMIN role) or a role with the global CREATE INTEGRATION privilege",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Admin roles can’t use the connection by default.",
+      "url": "https://docs.snowflake.com/en/user-guide/oauth-snowflake-overview",
+      "quote": "By default, Snowflake prevents the ACCOUNTADMIN, ORGADMIN, GLOBALORGADMIN, and SECURITYADMIN roles from authenticating",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Snowflake lets customers connect their own apps.",
+      "url": "https://docs.snowflake.com/en/user-guide/oauth-snowflake-overview",
+      "quote": "Snowflake supports custom clients configured by your organization",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether Snowflake limits AI agents. We found no clear rule on the pages we read.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no clear rule. Read the developer terms before you build.",
+  "aiStatus": "unclear"
+}

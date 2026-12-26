@@ -1,0 +1,130 @@
+{
+  "outcome": "guide",
+  "slug": "youtube",
+  "name": "YouTube",
+  "website": "https://www.youtube.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Medium",
+  "summary": "Easy to try with test users. Public apps may need Google’s verification, and heavy use needs a separate YouTube check.",
+  "effort": "A few days",
+  "wait": "About 10 business days for sensitive permissions",
+  "blocker": {
+    "text": "Google review for public apps",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Create a Google project",
+      "gate": false
+    },
+    {
+      "title": "Works for testing",
+      "note": "Up to 100 test users",
+      "gate": false
+    },
+    {
+      "title": "Google review",
+      "note": "Checks your permissions",
+      "gate": true
+    },
+    {
+      "title": "Open to everyone",
+      "note": "Heavy use needs a YouTube audit",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create a project in Google Cloud",
+      "detail": "Turn on the YouTube Data API and set up the consent screen.",
+      "who": "you"
+    },
+    {
+      "title": "Add test users and try it",
+      "detail": "You can add up to 100 people.",
+      "who": "you"
+    },
+    {
+      "title": "Prepare a homepage and privacy policy",
+      "detail": "AI can draft both. They must sit on a domain you own.",
+      "who": "ai"
+    },
+    {
+      "title": "Explain each permission",
+      "detail": "AI can draft why your app needs it.",
+      "who": "ai"
+    },
+    {
+      "title": "Record a demo video and submit",
+      "detail": "Show the full Allow screen and how your app uses the data.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Users see an “unverified app” screen",
+      "fix": "This is normal before verification. It goes away once Google verifies your app."
+    },
+    {
+      "problem": "You reach the daily limit",
+      "fix": "Wait until the next day, or ask YouTube for more through its audit form."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Public apps that use certain user data must be verified.",
+      "url": "https://developers.google.com/youtube/v3/guides/auth/server-side-web-apps",
+      "quote": "it must complete a verification process",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "You start with 100 searches and 100 uploads a day.",
+      "url": "https://developers.google.com/youtube/v3/guides/quota_and_compliance_audits",
+      "quote": "100 search.list calls, 100 videos.insert calls",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "More use needs an audit first.",
+      "url": "https://developers.google.com/youtube/v3/guides/quota_and_compliance_audits",
+      "quote": "you must first complete an audit",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Google estimates 2–3 business days for brand checks, 10 for sensitive and 6 weeks for restricted permissions. It says these are not guaranteed.",
+      "url": "https://support.google.com/cloud/answer/13463817",
+      "quote": "these estimates are not guaranteed",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Testing allows 100 users.",
+      "url": "https://support.google.com/cloud/answer/15549945",
+      "quote": "limited to up to 100 test users",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "YouTube bans scraping.",
+      "url": "https://developers.google.com/youtube/terms/developer-policies",
+      "quote": "scrape YouTube Applications or Google Applications",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether YouTube limits AI agents. We found no clear rule on the pages we read.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no clear rule. Read the developer terms before you build.",
+  "aiStatus": "unclear"
+}

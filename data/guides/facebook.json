@@ -1,0 +1,128 @@
+{
+  "outcome": "guide",
+  "slug": "facebook",
+  "name": "Facebook",
+  "website": "https://www.facebook.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Hard",
+  "summary": "It works at once for people on your team. Everyone else needs Meta’s App Review, and often a business check.",
+  "effort": "Several days",
+  "wait": "Usually less than one week",
+  "blocker": {
+    "text": "App Review to serve other people",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Create a Meta app",
+      "gate": false
+    },
+    {
+      "title": "Your own team",
+      "note": "People with a role on the app",
+      "gate": false
+    },
+    {
+      "title": "App Review",
+      "note": "May also need business checks",
+      "gate": true
+    },
+    {
+      "title": "Open to everyone",
+      "note": "Only approved permissions",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create a Meta developer app",
+      "detail": "Add your testers as people with a role.",
+      "who": "you"
+    },
+    {
+      "title": "Build the connection",
+      "detail": "AI can write it and make the test calls.",
+      "who": "ai"
+    },
+    {
+      "title": "Explain each permission",
+      "detail": "AI drafts how your app uses it.",
+      "who": "ai"
+    },
+    {
+      "title": "Record a video for each permission",
+      "detail": "Show the full sign-in and the feature.",
+      "who": "you"
+    },
+    {
+      "title": "Verify your business",
+      "detail": "Meta may ask for this.",
+      "who": "you"
+    },
+    {
+      "title": "Submit for App Review",
+      "detail": "Watch the app’s alerts for replies.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Only your team can connect",
+      "fix": "That is normal before App Review."
+    },
+    {
+      "problem": "Meta rejects a permission",
+      "fix": "Check that your video shows it being used."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Full access must be approved for each permission.",
+      "url": "https://developers.facebook.com/docs/graph-api/overview/access-levels",
+      "quote": "must be approved on an individual permission and feature basis through the App Review process",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Before review, only people with a role can connect.",
+      "url": "https://developers.facebook.com/docs/graph-api/overview/access-levels",
+      "quote": "can only be requested from app users who have a role on the requesting app",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Meta usually takes less than one week to process a review.",
+      "url": "https://developers.facebook.com/docs/app-review/introduction",
+      "quote": "It typically takes us less than one week to process your submission",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Each permission needs a screen recording.",
+      "url": "https://developers.facebook.com/docs/app-review/introduction",
+      "quote": "Any requested permission or feature missing a screen recording will not be approved",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Full access may need Business Verification.",
+      "url": "https://developers.facebook.com/docs/development/release/business-verification",
+      "quote": "you might need to complete Business Verification",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether Meta limits AI agents on Facebook Pages. We found no clear rule on the pages we read.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no clear rule. Read the developer terms before you build.",
+  "aiStatus": "unclear"
+}

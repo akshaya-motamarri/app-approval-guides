@@ -1,0 +1,122 @@
+{
+  "outcome": "guide",
+  "slug": "onedrive",
+  "name": "OneDrive",
+  "website": "https://onedrive.live.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Medium",
+  "summary": "Personal accounts can connect easily. For company accounts, you may need Microsoft’s verified publisher badge.",
+  "effort": "A few days",
+  "wait": "No published time found",
+  "blocker": {
+    "text": "Verified publisher for company users",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Register the app",
+      "gate": false
+    },
+    {
+      "title": "Personal accounts",
+      "note": "People can approve it themselves",
+      "gate": false
+    },
+    {
+      "title": "Get verified",
+      "note": "Needs a Microsoft partner account",
+      "gate": true
+    },
+    {
+      "title": "Company accounts",
+      "note": "An admin may still say no",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Register the app",
+      "detail": "Use the Microsoft Entra admin center.",
+      "who": "you"
+    },
+    {
+      "title": "Choose who can sign in",
+      "detail": "Pick company accounts, personal accounts, or both.",
+      "who": "you"
+    },
+    {
+      "title": "Choose the smallest permissions",
+      "detail": "Ask to read files only if that’s all you need.",
+      "who": "ai"
+    },
+    {
+      "title": "Build the connection",
+      "detail": "AI can write the Microsoft Graph code.",
+      "who": "ai"
+    },
+    {
+      "title": "Get verified as a publisher",
+      "detail": "Join the partner program with your company.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "People see “Need admin approval”",
+      "fix": "Their company blocks your app. Get verified, or ask their admin."
+    },
+    {
+      "problem": "Company files don’t appear",
+      "fix": "They may be in SharePoint, which can need more permissions."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "New apps from unverified publishers can be blocked for people in other organisations.",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+      "quote": "users can't consent to most newly registered multitenant apps that aren't publisher verified",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Verification needs a verified Microsoft partner account.",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+      "quote": "The developer must have a Partner One ID for a valid Microsoft AI Cloud Partner Program account that has completed the verification process",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Microsoft advises organisations to let people approve only apps from verified publishers.",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+      "quote": "we recommend that you allow user consent only for applications that have been published by a verified publisher",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "People can approve file access for their own personal account.",
+      "url": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+      "quote": "The Files.Read delegated permission is available for consent in personal Microsoft accounts",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "How long publisher verification takes.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether Microsoft limits AI agents. We found no clear rule on the pages we read.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no clear rule. Read the developer terms before you build.",
+  "aiStatus": "unclear"
+}

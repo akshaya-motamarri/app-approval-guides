@@ -1,0 +1,123 @@
+{
+  "outcome": "guide",
+  "slug": "google-calendar",
+  "name": "Google Calendar",
+  "website": "https://calendar.google.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Medium",
+  "summary": "Easy to try with up to 100 test users. Opening it to everyone usually needs a Google review of the permissions you ask for.",
+  "effort": "A few days",
+  "wait": "About 10 business days for sensitive permissions",
+  "blocker": {
+    "text": "Google review for public apps",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Create a Google project",
+      "gate": false
+    },
+    {
+      "title": "Works for testing",
+      "note": "Up to 100 test users",
+      "gate": false
+    },
+    {
+      "title": "Google review",
+      "note": "Checks your permissions",
+      "gate": true
+    },
+    {
+      "title": "Open to everyone",
+      "note": "No 100-user limit",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create a project in Google Cloud",
+      "detail": "Turn on the Calendar API and set up the consent screen.",
+      "who": "you"
+    },
+    {
+      "title": "Add test users and try it",
+      "detail": "You can add up to 100 people.",
+      "who": "you"
+    },
+    {
+      "title": "Prepare a homepage and privacy policy",
+      "detail": "AI can draft both. They must sit on a domain you own.",
+      "who": "ai"
+    },
+    {
+      "title": "Explain each permission",
+      "detail": "AI can draft why your app needs it.",
+      "who": "ai"
+    },
+    {
+      "title": "Record a demo video and submit",
+      "detail": "Show the full Allow screen and how your app uses the data.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Users see an “unverified app” screen",
+      "fix": "This is normal before verification. It goes away once Google verifies your app."
+    },
+    {
+      "problem": "Google rejects a permission",
+      "fix": "Ask for a smaller one, or explain more clearly why your app needs it."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Public apps that use certain user data must be verified.",
+      "url": "https://developers.google.com/workspace/drive/api/guides/api-specific-auth",
+      "quote": "it must complete a verification process",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Google estimates 2–3 business days for brand checks, 10 for sensitive and 6 weeks for restricted permissions. It says these are not guaranteed.",
+      "url": "https://support.google.com/cloud/answer/13463817",
+      "quote": "these estimates are not guaranteed",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Testing allows 100 users.",
+      "url": "https://support.google.com/cloud/answer/15549945",
+      "quote": "limited to up to 100 test users",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Apps for fewer than 100 users can skip verification, but people see a warning screen.",
+      "url": "https://support.google.com/cloud/answer/13464323",
+      "quote": "fewer than 100 users",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Google bans using people’s data to train wider AI models.",
+      "url": "https://developers.google.com/workspace/workspace-api-user-data-developer-policy",
+      "quote": "create, train, or improve a machine learning or artificial intelligence model beyond that specific user’s personalized model",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "Which Calendar permissions count as sensitive. Google shows this when you add them to your project.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no ban on AI agents. You may not use people’s data to train AI, except a model personal to that user.",
+  "aiStatus": "limited"
+}

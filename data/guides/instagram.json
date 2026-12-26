@@ -1,0 +1,128 @@
+{
+  "outcome": "guide",
+  "slug": "instagram",
+  "name": "Instagram",
+  "website": "https://www.instagram.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Hard",
+  "summary": "It works at once for accounts you own. To serve other people, you need Meta’s App Review. Only business and creator accounts can connect.",
+  "effort": "Several days",
+  "wait": "Usually less than one week",
+  "blocker": {
+    "text": "App Review to serve other people",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Create a Meta app",
+      "gate": false
+    },
+    {
+      "title": "Your own accounts",
+      "note": "No review needed",
+      "gate": false
+    },
+    {
+      "title": "App Review",
+      "note": "May also need business checks",
+      "gate": true
+    },
+    {
+      "title": "Open to everyone",
+      "note": "Business and creator accounts",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create a Meta developer app",
+      "detail": "Add the Instagram product.",
+      "who": "you"
+    },
+    {
+      "title": "Get a professional account",
+      "detail": "Business or creator, for testing.",
+      "who": "you"
+    },
+    {
+      "title": "Build the connection",
+      "detail": "AI can write it and make the test calls.",
+      "who": "ai"
+    },
+    {
+      "title": "Explain each permission",
+      "detail": "AI drafts how your app uses it.",
+      "who": "ai"
+    },
+    {
+      "title": "Record a video for each permission",
+      "detail": "Show the full sign-in and the feature.",
+      "who": "you"
+    },
+    {
+      "title": "Submit for App Review",
+      "detail": "You may also need to verify your business.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "A personal account can’t connect",
+      "fix": "The user must switch to a business or creator account."
+    },
+    {
+      "problem": "Meta rejects a permission",
+      "fix": "Check that your video shows it being used."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Serving other businesses needs App Review.",
+      "url": "https://developers.facebook.com/docs/instagram-platform/app-review",
+      "quote": "Your app must complete App Review before it can request permissions with Advanced Access from any app user",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Only professional accounts are supported.",
+      "url": "https://developers.facebook.com/docs/instagram-platform/overview",
+      "quote": "access data for Instagram professional accounts, including business and creator accounts",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Meta usually takes less than one week to process a review.",
+      "url": "https://developers.facebook.com/docs/app-review/introduction",
+      "quote": "It typically takes us less than one week to process your submission",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Each permission needs a screen recording.",
+      "url": "https://developers.facebook.com/docs/app-review/introduction",
+      "quote": "Any requested permission or feature missing a screen recording will not be approved",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Full access may need Business Verification.",
+      "url": "https://developers.facebook.com/docs/development/release/business-verification",
+      "quote": "you might need to complete Business Verification",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether Meta limits AI agents on Instagram. We found no clear rule on the pages we read.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no clear rule. Read the developer terms before you build.",
+  "aiStatus": "unclear"
+}

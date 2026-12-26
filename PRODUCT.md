@@ -1,6 +1,6 @@
 # App approval guides: product document (PRD)
 
-Status: online at https://app-approval-guides.onrender.com, 26 December 2026. Five guides were researched with AI and had their main facts checked. Five more were written by the live research. Live research has finished guides on our own computer, but not yet on the public site.
+Status: online at https://app-approval-guides.onrender.com, 26 December 2026. The library has 49 guides for many kinds of work. We prepared 45 in advance with an AI assistant and had a program check every quote. The live research wrote the other four. Live research has finished guides on our own computer, but not yet on the public site.
 
 ## 1. Problem
 
@@ -24,7 +24,7 @@ These users come from the assignment brief. We have not interviewed developers, 
 
 ## 3. What we learned from research
 
-We read official pages for five apps and re-checked the key claims against the live pages.
+We started with official pages for five apps and re-checked the key claims against the live pages. We later added 40 more the same way.
 
 | App | What we found | What it means for the product |
 |---|---|---|

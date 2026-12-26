@@ -1,0 +1,121 @@
+{
+  "outcome": "guide",
+  "slug": "etsy",
+  "name": "Etsy",
+  "website": "https://www.etsy.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "May be blocked",
+  "summary": "You can build a tool for your own Etsy shop in minutes. But new developers can’t apply to serve other sellers right now.",
+  "effort": "Under a day for your own shop",
+  "wait": "Minutes for your own shop. No fixed time for other shops",
+  "blocker": {
+    "text": "New developers can’t serve other shops",
+    "confirmed": true
+  },
+  "managed": "unlisted",
+  "need": "Probably. We did not find this app in Composio’s directory of OAuth apps.",
+  "path": [
+    {
+      "title": "Check who it’s for",
+      "note": "Your own shop, or other sellers?",
+      "gate": false
+    },
+    {
+      "title": "Your own shop",
+      "note": "Approved within minutes",
+      "gate": false
+    },
+    {
+      "title": "Commercial Access",
+      "note": "Needs an older Personal App",
+      "gate": true
+    },
+    {
+      "title": "Other sellers",
+      "note": "If Etsy approves",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Decide who will use it",
+      "detail": "A tool for your own shop is much easier.",
+      "who": "you"
+    },
+    {
+      "title": "Create a Seller App",
+      "detail": "You need an active Etsy shop.",
+      "who": "you"
+    },
+    {
+      "title": "Build the OAuth connection",
+      "detail": "AI can write the sign-in and listing code.",
+      "who": "ai"
+    },
+    {
+      "title": "Want to serve other sellers? Ask Etsy",
+      "detail": "Email its developer team before you build.",
+      "who": "you"
+    },
+    {
+      "title": "Prepare for the review",
+      "detail": "Add Etsy’s trademark notice and a clear homepage.",
+      "who": "ai"
+    },
+    {
+      "title": "Ask for Commercial Access",
+      "detail": "Only if you already have a Personal App.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "You don’t have a Personal App",
+      "fix": "Etsy no longer creates new ones. Ask its developer team what to do."
+    },
+    {
+      "problem": "Another seller can’t connect",
+      "fix": "A Seller App only works with your own shop."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "You need an older “Personal App” to serve other sellers, and Etsy no longer creates them.",
+      "url": "https://developers.etsy.com/documentation/",
+      "quote": "Creating new Personal Apps is no longer available",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "An app for your own shop is approved within minutes.",
+      "url": "https://developers.etsy.com/documentation/",
+      "quote": "Eligible sellers are approved within minutes, with no manual review queue",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "People at Etsy review apps for other sellers.",
+      "url": "https://developers.etsy.com/documentation/",
+      "quote": "Commercial Access requests are reviewed manually",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "You may not collect Etsy content to train AI unless Etsy agrees in writing.",
+      "url": "https://www.etsy.com/legal/api",
+      "quote": "machine learning, training artificial intelligence models, licensing, or content removal, unless expressly authorised in writing by Etsy",
+      "check": "unreadable"
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether Etsy will open a new way for developers to serve other sellers.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "You may not use Etsy’s API to train AI, and automated tools need Etsy’s permission.",
+  "aiStatus": "limited"
+}

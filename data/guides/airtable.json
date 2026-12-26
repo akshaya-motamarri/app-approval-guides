@@ -1,0 +1,106 @@
+{
+  "outcome": "guide",
+  "slug": "airtable",
+  "name": "Airtable",
+  "website": "https://airtable.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Easy",
+  "summary": "Register your app, add a privacy policy and terms, and other people can connect. We found no review step.",
+  "effort": "Under a day",
+  "wait": "No approval step found",
+  "blocker": {
+    "text": "You need a privacy policy and terms",
+    "confirmed": false
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Register the app",
+      "gate": false
+    },
+    {
+      "title": "Test it",
+      "note": "Use your own bases",
+      "gate": false
+    },
+    {
+      "title": "Add your policies",
+      "note": "Privacy policy and terms",
+      "gate": false
+    },
+    {
+      "title": "Open to everyone",
+      "note": "People choose which bases to share",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Register the app",
+      "detail": "Use Airtable’s developer page.",
+      "who": "you"
+    },
+    {
+      "title": "Choose the smallest permissions",
+      "detail": "AI can list what each feature needs.",
+      "who": "ai"
+    },
+    {
+      "title": "Build the OAuth connection",
+      "detail": "AI can write the sign-in and data code.",
+      "who": "ai"
+    },
+    {
+      "title": "Save the client secret",
+      "detail": "Airtable shows it only once.",
+      "who": "you"
+    },
+    {
+      "title": "Draft a privacy policy and terms",
+      "detail": "Ask a person to check them.",
+      "who": "ai"
+    },
+    {
+      "title": "Add the links to your app",
+      "detail": "Then other people can connect.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Other people can’t connect",
+      "fix": "Add links to your privacy policy and terms."
+    },
+    {
+      "problem": "You lost the client secret",
+      "fix": "Create a new one. The old one can’t be shown again."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Company admins can remove your app’s access.",
+      "url": "https://support.airtable.com/docs/third-party-integrations-via-oauth-overview",
+      "quote": "Admins can view and revoke OAuth authorization grants",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "Airtable’s guide says you must add a privacy policy and terms before others can connect. We read it in a browser, but our checker can’t open it.",
+      "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether Airtable limits AI agents. We found no clear rule on the pages we read.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no clear rule. Read the developer terms before you build.",
+  "aiStatus": "unclear"
+}

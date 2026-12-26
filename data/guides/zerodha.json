@@ -1,0 +1,141 @@
+{
+  "outcome": "guide",
+  "slug": "zerodha",
+  "name": "Zerodha",
+  "website": "https://zerodha.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Hard",
+  "summary": "Easy to use with your own trading account. To serve other people, you may need approval from the stock exchange.",
+  "effort": "A day for yourself, much longer for others",
+  "wait": "No published time found",
+  "blocker": {
+    "text": "Exchange approval to serve others",
+    "confirmed": true
+  },
+  "managed": "unlisted",
+  "need": "Probably. We did not find this app in Composio’s directory of OAuth apps.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Create an app",
+      "gate": false
+    },
+    {
+      "title": "Your own account",
+      "note": "A person confirms each trade",
+      "gate": false
+    },
+    {
+      "title": "Exchange approval",
+      "note": "To serve other people",
+      "gate": true
+    },
+    {
+      "title": "Other customers",
+      "note": "They need Zerodha accounts",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create a developer account",
+      "detail": "You need an active Zerodha trading account.",
+      "who": "you"
+    },
+    {
+      "title": "Create the app",
+      "detail": "The basic plan is free. Live prices cost ₹500 a month.",
+      "who": "you"
+    },
+    {
+      "title": "Build the sign-in and reports",
+      "detail": "AI can write the code. Start with viewing only.",
+      "who": "ai"
+    },
+    {
+      "title": "Ask before every trade",
+      "detail": "Show the order and wait for a clear yes.",
+      "who": "ai"
+    },
+    {
+      "title": "Write to Zerodha",
+      "detail": "Ask what you need before you serve other people.",
+      "who": "you"
+    },
+    {
+      "title": "Get exchange approval",
+      "detail": "Speak to a compliance expert first.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "The connection stops every day",
+      "fix": "Access ends daily. The user must sign in again."
+    },
+    {
+      "problem": "Your agent trades by itself",
+      "fix": "Stop and get exchange approval, or let a person confirm."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "If you sell automated trading tools, you must apply to the exchange yourself.",
+      "url": "https://support.zerodha.com/category/trading-and-markets/general-kite/kite-api/articles/kite-connect-api-faqs",
+      "quote": "Third-party providers must approach the relevant exchange directly",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "The plan with live prices costs ₹500 a month.",
+      "url": "https://support.zerodha.com/category/trading-and-markets/general-kite/kite-api/articles/kite-connect-api-faqs",
+      "quote": "₹500/month per API key",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Startups building for many people can ask for free access.",
+      "url": "https://support.zerodha.com/category/trading-and-markets/general-kite/kite-api/articles/kite-connect-api-faqs",
+      "quote": "For startups building mass retail products Kite Connect APIs are available free of charge",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Access ends every day.",
+      "url": "https://support.zerodha.com/category/trading-and-markets/general-kite/kite-api/articles/kite-connect-api-faqs",
+      "quote": "Access tokens expire daily",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "Fully automatic trading needs exchange approval.",
+      "url": "https://kite.trade/terms/",
+      "quote": "The APIs are not meant for placing fully automated trades (without manual intervention)",
+      "check": "unreadable"
+    },
+    {
+      "kind": "unsure",
+      "text": "You need exchange approval before you offer your platform to others.",
+      "url": "https://kite.trade/terms/",
+      "quote": "after obtaining the required exchange approvals",
+      "check": "unreadable"
+    },
+    {
+      "kind": "unsure",
+      "text": "How long exchange approval takes.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "Which rules apply to your exact product. This is general information, not legal or financial advice.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "An agent can help, but it can’t trade fully on its own unless the stock exchange approves.",
+  "aiStatus": "limited"
+}

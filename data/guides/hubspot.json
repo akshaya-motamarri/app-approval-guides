@@ -1,0 +1,121 @@
+{
+  "outcome": "guide",
+  "slug": "hubspot",
+  "name": "HubSpot",
+  "website": "https://www.hubspot.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Medium",
+  "summary": "You can start with a few customers. To grow, you need a Marketplace listing, which HubSpot reviews.",
+  "effort": "Several days",
+  "wait": "First review within 10 business days",
+  "blocker": {
+    "text": "Three active customers before a listing",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Create the app",
+      "gate": false
+    },
+    {
+      "title": "First customers",
+      "note": "A small number at first",
+      "gate": false
+    },
+    {
+      "title": "HubSpot review",
+      "note": "Needs 3 active installs",
+      "gate": true
+    },
+    {
+      "title": "Open to everyone",
+      "note": "Listed in the Marketplace",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create the app",
+      "detail": "Use a free HubSpot developer account.",
+      "who": "you"
+    },
+    {
+      "title": "Choose the smallest permissions",
+      "detail": "AI can list what each feature needs.",
+      "who": "ai"
+    },
+    {
+      "title": "Build the OAuth connection",
+      "detail": "OAuth is the only sign-in allowed for a listing.",
+      "who": "ai"
+    },
+    {
+      "title": "Get three real customers",
+      "detail": "They must be using your app.",
+      "who": "you"
+    },
+    {
+      "title": "Draft the listing",
+      "detail": "AI can write the text and setup guide.",
+      "who": "ai"
+    },
+    {
+      "title": "Submit for review",
+      "detail": "Reply to feedback within 60 days.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "You can’t submit your listing",
+      "fix": "Check that three customers are actively using the app."
+    },
+    {
+      "problem": "A new customer can’t install it",
+      "fix": "You may have reached the limit for unlisted apps."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "A listing needs three active installs.",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+      "quote": "your app must have at least three active, unique installs",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "The first review takes up to 10 business days.",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+      "quote": "will complete an initial review within 10 business days",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Private apps only work in accounts you add to a list.",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/app-configuration",
+      "quote": "used if you only want to install your app in a specific set of allowlisted accounts",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "You may not train AI on customer data, except for that one customer.",
+      "url": "https://legal.hubspot.com/hs-developer-terms",
+      "quote": "You must not use Customer Data or Content to train, fine-tune, improve, or otherwise develop any artificial intelligence or machine learning model",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "The limit for unlisted apps. HubSpot’s community forum says 25 installs, but we didn’t find it in the official guide.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no ban on AI agents. You may only train AI on one customer’s data, for that customer, with permission.",
+  "aiStatus": "limited"
+}

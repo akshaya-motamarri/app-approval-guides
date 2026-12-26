@@ -22,6 +22,14 @@ function defaultStore() {
 }
 const hasKeys = () => Boolean(process.env.GEMINI_API_KEY && process.env.TAVILY_API_KEY);
 
+// Other names people type for apps we already have.
+const NICKNAMES = {
+  "google-mail": "gmail", gcal: "google-calendar", gdrive: "google-drive", gsheets: "google-sheets", "google-bigquery": "bigquery",
+  twitter: "x", "x-twitter": "x", "twitter-x": "x", insta: "instagram", ig: "instagram", fb: "facebook", "whatsapp-business": "whatsapp", yt: "youtube",
+  "swiggy-instamart": "swiggy", instamart: "swiggy", kite: "zerodha", "zerodha-kite": "zerodha", "google-health": "fitbit", gphotos: "google-photos",
+  teams: "microsoft-teams", "ms-teams": "microsoft-teams", "microsoft-outlook": "outlook", "microsoft-onedrive": "onedrive", "atlassian-jira": "jira",
+};
+
 export function createApp({
   store = defaultStore(),
   run = research, complete = finish,
@@ -38,10 +46,10 @@ export function createApp({
   };
   const card = (g) => ({ slug: g.slug, name: g.name, difficulty: g.difficulty, blocker: g.blocker, origin: g.origin, managed: g.managed, aiStatus: aiStatus(g), gates: gatesOf(g.path) });
 
-  // Names, slugs and website addresses all find an existing guide.
+  // Names, nicknames, slugs and website addresses all find an existing guide.
   async function existing(query) {
     const bare = (s) => s.toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/+$/, "");
-    const wanted = slugify(query);
+    const typed = slugify(query), wanted = NICKNAMES[typed] ?? typed;
     return (await store.list()).find((g) => g.slug === wanted || (g.website && bare(g.website) === bare(query)));
   }
 
@@ -62,7 +70,7 @@ export function createApp({
       const message = signal.aborted ? "The research took too long, so we stopped it."
         : e instanceof ResearchError ? e.message
         : "Something went wrong while researching.";
-      Object.assign(job, { status: "failed", message });
+      Object.assign(job, { status: "failed", message, resetsAt: e.resetsAt });
     } finally {
       setTimeout(() => jobs.delete(job.id), 30 * 60_000).unref();
     }
@@ -80,16 +88,18 @@ export function createApp({
       let query;
       try { query = (await readBody(req)).query; } catch { return send(res, 400, { error: "That request could not be read." }); }
       query = typeof query === "string" ? query.replace(/\s+/g, " ").trim() : "";
-      if (query.length < 2 || query.length > 120) return send(res, 400, { error: "Enter an app name or website, up to 120 characters." });
+      const bad = () => send(res, 400, { error: "Enter an app name or website, up to 120 characters." });
+      if (!query || query.length > 120) return bad();
       const found = await existing(query);
       if (found) return send(res, 200, { slug: found.slug });
+      if (query.length < 2) return bad();
       const same = [...jobs.values()].find((j) => j.status === "working" && j.key === query.toLowerCase());
       if (same) return send(res, 202, { job: same.id });
-      if (!ready()) return send(res, 503, { error: "Live research is not set up on this site yet. The ready-made guides still work." });
+      if (!ready()) return send(res, 503, { error: "Live research is not set up on this site yet. The saved guides still work." });
       if ([...jobs.values()].filter((j) => j.status === "working").length >= 3) return send(res, 429, { error: "Three guides are being written right now. Try again in a minute." });
       const today = new Date().toISOString().slice(0, 10);
       if (day !== today) { day = today; used = 0; }
-      if (used >= dailyLimit) return send(res, 429, { error: "Today’s limit for new guides has been reached. The ready-made guides still work." });
+      if (used >= dailyLimit) return send(res, 429, { error: "Today’s limit for new guides has been reached. The saved guides still work." });
       used++;
       const job = { id: randomUUID(), key: query.toLowerCase(), query, status: "working", steps: ["Finding the official website"], at: Date.now() };
       jobs.set(job.id, job);
@@ -103,7 +113,7 @@ export function createApp({
     m = pathname.match(/^\/api\/jobs\/([^/]+)$/);
     if (m) {
       const j = jobs.get(m[1]);
-      return j ? send(res, 200, { query: j.query, status: j.status, steps: j.steps, slug: j.slug, message: j.message }) : send(res, 404, { error: "This research is no longer available. Start it again." });
+      return j ? send(res, 200, { query: j.query, status: j.status, steps: j.steps, slug: j.slug, message: j.message, resetsAt: j.resetsAt }) : send(res, 404, { error: "This research is no longer available. Start it again." });
     }
     // Plain text versions, for AI agents.
     const text = (type, body) => { res.writeHead(200, { "content-type": `text/${type}; charset=utf-8`, "x-content-type-options": "nosniff" }); res.end(body); };

@@ -1,0 +1,127 @@
+{
+  "outcome": "guide",
+  "slug": "dropbox",
+  "name": "Dropbox",
+  "website": "https://www.dropbox.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Medium",
+  "summary": "You can start with no review. Once 50 people connect, you have two weeks to get approved, or no one new can join.",
+  "effort": "A day or two",
+  "wait": "No published time found",
+  "blocker": {
+    "text": "Approval needed after 50 users",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Only your own account",
+      "gate": false
+    },
+    {
+      "title": "Add more users",
+      "note": "Turn this on in settings",
+      "gate": false
+    },
+    {
+      "title": "Dropbox review",
+      "note": "Starts at 50 users",
+      "gate": true
+    },
+    {
+      "title": "Open to everyone",
+      "note": "No 500-user limit",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create the app",
+      "detail": "Use the Dropbox App Console.",
+      "who": "you"
+    },
+    {
+      "title": "Choose the smallest access",
+      "detail": "One app folder is safer than the whole Dropbox.",
+      "who": "ai"
+    },
+    {
+      "title": "Build the OAuth connection",
+      "detail": "AI can write the sign-in and file code.",
+      "who": "ai"
+    },
+    {
+      "title": "Turn on more users",
+      "detail": "Click “Enable additional users”.",
+      "who": "you"
+    },
+    {
+      "title": "Prepare the review early",
+      "detail": "Draft it before you reach 50 users.",
+      "who": "ai"
+    },
+    {
+      "title": "Apply for production",
+      "detail": "Do this as soon as you reach 50 users.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "New people can’t connect",
+      "fix": "You passed 50 users and two weeks. Apply and wait for approval."
+    },
+    {
+      "problem": "Only you can connect",
+      "fix": "Turn on “Enable additional users” in settings."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "At 50 users, you have two weeks to get approved.",
+      "url": "https://www.dropbox.com/developers/reference/developer-guide",
+      "quote": "once your app links 50 Dropbox users, you will have two weeks to apply for and receive production status approval",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Dropbox won’t review your app before 50 users.",
+      "url": "https://www.dropbox.com/developers/reference/developer-guide",
+      "quote": "it will not be reviewed until your app has linked with at least 50 Dropbox users",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Without approval, the limit is 500 users.",
+      "url": "https://www.dropbox.com/developers/reference/developer-guide",
+      "quote": "it can only be linked with up to 500 total Dropbox users",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Dropbox can say no.",
+      "url": "https://www.dropbox.com/developers/reference/tos",
+      "quote": "Dropbox may, in its sole discretion, deny these requests",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "How long Dropbox takes to review an app.",
+      "url": null,
+      "quote": null
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether Dropbox limits AI agents. We found no clear rule on the pages we read.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no clear rule. Read the developer terms before you build.",
+  "aiStatus": "unclear"
+}

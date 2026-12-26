@@ -1,0 +1,109 @@
+{
+  "outcome": "guide",
+  "slug": "github",
+  "name": "GitHub",
+  "website": "https://github.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Easy",
+  "summary": "We found no review for an OAuth app. But company accounts often block new apps until an owner approves them.",
+  "effort": "Under a day",
+  "wait": "No approval step found for your app",
+  "blocker": {
+    "text": "Some companies must approve it first",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Register the app",
+      "gate": false
+    },
+    {
+      "title": "Test it",
+      "note": "Use your own account",
+      "gate": false
+    },
+    {
+      "title": "Personal accounts",
+      "note": "People click Authorize",
+      "gate": false
+    },
+    {
+      "title": "Company accounts",
+      "note": "Each owner may need to approve",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Choose the app type",
+      "detail": "GitHub suggests a GitHub App instead of an OAuth app.",
+      "who": "you"
+    },
+    {
+      "title": "Register it",
+      "detail": "Add a name, homepage and return address.",
+      "who": "you"
+    },
+    {
+      "title": "Build the OAuth connection",
+      "detail": "AI can write it and handle tokens that expire.",
+      "who": "ai"
+    },
+    {
+      "title": "Choose the smallest permissions",
+      "detail": "AI can list what each feature needs.",
+      "who": "ai"
+    },
+    {
+      "title": "Try it on a test repository",
+      "detail": "Then ask company owners to approve your app.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "A company’s private code is missing",
+      "fix": "An owner must approve your app in the organisation’s settings."
+    },
+    {
+      "problem": "Connections stop working",
+      "fix": "Tokens can expire. Build in a way to refresh them."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "New organisations limit OAuth apps by default.",
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "quote": "When you create a new organization, OAuth app access restrictions are enabled by default",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "GitHub suggests a GitHub App instead.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "quote": "Consider building a GitHub App instead of an OAuth app",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Apps registered from 5 January 2027 will only support tokens that expire.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "quote": "will only support expiring user access tokens",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether GitHub limits AI agents that use its API. We found no clear rule on the pages we read.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no clear rule. Read the developer terms before you build.",
+  "aiStatus": "unclear"
+}

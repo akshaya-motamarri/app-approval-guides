@@ -25,6 +25,13 @@ test("a known app opens at once, by name or address", async (t) => {
   for (const q of ["Gmail", " gmail ", "https://mail.google.com/"]) assert.equal((await s.ask(q)).body.slug, "gmail");
 });
 
+test("nicknames and one-letter names open saved guides", async (t) => {
+  const s = await start(t);
+  await s.store.save({ slug: "x", name: "X", website: "https://x.com", outcome: "guide", origin: "reviewed", blocker: {} });
+  for (const q of ["X", "Twitter", "x.com"]) assert.equal((await s.ask(q)).body.slug, "x");
+  assert.equal((await s.ask("q")).status, 400);
+});
+
 test("a new app is researched, saved and shareable", async (t) => {
   const s = await start(t);
   const { status, body } = await s.ask("Acme");

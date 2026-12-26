@@ -1,0 +1,109 @@
+{
+  "outcome": "guide",
+  "slug": "discord",
+  "name": "Discord",
+  "website": "https://discord.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "Medium",
+  "summary": "You can start on your own. An app in more than 100 servers must be verified, and some permissions need Discord’s approval.",
+  "effort": "A day or two",
+  "wait": "No published time found",
+  "blocker": {
+    "text": "Verification past 100 servers",
+    "confirmed": true
+  },
+  "managed": "managed",
+  "need": "Maybe not. Composio already has an app for this that you can use in production. Make your own if you want your name on the Allow screen, extra permissions or your own usage limits.",
+  "path": [
+    {
+      "title": "Start",
+      "note": "Create the app",
+      "gate": false
+    },
+    {
+      "title": "Up to 100 servers",
+      "note": "No verification",
+      "gate": false
+    },
+    {
+      "title": "Get verified",
+      "note": "The owner proves their identity",
+      "gate": true
+    },
+    {
+      "title": "Past 100 servers",
+      "note": "Open to more communities",
+      "gate": false
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create the app",
+      "detail": "Use the Discord developer portal.",
+      "who": "you"
+    },
+    {
+      "title": "Choose the smallest permissions",
+      "detail": "AI can check which ones need approval.",
+      "who": "ai"
+    },
+    {
+      "title": "Build and test the bot",
+      "detail": "Try it in your own server first.",
+      "who": "ai"
+    },
+    {
+      "title": "Write a privacy policy and terms",
+      "detail": "AI can draft both.",
+      "who": "ai"
+    },
+    {
+      "title": "Verify your identity",
+      "detail": "The team owner does this through Stripe.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Sign-in shows an error",
+      "fix": "You may have asked for a permission that needs Discord’s approval."
+    },
+    {
+      "problem": "Your app can’t join more servers",
+      "fix": "It has reached 100. Complete verification."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "Verification is needed to pass 100 servers.",
+      "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+      "quote": "Verification is required for your app to scale past 100 servers",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "Some permissions need approval.",
+      "url": "https://docs.discord.com/developers/topics/oauth2",
+      "quote": "Some scopes require approval from Discord to use",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "You may not train AI on message content without permission.",
+      "url": "https://support-dev.discord.com/hc/en-us/articles/8563934450327-Discord-Developer-Policy",
+      "quote": "Do not use message content obtained through the APIs to train machine learning or AI models",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "How long verification takes.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "We found no ban on AI agents. You may not train AI on message content without Discord’s permission.",
+  "aiStatus": "limited"
+}

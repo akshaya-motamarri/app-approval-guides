@@ -1,0 +1,121 @@
+{
+  "outcome": "guide",
+  "slug": "ebay",
+  "name": "eBay",
+  "website": "https://www.ebay.com",
+  "message": "",
+  "checkedOn": "2026-12-26",
+  "origin": "reviewed",
+  "difficulty": "May be blocked",
+  "summary": "Good for selling tools. But eBay bans AI agents that buy for people without its permission.",
+  "effort": "A few days",
+  "wait": "About 5–7 business days, if you need the check",
+  "blocker": {
+    "text": "Buying agents need eBay’s permission",
+    "confirmed": true
+  },
+  "managed": "own",
+  "need": "Yes. Composio does not offer a shared app for this, so you must provide your own.",
+  "path": [
+    {
+      "title": "Read the rules",
+      "note": "Buying agents need permission",
+      "gate": false
+    },
+    {
+      "title": "Test it",
+      "note": "Use eBay’s test site",
+      "gate": false
+    },
+    {
+      "title": "Small launch",
+      "note": "Normal limits apply",
+      "gate": false
+    },
+    {
+      "title": "Growth check",
+      "note": "For more use or special features",
+      "gate": true
+    }
+  ],
+  "steps": [
+    {
+      "title": "Check your idea against eBay’s rules",
+      "detail": "AI can compare them. A person must decide.",
+      "who": "ai"
+    },
+    {
+      "title": "Join the eBay Developers Program",
+      "detail": "Then create your test and live keys.",
+      "who": "you"
+    },
+    {
+      "title": "Set up account deletion messages",
+      "detail": "Or tell eBay you don’t store its data.",
+      "who": "you"
+    },
+    {
+      "title": "Build the OAuth connection",
+      "detail": "AI can write the sign-in and listing code.",
+      "who": "ai"
+    },
+    {
+      "title": "Keep a person in control",
+      "detail": "Ask the user to confirm before any order.",
+      "who": "ai"
+    },
+    {
+      "title": "Ask for a growth check",
+      "detail": "Only if you need more use or special features.",
+      "who": "you"
+    }
+  ],
+  "stuck": [
+    {
+      "problem": "Your product buys things for people",
+      "fix": "Ask eBay for written permission before you build."
+    },
+    {
+      "problem": "Your live keys don’t work",
+      "fix": "Finish the account deletion step first."
+    }
+  ],
+  "facts": [
+    {
+      "kind": "source",
+      "text": "eBay bans “buy-for-me” agents and AI bots unless it agrees.",
+      "url": "https://www.ebay.com/help/policies/member-behaviour-policies/user-agreement?id=4259",
+      "quote": "buy-for-me agents, LLM-driven bots, or any end-to-end flow that attempts to place orders without human review",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "You must handle account deletion messages, or ask to be excused.",
+      "url": "https://developer.ebay.com/marketplace-account-deletion",
+      "quote": "subscribe to eBay marketplace account deletion/closure notifications",
+      "check": "found"
+    },
+    {
+      "kind": "source",
+      "text": "The growth check takes about 5–7 business days.",
+      "url": "https://www.developer.ebay.com/api-docs/sell/static/dev-app.html",
+      "quote": "the process should be finished in 5-7 business days",
+      "check": "found"
+    },
+    {
+      "kind": "unsure",
+      "text": "You may not train AI on eBay content.",
+      "url": "https://developer.ebay.com/join/api-license-agreement",
+      "quote": "train large learning models, and/or train artificial intelligence systems",
+      "check": "unreadable"
+    },
+    {
+      "kind": "unsure",
+      "text": "Whether eBay allows a buying agent when a person confirms each order. Ask eBay first.",
+      "url": null,
+      "quote": null
+    }
+  ],
+  "ai": "eBay bans AI agents that place orders without a person checking, unless eBay agrees. You also can’t train AI on eBay content.",
+  "aiStatus": "limited"
+}
