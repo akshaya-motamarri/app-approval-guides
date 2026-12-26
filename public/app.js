@@ -34,7 +34,7 @@ const modeButton = () => { const name = `Switch to ${isDark() ? "light" : "dark"
 const redrawMode = () => { const b = document.querySelector(".mode"); if (!b) return; const had = b === document.activeElement; b.outerHTML = modeButton(); if (had) document.querySelector(".mode").focus(); };
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redrawMode);
 const top = (withSearch) => `<header class="top wrap"><a class="site" href="/">App approval guides</a>${withSearch ? search("", "Find an app") : ""}<a class="all" href="/#guides">All guides</a>${modeButton()}</header>`;
-const foot = `<footer class="wrap"><p>AI does the research. A separate program looks for every quote on its page. Rules change, so open the source before you rely on it. AI agents can read the <a href="/llms.txt">plain text list of guides</a>.</p></footer>`;
+const foot = `<footer class="wrap"><p>AI does the research. Then a separate program looks for each quote on the page it came from. Rules change, so open the source before you rely on it. Your AI agent can read the <a href="/llms.txt">plain text list of guides</a>.</p></footer>`;
 
 function paint(title, html, { home } = {}) {
   document.title = title;
@@ -63,12 +63,13 @@ const FILTERS = [
 
 async function home() {
   const me = ++view;
-  paint("App approval guides", `<section class="wrap home"><h1>Get your OAuth app approved, step by step</h1><p class="big">Type the app you want your AI agent to connect to. You get a guide with the steps, the wait for approval and the rules on AI agents.</p>${search()}<p>If we don’t have a guide yet, AI researches the app and writes one, usually in 2 to 5 minutes.</p>
+  paint("App approval guides", `<section class="wrap home"><h1>Get your OAuth app approved, step by step</h1><p class="big">Want people to connect apps like Gmail to your AI agent? The company behind the app may need to approve you first. Type an app to see the steps, the wait and the rules on AI agents.</p>${search()}<p>If we don’t have a guide yet, AI researches the app and writes one, usually in 2 to 5 minutes.</p>
     <details class="learn"><summary>New to OAuth? Start here</summary><dl>
     <div><dt>What is OAuth?</dt><dd>It lets people connect their account to your app without giving you their password. They see what your app wants to access, and they can remove that access later.</dd></div>
     <div><dt>Why do I need an OAuth app?</dt><dd>You register your app with the company, such as Google. That tells the company which app is asking and what it wants to access. Sometimes you can use an app that Composio has already registered.</dd></div>
-    <div><dt>Why does approval take time?</dt><dd>Some companies check your app before everyone can use it, especially if it reads private data such as emails. Others need no approval at all.</dd></div></dl></details></section>
-    <section class="wrap" id="guides"><div class="bar"><div><h2>Or open a saved guide</h2><p class="lead">See how far you can get on your own, and where approval starts.</p></div><div class="tabs" id="tabs">${FILTERS.map(([name], i) => `<button type="button" aria-pressed="${!i}">${name}</button>`).join("")}</div></div>
+    <div><dt>Why does approval take time?</dt><dd>Some companies check your app before everyone can use it, especially if it reads private data such as emails. Others need no approval at all.</dd></div>
+    <div><dt>What is Composio?</dt><dd>A service that connects AI agents to other apps. For some apps it has a shared OAuth app, so you may not need to make your own.</dd></div></dl></details></section>
+    <section class="wrap" id="guides"><div class="bar"><div><h2>Or open a saved guide</h2><p class="lead">Each bar is the path from getting started to opening your agent to everyone. Yellow shows where you need approval.</p></div><div class="tabs" id="tabs">${FILTERS.map(([name], i) => `<button type="button" aria-pressed="${!i}">${name}</button>`).join("")}</div></div>
     <div class="key"><span><i class="g"></i>Go ahead</span><span><i class="w"></i>Approval needed</span><span><i class="a"></i>After approval</span><span><i class="s"></i>Check the rules first</span></div>
     <div class="heads" aria-hidden="true"><span>App</span><span>Path to launch</span><span>Are AI agents allowed?</span><span>Biggest problem</span></div><div class="apps" id="apps" aria-live="polite"></div></section>`, { home: true });
   const box = document.getElementById("apps");
@@ -112,7 +113,7 @@ async function guide(slug) {
   if (me !== view) return;
   const sure = g.facts.filter((f) => f.check === "found").length;
   const made = g.origin === "generated" ? "Written by AI and not reviewed by a person." : "Researched with AI, with the main facts checked.";
-  const facts = `<section class="wrap"><h2>How sure are we?</h2><p class="lead">${sure} of these ${g.facts.length} points have a quote we found on the source page. ${made} Checked ${date(g.checkedOn)}.</p><ul class="known">${g.facts.map(fact).join("")}</ul></section>`;
+  const facts = `<section class="wrap"><h2>How sure are we?</h2><p class="lead">For ${sure} of these ${g.facts.length} points, we found the exact quote on the source page. ${made} Checked ${date(g.checkedOn)}.</p><ul class="known">${g.facts.map(fact).join("")}</ul></section>`;
   const plain = `<a class="btn" href="/g/${esc(g.slug)}.md">Plain text</a>`;
   if (g.outcome === "no_oauth") {
     return paint(`${g.name}: no OAuth found`, `<section class="wrap"><h1>We found no OAuth for ${esc(g.name)}</h1><p class="big">${esc(g.message)}</p><div class="acts">${plain}</div></section>${facts}`);
@@ -138,7 +139,7 @@ async function guide(slug) {
   const key = `steps:${g.slug}:${g.checkedOn}`, boxes = [...document.querySelectorAll("#steps input")];
   try { JSON.parse(localStorage.getItem(key) ?? "[]").forEach((v, i) => { if (boxes[i]) boxes[i].checked = v; }); } catch { /* storage off */ }
   const helped = g.steps.filter((s) => s.who === "ai").length;
-  const count = () => { document.getElementById("prog").textContent = `${boxes.filter((b) => b.checked).length} of ${boxes.length} steps done. ${helped ? `Your agent can do most of the work in ${helped} of them.` : ""} Signing in, paying and submitting stay with you.`; };
+  const count = () => { document.getElementById("prog").textContent = `${boxes.filter((b) => b.checked).length} of ${boxes.length} steps done. ${helped ? `Your agent can do most of the work in ${helped} of them.` : ""} You sign in, pay and submit yourself.`; };
   document.getElementById("steps").onchange = () => { count(); try { localStorage.setItem(key, JSON.stringify(boxes.map((b) => b.checked))); } catch { /* storage off */ } };
   count();
 }

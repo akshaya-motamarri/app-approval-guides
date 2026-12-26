@@ -79,7 +79,7 @@ test("AI agents can read a guide as plain text", async (t) => {
   await s.store.save(g);
   const r = await fetch(`${s.base}/g/acme.md`), text = await r.text();
   assert.match(r.headers.get("content-type"), /text\/markdown/);
-  for (const part of ["as far as “Test” on your own", "Are AI agents allowed?** With limits", "1. [Your agent] Write code", "2. [You] Submit", "Launch: Reviewed (approval needed)", "Review (not confirmed)", "**Not confirmed:** A claim"]) assert.ok(text.includes(part), part);
+  for (const part of ["you can get to “Test”. After that, you need approval.", "Are AI agents allowed?** With limits", "1. [Your agent] Write code", "2. [You] Submit", "Launch: Reviewed (approval needed)", "Review (not confirmed)", "**Not confirmed:** A claim"]) assert.ok(text.includes(part), part);
   assert.ok(!text.includes("made up"), "a quote we did not find is not repeated");
   assert.match(await (await fetch(`${s.base}/llms.txt`)).text(), /\[Acme\]\(\/g\/acme\.md\)/);
   assert.equal((await fetch(`${s.base}/g/nope.md`)).status, 404);

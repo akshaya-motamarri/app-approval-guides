@@ -14,7 +14,7 @@ export function verdict(g) {
   if (!gates) return "";
   const first = gates.indexOf(true);
   if (first < 0) return "You can launch on your own. We found no approval step.";
-  return first === 0 ? "You need approval from the start." : `You can get as far as “${g.path[first - 1].title}” on your own. Going further needs approval.`;
+  return first === 0 ? "You need approval from the start." : `On your own, you can get to “${g.path[first - 1].title}”. After that, you need approval.`;
 }
 
 export function toMarkdown(g) {
