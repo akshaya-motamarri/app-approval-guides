@@ -170,7 +170,7 @@ Targets are proposals. Nothing has been measured yet.
 ## 12. How we built it
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["Read the brief"] --> B["Make a sample"] --> C["Research Composio and apps"] --> D["Write this PRD"]
   D --> E["Build the site, live AI and checker"] --> F["Test real apps"] --> G["Fix what failed"]
   G --> H["Improve the design"] --> I["Go online"]

@@ -10,6 +10,11 @@ import { AI, aiStatus, gatesOf, toMarkdown, verdict } from "./public/format.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
+// Hosting sites keep quotation marks and spaces that were pasted around a value. Remove them.
+export function cleanKeys(env) {
+  for (const name of ["GEMINI_API_KEY", "TAVILY_API_KEY", "UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"])
+    if (env[name]) env[name] = env[name].trim().replace(/^(["'])(.*)\1$/, "$2").trim();
+}
 function defaultStore() {
   const files = createStore(path.join(here, "data/guides"));
   const url = process.env.UPSTASH_REDIS_REST_URL, token = process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -128,6 +133,7 @@ export function createApp({
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try { process.loadEnvFile(path.join(here, ".env")); } catch { /* no .env file: use the environment */ }
+  cleanKeys(process.env);
   const port = Number(process.env.PORT ?? 3000);
   createApp().listen(port, () => console.log(`Open http://localhost:${port}  (live research ${hasKeys() ? "on" : "off: add both keys to .env"})`));
 }

@@ -115,3 +115,10 @@ test("link checkers can use HEAD", async (t) => {
   const s = await start(t);
   assert.equal((await fetch(s.base, { method: "HEAD" })).status, 200);
 });
+
+test("quotation marks and spaces pasted around keys are ignored", async () => {
+  const { cleanKeys } = await import("../server.mjs");
+  const env = { GEMINI_API_KEY: ' "abc" ', TAVILY_API_KEY: "plain", UPSTASH_REDIS_REST_URL: "'https://db.example'\n", OTHER: '"kept"' };
+  cleanKeys(env);
+  assert.deepEqual(env, { GEMINI_API_KEY: "abc", TAVILY_API_KEY: "plain", UPSTASH_REDIS_REST_URL: "https://db.example", OTHER: '"kept"' });
+});

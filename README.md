@@ -1,5 +1,7 @@
 # App approval guides
 
+**Try it:** https://app-approval-guides.onrender.com (free hosting, so the first visit can take about a minute)
+
 Helps a developer answer one question before connecting an app to their AI agent: **can I launch with this app, when, and what could stop me?**
 
 Look up an app to get a guide with a verdict, the rules on AI agents, a path to launch, steps marked "You" or "Your agent", and the evidence behind it. If the app isn't in the library, an AI agent researches it and writes a guide with its own link.
