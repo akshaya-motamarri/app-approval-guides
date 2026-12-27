@@ -1,6 +1,6 @@
 # App approval guides: product document (PRD)
 
-Status: online at https://app-approval-guides.onrender.com, 27 December 2026. The library has 49 guides for many kinds of work. We prepared 45 in advance with an AI assistant and had a program check every quote. The live research wrote the other four. Live research works on the public site too: it wrote a Databricks guide on 27 December, but took almost 8 minutes.
+Status: online at https://app-approval-guides.onrender.com, 27 December 2026. The library has 49 guides for many kinds of work. We prepared 45 in advance with an AI assistant and had a program check every quote. The live research wrote the other four. Live research works on the public site too: on 27 December it wrote a Databricks guide in almost 8 minutes, then a Webflow guide in 3 min 10 s with the backup AI.
 
 ## 1. Problem
 
@@ -93,7 +93,7 @@ flowchart TD
 
 ## 6. User stories and acceptance criteria
 
-Ticked means we checked it on 26 December 2026, using the saved guides, automated tests and runs on our own computer. On 27 December the public site also finished a live guide.
+Ticked means we checked it on 26 December 2026, using the saved guides, automated tests and runs on our own computer. On 27 December the public site also finished two live guides.
 
 **Story 1: Decide.** As a developer planning an integration, I want the difficulty, wait and biggest blocker first, so that I can decide whether to support the app.
 - [x] The verdict appears before the steps.
@@ -138,8 +138,8 @@ These targets are proposals. The results come from small tests on 26 and 27 Dece
 | **Main:** guides where a developer completes the first step | Set after first real use | Not measured |
 | Sourced claims that match their source, checked by hand | 95% or more | Not measured by hand. In our last full check, a program found 201 of 206 quotes on their pages. It couldn't read the pages for the other 5 |
 | Invented waiting times | 0 | None found. The site removes a waiting time if its quote isn't found |
-| Unfamiliar apps that get a useful guide or an honest "can't tell" | 9 of 10 test apps | **Not reached yet.** 6 of 8 names finished on 26 December. Todoist and Databricks stopped at the free daily limit, and finished when we tried again on 27 December |
-| Time to generate a guide | Under 3 minutes | **Missed on four runs.** Most took about 2 minutes. Todoist took 3 min 24 s, Xero once took 4 min 33 s, Typeform took about 5 minutes and Databricks on the public site took 7 min 45 s. The site says "usually in 2 to 5 minutes" |
+| Unfamiliar apps that get a useful guide or an honest "can't tell" | 9 of 10 test apps | **Not reached yet.** 6 of 8 names finished on 26 December. Todoist and Databricks stopped at the free daily limit, and finished when we tried again on 27 December. A ninth name, Webflow, finished on the public site that day |
+| Time to generate a guide | Under 3 minutes | **Missed on five runs.** Most took about 2 minutes. Webflow took 3 min 10 s on the public site, Todoist took 3 min 24 s, Xero once took 4 min 33 s, Typeform took about 5 minutes and Databricks on the public site took 7 min 45 s. The site says "usually in 2 to 5 minutes" |
 
 ## 9. Risks
 
@@ -181,6 +181,7 @@ These targets are proposals. The results come from small tests on 26 and 27 Dece
 - **Live test on 27 December, failed:** we searched Databricks on the public site. All four free Google models were busy, and the visitor waited about 6 minutes for an error. Four models from one company can fail together, so we added free backup models from other companies through OpenRouter. The site also moves on from a busy model much sooner.
 - **Backup tested on our computer the same day:** the Nemotron model wrote the Databricks guide by itself in about 2 minutes, and all 6 quotes were found. It then went silent on Todoist, and two other backups were busy. With Google and the backups together, Todoist finished in 3 min 24 s, over the 3 minute target, with all 7 quotes found. Backups make a failure less likely. They do not rule it out.
 - **Second live test on 27 December, finished but slow:** the public site wrote the Databricks guide in 7 min 45 s, just inside its 8 minute limit, and all 5 quotes were found. The log showed that Google's fourth model wrote it. The backup never ran, because its key had not been saved on the hosting site. We now try the first backup second instead of third. The guide also showed a 30 minute setup time as "Waiting for approval", so code now says "No approval step found" when there is no approval step.
+- **Third live test on 27 December, passed:** we searched Webflow, a new app, on the public site. Google was busy, so the backup model Nemotron took over after about 40 seconds. The guide took 3 min 10 s and all 6 quotes were found. It found the real blocker: people outside your workspace can't install the app until Webflow approves it.
 - **Corrected:** older Spotify advice requires 250,000 monthly users. Spotify removed that rule in December 2026.
 - **Not verified:** how far Spotify's AI agent rule reaches, Shopify's review time, and the cost of Google's security assessment and DocuSign's partner program.
 - **Fixed after using our own site as a first-time visitor:**
