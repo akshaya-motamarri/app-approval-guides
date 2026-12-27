@@ -34,6 +34,11 @@ test("a proven wait is shown; an invented one is removed", async () => {
   assert.equal(bad.facts[0].check, "missing");
 });
 
+test("a setup time is not shown as an approval wait", async () => {
+  const g = await finish(draft({ approval_needed: "no", path: [{ title: "Create the app", note: "", gate: false }] }), { fetcher: async () => page, directory });
+  assert.equal(g.wait, "No approval step found");
+});
+
 test("a wait backed by an estimate or a missing fact is removed", async () => {
   const facts = [{ kind: "estimate", text: "About 3 days", url: null, quote: null }];
   for (const fact of [0, 7, -1]) assert.equal((await finish(draft({ facts, wait: { text: "3 days", fact } }), { directory })).wait, NO_WAIT);

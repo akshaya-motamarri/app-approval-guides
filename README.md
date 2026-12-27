@@ -57,7 +57,7 @@ The product thinking, user flow and build flow are in [PRODUCT.md](PRODUCT.md).
 
 ## Limitations
 
-- **Live research has had a small real test:** seven finished runs on six names on 26 December 2026. Five more stopped at the free daily limit, which led to the fix below. See [PRODUCT.md](PRODUCT.md), section 11.
+- **Live research has had a small real test:** seven finished runs on six names on 26 December 2026. Five more stopped at the free daily limit, which led to the fix below. On 27 December the public site first failed because Google's free models were busy, then finished a Databricks guide in almost 8 minutes. See [PRODUCT.md](PRODUCT.md), section 11.
 - A matching quote proves the words are on the page. It doesn't prove the AI understood them correctly, and it can't notice something the AI missed.
 - Some pages need JavaScript to load. If neither the AI's reading tool nor our checker returns their text, claims from them show as "Couldn't check".
 - We tested one guide for real: GitHub, on 26 December 2026. We registered a practice OAuth app and connected our own account. We haven't registered with any other provider or been through a provider's review.

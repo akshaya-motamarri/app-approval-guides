@@ -128,12 +128,12 @@ test("the backup AI takes over when Google is busy, and speaks its own format", 
   assert.equal(sent[0].tools[0].function.name, "search");
 });
 
-test("backup models are used only when their key is set, before Google's older ones", (t) => {
+test("backup models are used only when their key is set, and the first is tried second", (t) => {
   t.after(() => { delete process.env.OPENROUTER_API_KEY; });
   delete process.env.OPENROUTER_API_KEY;
   assert.ok(!models().some((m) => m.includes("/")));
   process.env.OPENROUTER_API_KEY = "k";
-  assert.ok(models()[2].includes("/") && models().at(-1).startsWith("gemini"));
+  assert.ok(models()[0].startsWith("gemini") && models()[1].includes("/") && models().at(-1).startsWith("gemini"));
 });
 
 test("a model that goes silent is replaced", async (t) => {
