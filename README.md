@@ -1,4 +1,6 @@
-# App approval guides
+# ApprovalPath
+
+OAuth app approval guides for people building AI agents.
 
 **Try it:** https://app-approval-guides.onrender.com (free hosting, so the first visit can take about a minute)
 

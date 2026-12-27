@@ -33,7 +33,7 @@ const isDark = () => (document.documentElement.dataset.theme ?? (matchMedia("(pr
 const modeButton = () => { const name = `Switch to ${isDark() ? "light" : "dark"} mode`; return `<button type="button" class="mode" aria-label="${name}" title="${name}">${isDark() ? ICON.sun : ICON.moon}</button>`; };
 const redrawMode = () => { const b = document.querySelector(".mode"); if (!b) return; const had = b === document.activeElement; b.outerHTML = modeButton(); if (had) document.querySelector(".mode").focus(); };
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redrawMode);
-const top = (withSearch) => `<header class="top wrap"><a class="site" href="/">App approval guides</a>${withSearch ? search("", "Find an app") : ""}<a class="all" href="/#guides">All guides</a>${modeButton()}</header>`;
+const top = (withSearch) => `<header class="top wrap"><a class="site" href="/">ApprovalPath</a>${withSearch ? search("", "Find an app") : ""}<a class="all" href="/#guides">All guides</a>${modeButton()}</header>`;
 const foot = `<footer class="wrap"><p>AI does the research. Then a separate program looks for each quote on the page it came from. Rules change, so open the source before you rely on it. Your AI agent can read the <a href="/llms.txt">plain text list of guides</a>.</p></footer>`;
 
 function paint(title, html, { home } = {}) {
@@ -88,7 +88,7 @@ const oauthFlow = `<div class="flow"><h3>How it works, using Gmail as an example
 
 async function home() {
   const me = ++view;
-  paint("App approval guides", `<section class="wrap home"><h1>Get your OAuth app approved, step by step</h1><p class="big">Want people to connect apps like Gmail to your AI agent? The company behind the app may need to approve you first. Type an app to see the steps, the wait and the rules on AI agents.</p>${search()}<p>If we don’t have a guide yet, AI researches the app and writes one, usually in 2 to 5 minutes.</p>
+  paint("ApprovalPath: OAuth app approval guides", `<section class="wrap home"><h1>Get your OAuth app approved, step by step</h1><p class="big">Want people to connect apps like Gmail to your AI agent? The company behind the app may need to approve you first. Type an app to see the steps, the wait and the rules on AI agents.</p>${search()}<p>If we don’t have a guide yet, AI researches the app and writes one, usually in 2 to 5 minutes.</p>
     <details class="learn wide"><summary>New to OAuth? Start here</summary>${oauthFlow}<dl>
     <div><dt>What is OAuth?</dt><dd>It lets people connect their account to your app without giving you their password. They see what your app wants to access, and they can remove that access later.</dd></div>
     <div><dt>Why does my AI agent need it?</dt><dd>Your agent works in other people’s private accounts, such as their Gmail. Google won’t let it in until each person says yes. OAuth is how they say yes.</dd></div>

@@ -121,7 +121,7 @@ export function createApp({
     if (m) { const g = await store.get(m[1]); return g ? text("markdown", toMarkdown(g)) : send(res, 404, { error: "There is no guide here yet." }); }
     if (pathname === "/llms.txt") {
       const all = (await store.list()).filter((g) => g.outcome === "guide");
-      return text("plain", `# App approval guides\n\n> How to get your own OAuth app approved, app by app: what you can do alone, where approval is needed, and what the rules say about AI agents.\n\n## Guides\n\n${all.map((g) => `- [${g.name}](/g/${g.slug}.md): ${verdict(g)} Are AI agents allowed? ${AI[aiStatus(g)]}.`).join("\n")}\n`);
+      return text("plain", `# ApprovalPath: OAuth app approval guides\n\n> How to get your own OAuth app approved, app by app: what you can do alone, where approval is needed, and what the rules say about AI agents.\n\n## Guides\n\n${all.map((g) => `- [${g.name}](/g/${g.slug}.md): ${verdict(g)} Are AI agents allowed? ${AI[aiStatus(g)]}.`).join("\n")}\n`);
     }
     if (pathname === "/" || /^\/(g|research)\/[^/]+$/.test(pathname)) {
       res.writeHead(200, {

@@ -1,4 +1,4 @@
-# App approval guides: product document (PRD)
+# ApprovalPath: product document (PRD)
 
 Status: online at https://app-approval-guides.onrender.com, 27 December 2026. The library has 49 guides for many kinds of work. We prepared 45 in advance with an AI assistant and had a program check every quote. The live research wrote the other four. Live research works on the public site too: on 27 December it wrote a Databricks guide in almost 8 minutes, then a Webflow guide in 3 min 10 s with the backup AI.
 
