@@ -42,32 +42,38 @@
     {
       "title": "Create a Google Cloud project",
       "detail": "The free sandbox needs no credit card.",
-      "who": "you"
+      "who": "you",
+      "url": "https://console.cloud.google.com/auth/overview"
     },
     {
       "title": "Decide whose data you need",
       "detail": "For your own data, a service account is simpler.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://support.google.com/cloud/answer/13464323"
     },
     {
       "title": "Choose the smallest permissions",
       "detail": "Read-only is enough for reports.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.google.com/identity/protocols/oauth2/scopes"
     },
     {
       "title": "Set up the consent screen",
       "detail": "Needed when other people sign in.",
-      "who": "you"
+      "who": "you",
+      "url": "https://console.cloud.google.com/auth/overview"
     },
     {
       "title": "Build the connection",
       "detail": "AI can write the sign-in and query code.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://docs.cloud.google.com/bigquery/docs/authentication"
     },
     {
       "title": "Submit for verification",
       "detail": "Do this before you reach 100 users.",
-      "who": "you"
+      "who": "you",
+      "url": "https://support.google.com/cloud/answer/13461325"
     }
   ],
   "stuck": [

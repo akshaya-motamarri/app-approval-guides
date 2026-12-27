@@ -42,32 +42,38 @@
     {
       "title": "Create a Meta developer app",
       "detail": "Add the Instagram product.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.facebook.com/"
     },
     {
       "title": "Get a professional account",
       "detail": "Business or creator, for testing.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.facebook.com/docs/instagram-platform/overview"
     },
     {
       "title": "Build the connection",
       "detail": "AI can write it and make the test calls.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login"
     },
     {
       "title": "Explain each permission",
       "detail": "AI drafts how your app uses it.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.facebook.com/docs/instagram-platform/app-review"
     },
     {
       "title": "Record a video for each permission",
       "detail": "Show the full sign-in and the feature.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.facebook.com/docs/app-review/introduction"
     },
     {
       "title": "Submit for App Review",
       "detail": "You may also need to verify your business.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.facebook.com/docs/instagram-platform/app-review"
     }
   ],
   "stuck": [

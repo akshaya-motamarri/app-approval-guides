@@ -47,12 +47,14 @@
     {
       "title": "Create a test app",
       "detail": "Use PayPal’s developer dashboard.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developer.paypal.com/dashboard/"
     },
     {
       "title": "Build it with test accounts",
       "detail": "AI can write the sign-in and payment code.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developer.paypal.com/sandbox-testing/overview"
     },
     {
       "title": "Ask the user before any payment",
@@ -62,12 +64,14 @@
     {
       "title": "Verify your business account",
       "detail": "You need this to go live.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developer.paypal.com/api/rest/production/"
     },
     {
       "title": "Apply to go live",
       "detail": "PayPal contacts you if you need partner approval.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developer.paypal.com/api/rest/production/"
     }
   ],
   "stuck": [

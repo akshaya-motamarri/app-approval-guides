@@ -42,7 +42,8 @@
     {
       "title": "Create a free developer account",
       "detail": "This gives you a safe demo environment.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.docusign.com/"
     },
     {
       "title": "Create your app’s key",
@@ -52,12 +53,14 @@
     {
       "title": "Build and test the connection",
       "detail": "AI can write the code and avoid checking documents too often.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.docusign.com/platform/auth/"
     },
     {
       "title": "Join the partner program",
       "detail": "Needed when other DocuSign customers will use your app.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.docusign.com/platform/go-live/"
     },
     {
       "title": "Get a production account",
@@ -67,12 +70,14 @@
     {
       "title": "Start Go-Live",
       "detail": "Choose the right app type, because it also affects billing.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.docusign.com/platform/go-live/"
     },
     {
       "title": "Set up production again",
       "detail": "AI gives you the checklist. Secrets and return addresses are not copied over.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.docusign.com/platform/go-live/"
     }
   ],
   "stuck": [

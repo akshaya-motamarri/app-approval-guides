@@ -42,27 +42,32 @@
     {
       "title": "Create the app",
       "detail": "Use the Atlassian developer console.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developer.atlassian.com/console/myapps/"
     },
     {
       "title": "Choose the smallest permissions",
       "detail": "AI can list what each feature needs.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/scopes-for-oauth-2-3LO-and-forge-apps/"
     },
     {
       "title": "Build the OAuth connection",
       "detail": "AI can write the sign-in and Jira code.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
     },
     {
       "title": "Turn on sharing",
       "detail": "Then copy the link for your users.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developer.atlassian.com/console/myapps/"
     },
     {
       "title": "Submit for review",
       "detail": "This is done through the Marketplace.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developer.atlassian.com/platform/marketplace/app-approval-guidelines/"
     }
   ],
   "stuck": [

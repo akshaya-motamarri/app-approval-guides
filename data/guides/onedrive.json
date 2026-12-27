@@ -42,27 +42,32 @@
     {
       "title": "Register the app",
       "detail": "Use the Microsoft Entra admin center.",
-      "who": "you"
+      "who": "you",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app"
     },
     {
       "title": "Choose who can sign in",
       "detail": "Pick company accounts, personal accounts, or both.",
-      "who": "you"
+      "who": "you",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app"
     },
     {
       "title": "Choose the smallest permissions",
       "detail": "Ask to read files only if that’s all you need.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://learn.microsoft.com/en-us/graph/permissions-reference"
     },
     {
       "title": "Build the connection",
       "detail": "AI can write the Microsoft Graph code.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow"
     },
     {
       "title": "Get verified as a publisher",
       "detail": "Join the partner program with your company.",
-      "who": "you"
+      "who": "you",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
     }
   ],
   "stuck": [

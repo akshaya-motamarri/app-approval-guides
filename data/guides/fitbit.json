@@ -42,32 +42,38 @@
     {
       "title": "Create a project in Google Cloud",
       "detail": "Turn on the Google Health API, not the old Fitbit one.",
-      "who": "you"
+      "who": "you",
+      "url": "https://console.cloud.google.com/auth/overview"
     },
     {
       "title": "Add test users",
       "detail": "Add each person’s email address.",
-      "who": "you"
+      "who": "you",
+      "url": "https://support.google.com/cloud/answer/15549945"
     },
     {
       "title": "Choose the smallest permissions",
       "detail": "Ask only for the health data you need.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.google.com/health/scopes"
     },
     {
       "title": "Explain the data inside your app",
       "detail": "Say what you collect and why. A privacy policy is not enough.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.google.com/health/app-verification"
     },
     {
       "title": "Submit for Google’s review",
       "detail": "Explain each permission clearly.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.google.com/health/app-verification"
     },
     {
       "title": "Complete the security check",
       "detail": "An outside company does this, and you pay.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.google.com/health/app-verification"
     }
   ],
   "stuck": [

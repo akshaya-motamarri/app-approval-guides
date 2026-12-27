@@ -42,12 +42,14 @@
     {
       "title": "Create the connection",
       "detail": "Choose OAuth, then “Any workspace”.",
-      "who": "you"
+      "who": "you",
+      "url": "https://www.notion.so/profile/integrations"
     },
     {
       "title": "Build the OAuth connection",
       "detail": "AI can write the sign-in and token code.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.notion.com/guides/get-started/authorization"
     },
     {
       "title": "Try it on your workspace",

@@ -42,7 +42,8 @@
     {
       "title": "Check your idea against Reddit’s rules",
       "detail": "AI can compare them. A person must decide.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://redditinc.com/policies/data-api-terms"
     },
     {
       "title": "Draft your request",
@@ -52,7 +53,8 @@
     {
       "title": "Send the request",
       "detail": "Do this before you write any code.",
-      "who": "you"
+      "who": "you",
+      "url": "https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy"
     },
     {
       "title": "Wait for a clear yes",

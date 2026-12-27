@@ -42,32 +42,38 @@
     {
       "title": "Check your idea against the AI rule",
       "detail": "AI can compare them. A person must decide.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://www.whatsapp.com/legal/business-solution-terms"
     },
     {
       "title": "Create a Meta developer app",
       "detail": "Add the WhatsApp product.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.facebook.com/"
     },
     {
       "title": "Verify your business",
       "detail": "You need this before App Review.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.facebook.com/docs/whatsapp/solution-providers/get-started-for-tech-providers"
     },
     {
       "title": "Build the connection",
       "detail": "AI can write the sign-up and message code.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.facebook.com/docs/whatsapp/embedded-signup"
     },
     {
       "title": "Record two videos",
       "detail": "Show a message being sent and a template being made.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.facebook.com/docs/app-review/introduction"
     },
     {
       "title": "Submit for App Review",
       "detail": "Fix any feedback and send it again.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.facebook.com/docs/app-review/introduction"
     }
   ],
   "stuck": [

@@ -12,7 +12,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 
 // Hosting sites keep quotation marks and spaces that were pasted around a value. Remove them.
 export function cleanKeys(env) {
-  for (const name of ["GEMINI_API_KEY", "TAVILY_API_KEY", "UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"])
+  for (const name of ["GEMINI_API_KEY", "TAVILY_API_KEY", "OPENROUTER_API_KEY", "UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"])
     if (env[name]) env[name] = env[name].trim().replace(/^(["'])(.*)\1$/, "$2").trim();
 }
 function defaultStore() {

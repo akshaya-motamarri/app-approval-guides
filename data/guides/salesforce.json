@@ -42,12 +42,14 @@
     {
       "title": "Get a free developer account",
       "detail": "Use it only for testing.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developer.salesforce.com/signup"
     },
     {
       "title": "Create an External Client App",
       "detail": "Salesforce suggests this over a Connected App.",
-      "who": "you"
+      "who": "you",
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.external_client_apps.htm"
     },
     {
       "title": "Build the OAuth connection",
@@ -57,7 +59,8 @@
     {
       "title": "Write steps for admins",
       "detail": "Show how to install and approve your app.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://admin.salesforce.com/blog/2025/get-ready-for-changes-to-connected-app-usage-restrictions"
     },
     {
       "title": "Test with one customer",
@@ -67,7 +70,8 @@
     {
       "title": "Apply for a listing",
       "detail": "Only if you want to be on AgentExchange.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.packagingGuide.meta/packagingGuide/security_review_overview.htm"
     }
   ],
   "stuck": [

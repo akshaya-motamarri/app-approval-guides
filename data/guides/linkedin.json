@@ -42,32 +42,38 @@
     {
       "title": "Create the app",
       "detail": "Link it to a LinkedIn company page.",
-      "who": "you"
+      "who": "you",
+      "url": "https://www.linkedin.com/developers/apps"
     },
     {
       "title": "Add “Share on LinkedIn”",
       "detail": "This lets people post through your app.",
-      "who": "you"
+      "who": "you",
+      "url": "https://www.linkedin.com/developers/apps"
     },
     {
       "title": "Build the OAuth connection",
       "detail": "AI can write the sign-in and posting code.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow"
     },
     {
       "title": "Draft your use case",
       "detail": "Needed if you want to manage company pages.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review"
     },
     {
       "title": "Apply for more access",
       "detail": "Use the Products tab in the developer portal.",
-      "who": "you"
+      "who": "you",
+      "url": "https://www.linkedin.com/developers/apps"
     },
     {
       "title": "Record a demo",
       "detail": "Needed for full access to company pages.",
-      "who": "you"
+      "who": "you",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review"
     }
   ],
   "stuck": [

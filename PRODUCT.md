@@ -22,6 +22,19 @@ They can't easily tell whether that takes an hour or several weeks, or whether s
 
 These users come from the assignment brief. We have not interviewed developers, so this is an assumption to test.
 
+**What developers can do today**
+
+This comparison is our own judgement. We have not tested it with developers.
+
+| Option | Good for | What is still missing |
+|---|---|---|
+| Read the official docs | The most reliable and complete answer | The rules are spread over many pages, and blockers are easy to miss |
+| Ask a general AI chatbot | Fast, and works for any app | You have to check each claim yourself, and answers can differ each time |
+| Use Composio's shared app | The quickest start, with no registration | Not offered for every app. People don't see your own app's name |
+| **Our guide** | One page with the blockers first, checked quotes and a link to share | It can be wrong or out of date, so it links to the official pages |
+
+We don't replace the official docs. We help developers find the part that matters before they build.
+
 ## 3. What we learned from research
 
 We started with official pages for five apps and re-checked the key claims against the live pages. We later added 40 more the same way.
@@ -44,7 +57,7 @@ We started with official pages for five apps and re-checked the key claims again
 3. An unfamiliar app gets a useful, shareable guide while the developer waits.
 
 **Not doing now**
-- All 100 guides. The brief asks for a few varied ones.
+- A guide for every app. The brief asks for a few varied ones, and live research covers the rest.
 - User accounts, payments or saved workspaces.
 - Submitting applications for the developer. That needs their identity, legal acceptance and credentials.
 
@@ -80,30 +93,32 @@ flowchart TD
 
 ## 6. User stories and acceptance criteria
 
+Ticked means we checked it on 26 December 2026, using the saved guides, automated tests and runs on our own computer. The public site still needs a finished live run.
+
 **Story 1: Decide.** As a developer planning an integration, I want the difficulty, wait and biggest blocker first, so that I can decide whether to support the app.
-- [ ] The verdict appears before the steps.
-- [ ] The guide says whether Composio already offers a shared app.
-- [ ] A policy that could block the product appears in the verdict, not only in the details.
+- [x] The verdict appears before the steps.
+- [x] The guide says whether Composio already offers a shared app.
+- [x] A policy that could block the product appears in the verdict, not only in the details.
 
 **Story 2: Trust.** As a developer, I want to see where each claim comes from, so that I know what to rely on.
-- [ ] Every sourced claim links to a page and has a quote that was found on that page.
-- [ ] If no waiting time is found, the guide says so and gives no number.
-- [ ] Our own estimates are labelled as estimates.
+- [x] Every sourced claim links to a page and has a quote that was found on that page.
+- [x] If no waiting time is found, the guide says so and gives no number.
+- [x] Our own estimates are labelled as estimates.
 
 **Story 3: Ask about any app.** As a developer, I want to enter an app that isn't in the library, so that I am not stuck.
-- [ ] A name or a website both work.
-- [ ] Progress is visible while the agent works.
-- [ ] An app with no OAuth gets a clear answer, not an invented OAuth guide.
-- [ ] A made-up or unclear name is reported as not found.
-- [ ] If research fails, the page says what happened and offers another try.
+- [x] A name or a website both work.
+- [x] Progress is visible while the agent works.
+- [x] An app with no OAuth gets a clear answer, not an invented OAuth guide.
+- [x] A made-up or unclear name is reported as not found.
+- [x] If research fails, the page says what happened and offers another try.
 
 **Story 4: Share.** As a developer, I want to send the guide to a teammate, so that they can do their part.
-- [ ] Each guide has its own link that opens without new research.
-- [ ] The guide makes sense without extra explanation.
+- [x] Each guide has its own link that opens without new research.
+- [ ] The guide makes sense without extra explanation. *Needs a test with real readers.*
 
 **Story 5: Divide the work.** As a developer, I want to know what an agent can do and what I must do, so that nothing waits on the wrong one.
-- [ ] Every step is marked "You" or "AI can help".
-- [ ] Sign-ins, legal terms and payments are always marked "You".
+- [x] Every step is marked "You do this" or "AI can help".
+- [x] Sign-ins, legal terms and payments are always marked "You do this".
 
 ## 7. How live research should work
 
@@ -116,15 +131,15 @@ flowchart TD
 
 ## 8. How we will know it works
 
-Targets are proposals. Nothing has been measured yet.
+These targets are proposals. The results come from small tests on 26 December 2026.
 
-| Measure | Target |
-|---|---|
-| **Main:** guides where a developer completes the first step | Set after first real use |
-| Sourced claims that match their source, checked by hand | 95% or more |
-| Invented waiting times | 0 |
-| Unfamiliar apps that get a useful guide or an honest "can't tell" | 9 of 10 test apps |
-| Time to generate a guide | Under 3 minutes |
+| Measure | Target | Result so far |
+|---|---|---|
+| **Main:** guides where a developer completes the first step | Set after first real use | Not measured |
+| Sourced claims that match their source, checked by hand | 95% or more | Not measured by hand. In our last full check, a program found 201 of 206 quotes on their pages. It couldn't read the pages for the other 5 |
+| Invented waiting times | 0 | None found. The site removes a waiting time if its quote isn't found |
+| Unfamiliar apps that get a useful guide or an honest "can't tell" | 9 of 10 test apps | **Not reached yet.** 6 of 8 names finished. The other two, Todoist and Databricks, stopped at the free daily limit |
+| Time to generate a guide | Under 3 minutes | **Missed on two runs.** Most took about 2 minutes, but Xero once took 4 min 33 s and Typeform about 5 minutes. The site says "usually in 2 to 5 minutes" |
 
 ## 9. Risks
 
@@ -134,7 +149,7 @@ Targets are proposals. Nothing has been measured yet.
 | A source is out of date | Show the date checked. Prefer the newest official page |
 | Two official pages disagree | Show both, as we do for Gmail's review time |
 | A web page tries to give the AI instructions | Treat page text as information only |
-| Free AI and search allowances run out | Daily limit, saved guides, a second free model and a clear message |
+| Free AI and search allowances run out | Daily limit, saved guides, several free models from different companies and a clear message |
 | A free AI model makes more mistakes | Check quotes with separate code, and test on unfamiliar apps before launch |
 
 ## 10. Key decisions
@@ -143,11 +158,11 @@ Targets are proposals. Nothing has been measured yet.
 |---|---|---|
 | Put the verdict before the steps | Developers must decide before they follow steps | Steps are lower on the page |
 | Draw the path in stages: green to go ahead, yellow where approval is needed, red if the rules may ban AI agents | "How far can I get on my own?" is the question behind every guide | The point where approval starts is our reading of the sources, not a quoted fact |
-| Open with "Do you need your own app?" | It can save weeks of work | Some visitors will leave early, which is fine |
+| Ask early "Do you have to make your own app?" | It can save weeks of work | Some visitors will leave early, which is fine |
 | Label our time estimates as ours | Providers don't publish hands-on time | The page looks less certain |
 | Use free AI and search services | The project has no budget, and anyone can run it at no cost | Daily limits, possibly slower or weaker answers, and Google may use what we send to improve its products |
 | Host free on Render and keep new guides in Upstash | Shared links must keep working after the free host restarts | One more account, and a slow first visit after a quiet spell |
-| Replace Slack, GitHub and LinkedIn from the first sample | Composio already manages all three | We lose some familiar names |
+| Start with five varied apps, then grow to 49 | Five very different apps tested the design. More saved guides then meant faster answers and less use of the free allowance | More guides to keep up to date |
 
 ## 11. Corrections and gaps so far
 
@@ -163,9 +178,17 @@ Targets are proposals. Nothing has been measured yet.
 - **Corrected in that guide:** the AI rule it found covers Typeform's own AI features, not agents that connect to it. We changed the answer to "We couldn't confirm". A matching quote does not mean the AI chose the right rule.
 - **Not finished live yet:** the newest instruction, which asks the AI to sort each app into allowed, limited or banned. We tried it on Todoist, but the day's free allowance ran out and the backup models were busy. We set that label ourselves in the nine saved guides that have one.
 - **Learned:** the main free AI model allows 20 requests a day. The site now switches between four free models.
+- **Live test on 27 December, failed:** we searched Databricks on the public site. All four free Google models were busy, and the visitor waited about 6 minutes for an error. Four models from one company can fail together, so we added free backup models from other companies through OpenRouter. The site also moves on from a busy model much sooner.
+- **Backup tested on our computer the same day:** the Nemotron model wrote the Databricks guide by itself in about 2 minutes, and all 6 quotes were found. It then went silent on Todoist, and two other backups were busy. With Google and the backups together, Todoist finished in 3 min 24 s, over the 3 minute target, with all 7 quotes found. Backups make a failure less likely. They do not rule it out.
 - **Corrected:** older Spotify advice requires 250,000 monthly users. Spotify removed that rule in December 2026.
 - **Not verified:** how far Spotify's AI agent rule reaches, Shopify's review time, and the cost of Google's security assessment and DocuSign's partner program.
-- **Not attempted:** we have not registered an OAuth app with any provider. The only live check was reading PostHog's public login settings.
+- **Fixed after using our own site as a first-time visitor:**
+  - The stages and the steps looked alike. We added a short answer, clear headings and plain labels.
+  - Steps didn't say where to go. Most steps in the 45 prepared guides now link to an official page.
+  - Links opened sign-in pages without warning. Guides now say what to do when that happens.
+  - An animation for dark mode made the site feel slow, so we removed it.
+- **Tested for real:** on 26 December 2026 we followed the GitHub guide, registered a practice OAuth app and connected our own account. This showed that the guide's register link opened the wrong page, so we fixed it. We also read PostHog's public login settings.
+- **Not attempted:** registering with any other provider, or going through a provider's review.
 
 ## 12. How we built it
 
@@ -176,4 +199,4 @@ flowchart TD
   G --> H["Improve the design"] --> I["Go online"]
 ```
 
-Testing changed the product. It led to the AI rule in every guide, the 90 second limit on a silent AI model and the switch between free models.
+Testing changed the product. It led to the AI rule in every guide, the 90 second limit on a silent AI model, the switch between free models and the links in the steps.

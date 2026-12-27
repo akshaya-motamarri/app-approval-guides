@@ -42,12 +42,14 @@
     {
       "title": "Create the app and ask for Trial access",
       "detail": "Add a name, purpose and privacy policy.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.pinterest.com/apps/"
     },
     {
       "title": "Build the OAuth connection",
       "detail": "AI can write the sign-in and Pin code.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.pinterest.com/docs/getting-started/set-up-authentication-and-authorization/"
     },
     {
       "title": "Test it",
@@ -57,12 +59,14 @@
     {
       "title": "Record a video",
       "detail": "Show the sign-in and one action in Pinterest.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.pinterest.com/docs/key-concepts/access-tiers/"
     },
     {
       "title": "Ask for Standard access",
       "detail": "Send the video with your request.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.pinterest.com/docs/key-concepts/access-tiers/"
     }
   ],
   "stuck": [

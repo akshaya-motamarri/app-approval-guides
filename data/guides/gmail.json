@@ -42,37 +42,44 @@
     {
       "title": "Choose the smallest permission you need",
       "detail": "Sending email is “sensitive”. Reading it is “restricted”, which has a longer review and a security assessment.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.google.com/workspace/gmail/api/auth/scopes"
     },
     {
       "title": "Create a project in Google Cloud",
       "detail": "Sign in with your Google account and set up the consent screen.",
-      "who": "you"
+      "who": "you",
+      "url": "https://console.cloud.google.com/auth/overview"
     },
     {
       "title": "Prepare a homepage and privacy policy",
       "detail": "AI can draft both. They must sit on a domain you own and have verified.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://support.google.com/cloud/answer/13807376"
     },
     {
       "title": "Add test users and try it",
       "detail": "Test connections expire after 7 days, so people must reconnect.",
-      "who": "you"
+      "who": "you",
+      "url": "https://support.google.com/cloud/answer/15549945"
     },
     {
       "title": "Explain each permission",
       "detail": "AI can draft why your app needs it and why a smaller one won’t do.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://support.google.com/cloud/answer/13464321"
     },
     {
       "title": "Record a demo video",
       "detail": "Show the full Allow flow in English and how the app uses the permission.",
-      "who": "you"
+      "who": "you",
+      "url": "https://support.google.com/cloud/answer/13804565"
     },
     {
       "title": "Submit, then watch your email",
       "detail": "Google’s review team only writes to the project owners and editors.",
-      "who": "you"
+      "who": "you",
+      "url": "https://support.google.com/cloud/answer/13461325"
     }
   ],
   "stuck": [

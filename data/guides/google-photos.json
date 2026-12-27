@@ -42,27 +42,32 @@
     {
       "title": "Create a project in Google Cloud",
       "detail": "Turn on the Google Photos Picker API.",
-      "who": "you"
+      "who": "you",
+      "url": "https://console.cloud.google.com/auth/overview"
     },
     {
       "title": "Plan around picked photos",
       "detail": "Your app only gets what people choose.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.google.com/photos/support/updates"
     },
     {
       "title": "Add test users and try it",
       "detail": "You can add up to 100 people.",
-      "who": "you"
+      "who": "you",
+      "url": "https://support.google.com/cloud/answer/15549945"
     },
     {
       "title": "Prepare a homepage and privacy policy",
       "detail": "AI can draft both. They must sit on a domain you own.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://support.google.com/cloud/answer/13807376"
     },
     {
       "title": "Submit for Google’s review",
       "detail": "Record a short video of your app.",
-      "who": "you"
+      "who": "you",
+      "url": "https://support.google.com/cloud/answer/13461325"
     }
   ],
   "stuck": [

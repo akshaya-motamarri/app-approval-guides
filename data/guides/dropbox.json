@@ -42,32 +42,38 @@
     {
       "title": "Create the app",
       "detail": "Use the Dropbox App Console.",
-      "who": "you"
+      "who": "you",
+      "url": "https://www.dropbox.com/developers/apps"
     },
     {
       "title": "Choose the smallest access",
       "detail": "One app folder is safer than the whole Dropbox.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://www.dropbox.com/developers/reference/developer-guide"
     },
     {
       "title": "Build the OAuth connection",
       "detail": "AI can write the sign-in and file code.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth"
     },
     {
       "title": "Turn on more users",
       "detail": "Click “Enable additional users”.",
-      "who": "you"
+      "who": "you",
+      "url": "https://www.dropbox.com/developers/apps"
     },
     {
       "title": "Prepare the review early",
       "detail": "Draft it before you reach 50 users.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://www.dropbox.com/developers/reference/developer-guide"
     },
     {
       "title": "Apply for production",
       "detail": "Do this as soon as you reach 50 users.",
-      "who": "you"
+      "who": "you",
+      "url": "https://www.dropbox.com/developers/reference/developer-guide"
     }
   ],
   "stuck": [

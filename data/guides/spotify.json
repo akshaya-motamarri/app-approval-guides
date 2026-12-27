@@ -42,12 +42,14 @@
     {
       "title": "Check your idea against Spotify’s policy",
       "detail": "AI can compare them, but a person must decide.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developer.spotify.com/policy"
     },
     {
       "title": "Ask Spotify if the rule is unclear",
       "detail": "AI drafts a question for the developer community. You post it.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://community.spotify.com/forum/en/categories/spotify-for-developers"
     },
     {
       "title": "Get Spotify Premium",
@@ -57,17 +59,20 @@
     {
       "title": "Create the app in the dashboard",
       "detail": "Use 127.0.0.1 for local testing. Spotify rejects “localhost”.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developer.spotify.com/dashboard"
     },
     {
       "title": "Add up to five testers",
       "detail": "Only people you list can connect.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developer.spotify.com/dashboard"
     },
     {
       "title": "Apply for Business access",
       "detail": "You need a registered business and must pass verification.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/access-tiers"
     }
   ],
   "stuck": [

@@ -42,27 +42,32 @@
     {
       "title": "Create the app",
       "detail": "Sign in to the Zoom App Marketplace.",
-      "who": "you"
+      "who": "you",
+      "url": "https://marketplace.zoom.us/"
     },
     {
       "title": "Choose and explain permissions",
       "detail": "Zoom may reject any you don’t need.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.zoom.us/docs/integrations/oauth-scopes/"
     },
     {
       "title": "Build and test the connection",
       "detail": "Test with people in your own Zoom account.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.zoom.us/docs/integrations/oauth/"
     },
     {
       "title": "Write the security details",
       "detail": "Describe your technology and how you handle data.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.zoom.us/docs/distribute/app-review-process/"
     },
     {
       "title": "Submit for review",
       "detail": "Reply to any feedback from Zoom.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.zoom.us/docs/distribute/app-review-process/"
     }
   ],
   "stuck": [

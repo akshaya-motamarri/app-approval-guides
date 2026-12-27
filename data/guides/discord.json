@@ -42,17 +42,20 @@
     {
       "title": "Create the app",
       "detail": "Use the Discord developer portal.",
-      "who": "you"
+      "who": "you",
+      "url": "https://discord.com/developers/applications"
     },
     {
       "title": "Choose the smallest permissions",
       "detail": "AI can check which ones need approval.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://docs.discord.com/developers/topics/oauth2"
     },
     {
       "title": "Build and test the bot",
       "detail": "Try it in your own server first.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://docs.discord.com/developers/quick-start/getting-started"
     },
     {
       "title": "Write a privacy policy and terms",
@@ -62,7 +65,8 @@
     {
       "title": "Verify your identity",
       "detail": "The team owner does this through Stripe.",
-      "who": "you"
+      "who": "you",
+      "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified"
     }
   ],
   "stuck": [

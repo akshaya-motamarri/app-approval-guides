@@ -42,32 +42,38 @@
     {
       "title": "Create the app",
       "detail": "Use a free HubSpot developer account.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.hubspot.com/"
     },
     {
       "title": "Choose the smallest permissions",
       "detail": "AI can list what each feature needs.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/scopes"
     },
     {
       "title": "Build the OAuth connection",
       "detail": "OAuth is the only sign-in allowed for a listing.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth"
     },
     {
       "title": "Get three real customers",
       "detail": "They must be using your app.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements"
     },
     {
       "title": "Draft the listing",
       "detail": "AI can write the text and setup guide.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements"
     },
     {
       "title": "Submit for review",
       "detail": "Reply to feedback within 60 days.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements"
     }
   ],
   "stuck": [

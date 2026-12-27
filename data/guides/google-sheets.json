@@ -42,32 +42,38 @@
     {
       "title": "Choose the smallest permission",
       "detail": "Google recommends access to picked files only.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.google.com/workspace/sheets/api/scopes"
     },
     {
       "title": "Create a project in Google Cloud",
       "detail": "Turn on the Sheets API and set up the consent screen.",
-      "who": "you"
+      "who": "you",
+      "url": "https://console.cloud.google.com/auth/overview"
     },
     {
       "title": "Add test users and try it",
       "detail": "You can add up to 100 people.",
-      "who": "you"
+      "who": "you",
+      "url": "https://support.google.com/cloud/answer/15549945"
     },
     {
       "title": "Prepare a homepage and privacy policy",
       "detail": "AI can draft both. They must sit on a domain you own.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://support.google.com/cloud/answer/13807376"
     },
     {
       "title": "Explain each permission",
       "detail": "AI can draft why your app needs it.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://support.google.com/cloud/answer/13464321"
     },
     {
       "title": "Record a demo video and submit",
       "detail": "Show the full Allow screen and how your app uses the data.",
-      "who": "you"
+      "who": "you",
+      "url": "https://support.google.com/cloud/answer/13461325"
     }
   ],
   "stuck": [

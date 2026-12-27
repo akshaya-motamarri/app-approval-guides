@@ -42,27 +42,32 @@
     {
       "title": "Create the app",
       "detail": "Use the Asana developer console.",
-      "who": "you"
+      "who": "you",
+      "url": "https://app.asana.com/0/my-apps"
     },
     {
       "title": "Choose the smallest permissions",
       "detail": "AI can list what each feature needs.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.asana.com/docs/oauth-scopes"
     },
     {
       "title": "Build the OAuth connection",
       "detail": "AI can write the sign-in and task code.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.asana.com/docs/oauth"
     },
     {
       "title": "Choose “Any workspace”",
       "detail": "This lets others connect with your link.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.asana.com/docs/manage-distribution"
     },
     {
       "title": "Ask Asana if you need a review",
       "detail": "Or submit your app to be safe.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.asana.com/docs/app-review-process"
     }
   ],
   "stuck": [

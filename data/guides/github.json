@@ -42,27 +42,32 @@
     {
       "title": "Choose the app type",
       "detail": "GitHub suggests a GitHub App instead of an OAuth app.",
-      "who": "you"
+      "who": "you",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps"
     },
     {
       "title": "Register it",
-      "detail": "Add a name, homepage and return address.",
-      "who": "you"
+      "detail": "Choose OAuth Apps. Add a name, homepage and return address (Redirect URI).",
+      "who": "you",
+      "url": "https://github.com/settings/developers"
     },
     {
       "title": "Build the OAuth connection",
       "detail": "AI can write it and handle tokens that expire.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps"
     },
     {
       "title": "Choose the smallest permissions",
       "detail": "AI can list what each feature needs.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps"
     },
     {
       "title": "Try it on a test repository",
       "detail": "Then ask company owners to approve your app.",
-      "who": "you"
+      "who": "you",
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions"
     }
   ],
   "stuck": [

@@ -47,22 +47,26 @@
     {
       "title": "Create the OAuth app",
       "detail": "An admin must do this.",
-      "who": "you"
+      "who": "you",
+      "url": "https://linear.app/settings/api/applications/new"
     },
     {
       "title": "Build the agent",
       "detail": "AI can use Linear’s guides and code library.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://linear.app/developers/agents"
     },
     {
       "title": "Make it clear it’s an AI",
       "detail": "Linear’s guidelines ask for this.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://linear.app/developers/aig"
     },
     {
       "title": "Submit to the directory",
       "detail": "Explain how it helps Linear’s users.",
-      "who": "you"
+      "who": "you",
+      "url": "https://linear.app/docs/integration-directory"
     }
   ],
   "stuck": [

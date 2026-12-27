@@ -42,7 +42,8 @@
     {
       "title": "Don’t build yet",
       "detail": "Zomato says its AI connection is only for testing.",
-      "who": "you"
+      "who": "you",
+      "url": "https://github.com/Zomato/mcp-server-manifest"
     },
     {
       "title": "Draft a message to Zomato",
@@ -57,7 +58,8 @@
     {
       "title": "Plan another choice",
       "detail": "Swiggy accepts applications from developers.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://mcp.swiggy.com/builders/"
     }
   ],
   "stuck": [

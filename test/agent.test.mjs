@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { research, misfit, ResearchError } from "../lib/agent.mjs";
+import { research, misfit, models, ResearchError } from "../lib/agent.mjs";
+import { openRouter } from "../lib/openrouter.mjs";
 import { trim, readPage, SearchLimitError } from "../lib/web.mjs";
 
 const draft = {
@@ -45,14 +46,14 @@ test("a page that fails is reported to the AI, not to the visitor", async () => 
 });
 
 test("short limits are waited out; a used-up or busy model is replaced", async (t) => {
-  process.env.GEMINI_MODELS = "m1,m2";
-  t.after(() => { delete process.env.GEMINI_MODELS; });
-  const a = setup([fail(429, "rate_limit_exceeded"), fail(503, "service_unavailable"), say(draft)]);
+  process.env.AI_MODELS = "m1,m2";
+  t.after(() => { delete process.env.AI_MODELS; });
+  const a = setup([fail(429, "rate_limit_exceeded"), say(draft)]);
   await a.run();
-  assert.deepEqual(a.sent.map((x) => x.model), ["m1", "m1", "m1"]);
-  const busy = setup([...Array(4).fill(fail(503, "service_unavailable")), say(draft)]);
+  assert.deepEqual(a.sent.map((x) => x.model), ["m1", "m1"]);
+  const busy = setup([fail(503, "service_unavailable"), fail(503, "service_unavailable"), say(draft)]);
   await busy.run();
-  assert.equal(busy.sent.at(-1).model, "m2");
+  assert.deepEqual(busy.sent.map((x) => x.model), ["m1", "m1", "m2"], "one wait, then the next model");
   // The wording Google really sends when a free day runs out, seen on 26 December 2026.
   const day = () => Object.assign(new Error("429"), { statusCode: 429, body: '{"error":{"message":"Rate limit exceeded for model m1 (limit: 20 requests per day on Free Tier).","code":"too_many_requests"}}' });
   const b = setup([day(), say(draft)]);
@@ -105,9 +106,39 @@ test("page reading finds text and useful links, and refuses unsafe addresses", a
   await assert.rejects(readPage("http://127.0.0.1/"));
 });
 
+test("the backup AI takes over when Google is busy, and speaks its own format", async (t) => {
+  process.env.AI_MODELS = "g1,maker/one:free,maker/two:free";
+  t.after(() => { delete process.env.AI_MODELS; });
+  const sent = [];
+  const answers = [
+    [429, { error: { code: 429, message: "rate limited upstream" } }], [200, { error: { code: 502, message: "down" } }],
+    [200, { choices: [{ message: { role: "assistant", content: null, reasoning_details: [{ id: "r" }], tool_calls: [{ id: "t1", type: "function", function: { name: "read", arguments: '{"url":"https://acme.example/docs"}' } }] } }] }],
+    [200, { choices: [{ message: { role: "assistant", content: "Here it is:\n```json\n" + JSON.stringify(draft) + "\n```" } }], usage: { prompt_tokens: 7, completion_tokens: 3 } }],
+  ];
+  const fetcher = async (url, o) => { sent.push(JSON.parse(o.body)); assert.equal(o.headers.authorization, "Bearer k"); const [s, b] = answers.shift(); return new Response(JSON.stringify(b), { status: s }); };
+  const r = await research("Acme", { web, pause: async () => {}, client: { interactions: { create: async () => { throw fail(503, "busy"); } } }, backup: openRouter({ key: "k", fetcher }) });
+  assert.equal(r.draft.name, "Acme");
+  assert.equal(r.usage.model, "maker/two:free");
+  assert.deepEqual(sent.map((b) => b.model), ["maker/one:free", "maker/one:free", "maker/two:free", "maker/two:free"]);
+  const m = sent[3].messages;
+  assert.deepEqual(m.map((x) => x.role), ["system", "user", "assistant", "tool"]);
+  assert.equal(m[2].reasoning_details[0].id, "r");
+  assert.equal(m[3].tool_call_id, "t1");
+  assert.match(m[3].content, /Short/);
+  assert.equal(sent[0].tools[0].function.name, "search");
+});
+
+test("backup models are used only when their key is set, before Google's older ones", (t) => {
+  t.after(() => { delete process.env.OPENROUTER_API_KEY; });
+  delete process.env.OPENROUTER_API_KEY;
+  assert.ok(!models().some((m) => m.includes("/")));
+  process.env.OPENROUTER_API_KEY = "k";
+  assert.ok(models()[2].includes("/") && models().at(-1).startsWith("gemini"));
+});
+
 test("a model that goes silent is replaced", async (t) => {
-  process.env.GEMINI_MODELS = "quiet,ok";
-  t.after(() => { delete process.env.GEMINI_MODELS; });
+  process.env.AI_MODELS = "quiet,ok";
+  t.after(() => { delete process.env.AI_MODELS; });
   const sent = [];
   const create = (body, { signal }) => { sent.push(body.model); return body.model === "ok" ? say(draft) : new Promise((_, no) => signal.addEventListener("abort", () => no(signal.reason))); };
   // AbortSignal.timeout does not keep Node running by itself, so hold it open.

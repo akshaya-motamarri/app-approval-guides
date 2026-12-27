@@ -42,17 +42,20 @@
     {
       "title": "Decide who will use it",
       "detail": "A tool for your own shop is much easier.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.etsy.com/documentation/"
     },
     {
       "title": "Create a Seller App",
       "detail": "You need an active Etsy shop.",
-      "who": "you"
+      "who": "you",
+      "url": "https://www.etsy.com/developers/register"
     },
     {
       "title": "Build the OAuth connection",
       "detail": "AI can write the sign-in and listing code.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.etsy.com/documentation/essentials/authentication/"
     },
     {
       "title": "Want to serve other sellers? Ask Etsy",
@@ -62,12 +65,14 @@
     {
       "title": "Prepare for the review",
       "detail": "Add Etsy’s trademark notice and a clear homepage.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://www.etsy.com/legal/api"
     },
     {
       "title": "Ask for Commercial Access",
       "detail": "Only if you already have a Personal App.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.etsy.com/documentation/"
     }
   ],
   "stuck": [

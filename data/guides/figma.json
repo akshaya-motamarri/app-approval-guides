@@ -42,22 +42,26 @@
     {
       "title": "Create the app",
       "detail": "It starts as a draft.",
-      "who": "you"
+      "who": "you",
+      "url": "https://www.figma.com/developers/apps"
     },
     {
       "title": "Choose private or public",
       "detail": "Private works only for your team or organisation.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.figma.com/docs/rest-api/oauth-apps/"
     },
     {
       "title": "Choose the smallest permissions",
       "detail": "AI can list what each feature needs.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.figma.com/docs/rest-api/scopes/"
     },
     {
       "title": "Build the OAuth connection",
       "detail": "AI can write the sign-in and design code.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.figma.com/docs/rest-api/oauth-apps/"
     },
     {
       "title": "Write test steps for the reviewer",
@@ -67,7 +71,8 @@
     {
       "title": "Submit for review",
       "detail": "Give the reviewer a login that works.",
-      "who": "you"
+      "who": "you",
+      "url": "https://www.figma.com/developers/apps"
     }
   ],
   "stuck": [

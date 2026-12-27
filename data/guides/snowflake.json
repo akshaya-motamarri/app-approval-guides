@@ -42,22 +42,26 @@
     {
       "title": "Get a Snowflake account",
       "detail": "You need admin rights for testing.",
-      "who": "you"
+      "who": "you",
+      "url": "https://signup.snowflake.com/"
     },
     {
       "title": "Write the setup command",
       "detail": "AI can draft it. An admin must run it.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://docs.snowflake.com/en/user-guide/oauth-custom"
     },
     {
       "title": "Build the OAuth connection",
       "detail": "AI can write the sign-in and query code.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://docs.snowflake.com/en/user-guide/oauth-snowflake-overview"
     },
     {
       "title": "Test with a normal role",
       "detail": "Admin roles are blocked by default.",
-      "who": "you"
+      "who": "you",
+      "url": "https://docs.snowflake.com/en/user-guide/oauth-snowflake-overview"
     },
     {
       "title": "Write a guide for customers’ admins",

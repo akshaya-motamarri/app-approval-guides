@@ -42,12 +42,14 @@
     {
       "title": "Choose public or private",
       "detail": "Think first. You can’t change it later.",
-      "who": "you"
+      "who": "you",
+      "url": "https://www.canva.dev/docs/connect/creating-integrations/"
     },
     {
       "title": "Create the app",
       "detail": "Use Canva’s developer portal.",
-      "who": "you"
+      "who": "you",
+      "url": "https://www.canva.com/developers/"
     },
     {
       "title": "Build the OAuth connection",
@@ -57,12 +59,14 @@
     {
       "title": "Go through the checklist",
       "detail": "AI can compare your app with Canva’s list.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://www.canva.dev/docs/connect/submission-checklist/"
     },
     {
       "title": "Submit for review",
       "detail": "Add a test login and clear steps.",
-      "who": "you"
+      "who": "you",
+      "url": "https://www.canva.dev/docs/connect/submission-checklist/"
     }
   ],
   "stuck": [

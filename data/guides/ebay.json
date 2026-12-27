@@ -42,22 +42,26 @@
     {
       "title": "Check your idea against eBay’s rules",
       "detail": "AI can compare them. A person must decide.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developer.ebay.com/join/api-license-agreement"
     },
     {
       "title": "Join the eBay Developers Program",
       "detail": "Then create your test and live keys.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developer.ebay.com/"
     },
     {
       "title": "Set up account deletion messages",
       "detail": "Or tell eBay you don’t store its data.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developer.ebay.com/marketplace-account-deletion"
     },
     {
       "title": "Build the OAuth connection",
       "detail": "AI can write the sign-in and listing code.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developer.ebay.com/develop/guides/sell/authorization"
     },
     {
       "title": "Keep a person in control",
@@ -67,7 +71,8 @@
     {
       "title": "Ask for a growth check",
       "detail": "Only if you need more use or special features.",
-      "who": "you"
+      "who": "you",
+      "url": "https://www.developer.ebay.com/api-docs/sell/static/dev-app.html"
     }
   ],
   "stuck": [

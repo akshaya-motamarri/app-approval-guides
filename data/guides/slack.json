@@ -42,32 +42,38 @@
     {
       "title": "Create the app",
       "detail": "Sign in to Slack and create it in a test workspace.",
-      "who": "you"
+      "who": "you",
+      "url": "https://api.slack.com/apps"
     },
     {
       "title": "Choose the smallest permissions",
       "detail": "AI can list what your features need.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://docs.slack.dev/reference/scopes/"
     },
     {
       "title": "Build the OAuth connection",
       "detail": "Needed before other workspaces can install it.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://docs.slack.dev/authentication/installing-with-oauth/"
     },
     {
       "title": "Get 10 active workspaces",
       "detail": "Slack asks for this before a review.",
-      "who": "you"
+      "who": "you",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide"
     },
     {
       "title": "Prepare the AI details",
       "detail": "Say which model you use and how long you keep data.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide"
     },
     {
       "title": "Submit for review",
       "detail": "Fix the feedback, then wait for the longer test.",
-      "who": "you"
+      "who": "you",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide"
     }
   ],
   "stuck": [

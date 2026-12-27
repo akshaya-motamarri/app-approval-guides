@@ -24,7 +24,7 @@
     },
     {
       "title": "Test it",
-      "note": "Use your own bases",
+      "note": "Connect your own Airtable data",
       "gate": false
     },
     {
@@ -34,25 +34,28 @@
     },
     {
       "title": "Open to everyone",
-      "note": "People choose which bases to share",
+      "note": "People choose what to share",
       "gate": false
     }
   ],
   "steps": [
     {
       "title": "Register the app",
-      "detail": "Use Airtable’s developer page.",
-      "who": "you"
+      "detail": "Sign in to Airtable first. Its register page then opens.",
+      "who": "you",
+      "url": "https://airtable.com/create/oauth"
     },
     {
       "title": "Choose the smallest permissions",
       "detail": "AI can list what each feature needs.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://airtable.com/developers/web/api/scopes"
     },
     {
       "title": "Build the OAuth connection",
       "detail": "AI can write the sign-in and data code.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://airtable.com/developers/web/guides/oauth-integrations"
     },
     {
       "title": "Save the client secret",
@@ -67,7 +70,8 @@
     {
       "title": "Add the links to your app",
       "detail": "Then other people can connect.",
-      "who": "you"
+      "who": "you",
+      "url": "https://airtable.com/create/oauth"
     }
   ],
   "stuck": [

@@ -42,32 +42,38 @@
     {
       "title": "Create a Meta developer app",
       "detail": "Add your testers as people with a role.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.facebook.com/"
     },
     {
       "title": "Build the connection",
       "detail": "AI can write it and make the test calls.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.facebook.com/docs/facebook-login/"
     },
     {
       "title": "Explain each permission",
       "detail": "AI drafts how your app uses it.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developers.facebook.com/docs/graph-api/overview/access-levels"
     },
     {
       "title": "Record a video for each permission",
       "detail": "Show the full sign-in and the feature.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.facebook.com/docs/app-review/introduction"
     },
     {
       "title": "Verify your business",
       "detail": "Meta may ask for this.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.facebook.com/docs/development/release/business-verification"
     },
     {
       "title": "Submit for App Review",
       "detail": "Watch the app’s alerts for replies.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.facebook.com/docs/app-review/introduction"
     }
   ],
   "stuck": [

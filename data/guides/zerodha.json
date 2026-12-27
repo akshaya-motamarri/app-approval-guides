@@ -42,17 +42,20 @@
     {
       "title": "Create a developer account",
       "detail": "You need an active Zerodha trading account.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.kite.trade/"
     },
     {
       "title": "Create the app",
       "detail": "The basic plan is free. Live prices cost ₹500 a month.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developers.kite.trade/"
     },
     {
       "title": "Build the sign-in and reports",
       "detail": "AI can write the code. Start with viewing only.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://kite.trade/docs/connect/v3/user/"
     },
     {
       "title": "Ask before every trade",
@@ -67,7 +70,8 @@
     {
       "title": "Get exchange approval",
       "detail": "Speak to a compliance expert first.",
-      "who": "you"
+      "who": "you",
+      "url": "https://kite.trade/terms/"
     }
   ],
   "stuck": [

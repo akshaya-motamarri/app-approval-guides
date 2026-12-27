@@ -1,4 +1,4 @@
-import { AI, aiStatus, isStop, gatesOf, verdict, toMarkdown, forAgent, factLabel } from "/format.js";
+import { AI, aiStatus, isStop, gatesOf, verdict, forAgent, factLabel, startPage, WHO, ownApp } from "/format.js";
 
 const main = document.getElementById("main");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -27,7 +27,7 @@ async function api(url, body) {
   return data;
 }
 
-const search = (value = "", hint = "App name or website") => `<div class="find"><form role="search"><div class="field"><input type="text" name="q" aria-label="App name or website" placeholder="${hint}" value="${esc(value)}" minlength="2" maxlength="120" autocomplete="off" required><kbd aria-hidden="true">/</kbd></div><button class="btn main">Get the guide</button></form><p class="alert" role="alert"></p></div>`;
+const search = (value = "", hint = "App name or website") => `<div class="find"><form role="search"><div class="field"><input type="text" name="q" aria-label="App name or website" placeholder="${hint}" value="${esc(value)}" maxlength="120" autocomplete="off" required><kbd aria-hidden="true">/</kbd></div><button class="btn main">Get the guide</button></form><p class="alert" role="alert"></p></div>`;
 // Follows the computer's setting until the visitor picks one. The choice stays in this browser.
 const isDark = () => (document.documentElement.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
 const modeButton = () => { const name = `Switch to ${isDark() ? "light" : "dark"} mode`; return `<button type="button" class="mode" aria-label="${name}" title="${name}">${isDark() ? ICON.sun : ICON.moon}</button>`; };
@@ -77,18 +77,28 @@ const TYPES = {
   "Music, photos and health": ["spotify", "google-photos", "fitbit", "strava"],
 };
 
+// One picture for every app, because the sign-in works much the same way everywhere.
+const oauthFlow = `<div class="flow"><h3>How it works, using Gmail as an example</h3><ol>${[
+  ["The person", "Clicks “Connect Gmail” in your agent."],
+  ["Google", "Asks: “Allow this app to see your email?”"],
+  ["The person", "Clicks Allow."],
+  ["Google", "Gives your agent a special key, called a token. It never shares the password."],
+  ["Your agent", "Uses their Gmail, but only for what they allowed."],
+].map(([who, what], i) => `<li class="${{ Google: "co", "Your agent": "me" }[who] ?? ""}"><small>${i + 1}. ${who}</small><p>${what}</p></li>`).join("")}</ol></div>`;
+
 async function home() {
   const me = ++view;
   paint("App approval guides", `<section class="wrap home"><h1>Get your OAuth app approved, step by step</h1><p class="big">Want people to connect apps like Gmail to your AI agent? The company behind the app may need to approve you first. Type an app to see the steps, the wait and the rules on AI agents.</p>${search()}<p>If we don’t have a guide yet, AI researches the app and writes one, usually in 2 to 5 minutes.</p>
-    <details class="learn"><summary>New to OAuth? Start here</summary><dl>
+    <details class="learn wide"><summary>New to OAuth? Start here</summary>${oauthFlow}<dl>
     <div><dt>What is OAuth?</dt><dd>It lets people connect their account to your app without giving you their password. They see what your app wants to access, and they can remove that access later.</dd></div>
+    <div><dt>Why does my AI agent need it?</dt><dd>Your agent works in other people’s private accounts, such as their Gmail. Google won’t let it in until each person says yes. OAuth is how they say yes.</dd></div>
     <div><dt>Why do I need an OAuth app?</dt><dd>You register your app with the company, such as Google. That tells the company which app is asking and what it wants to access. Sometimes you can use an app that Composio has already registered.</dd></div>
     <div><dt>Why does approval take time?</dt><dd>Some companies check your app before everyone can use it, especially if it reads private data such as emails. Others need no approval at all.</dd></div>
     <div><dt>What is Composio?</dt><dd>A service that connects AI agents to other apps. For some apps it has a shared OAuth app, so you may not need to make your own.</dd></div></dl></details></section>
     <section class="wrap" id="guides"><div class="bar"><div><h2>Or open a saved guide</h2><p class="lead">Each bar is the path from getting started to opening your agent to everyone. Yellow shows where you need approval.</p></div><div class="tabs" id="tabs">${FILTERS.map(([name], i) => `<button type="button" aria-pressed="${!i}">${name}</button>`).join("")}</div></div>
     <label class="type">Type of app <select id="type"><option>All apps</option>${Object.keys(TYPES).map((n) => `<option>${n}</option>`).join("")}</select></label>
-    <div class="key"><span><i class="g"></i>Go ahead</span><span><i class="w"></i>Approval needed</span><span><i class="a"></i>After approval</span><span><i class="s"></i>Check the rules first</span></div>
-    <div class="heads" aria-hidden="true"><span>App</span><span>Path to launch</span><span>Are AI agents allowed?</span><span>Biggest problem</span></div><div class="apps" id="apps" aria-live="polite"></div></section>`, { home: true });
+    <div class="stick"><div class="key"><span><i class="g"></i>No approval needed</span><span><i class="w"></i>Approval needed</span><span><i class="a"></i>After approval</span><span><i class="s"></i>Check the rules first</span></div>
+    <div class="heads" aria-hidden="true"><span>App</span><span>Path to launch</span><span>Are AI agents allowed?</span><span>Biggest problem</span></div></div><div class="apps" id="apps" aria-live="polite"></div></section>`, { home: true });
   const box = document.getElementById("apps");
   try {
     const guides = await api("/api/guides");
@@ -138,19 +148,28 @@ async function guide(slug) {
   if (g.outcome === "no_oauth") {
     return paint(`${g.name}: no OAuth found`, `<section class="wrap"><h1>We found no OAuth for ${esc(g.name)}</h1><p class="big">${esc(g.message)}</p><div class="acts">${plain}</div></section>${facts}`);
   }
-  const status = aiStatus(g), stop = isStop(g), gates = gatesOf(g.path), kinds = gates ? stages(gates, stop) : g.path.map(() => "a"), first = gates ? gates.indexOf(true) : -1;
-  const icon = { g: ICON.yes, w: ICON.wait, a: ICON.wait, s: ICON.some };
-  const tag = (i) => (stop && i === 0 ? "Check the rules first" : i === first ? "Approval needed" : "");
+  const status = aiStatus(g), stop = isStop(g), gates = gatesOf(g.path), kinds = gates ? stages(gates, stop) : g.path.map(() => "a");
+  const tag = { g: "No approval needed", w: "Approval needed", a: "After approval", s: "Check the rules first" };
   const item = (label, value, note) => `<div><dt>${label}</dt><dd>${esc(value)}${note ? `<small>${note}</small>` : ""}</dd></div>`;
-  paint(`Connect to ${g.name}`, `<section class="wrap"><h1>Connect your agent to ${esc(g.name)}</h1><p class="big">${esc(verdict(g) || g.summary)}</p>
-    <div class="acts"><button class="btn main" id="agent">Copy for my coding agent</button><button class="btn" id="share">Copy link</button>${plain}</div></section>
-    <section class="wrap flush"><div class="rule ${status}">${AI_ICON[status]}<b>Are AI agents allowed? ${AI[status]}</b><p>${esc(g.ai || "We found no clear rule. Read the developer terms before you build.")}</p></div>
-    <ol class="path" aria-label="Path to launch">${g.path.map((p, i) => `<li class="${kinds[i]}">${icon[kinds[i]]}<b>${esc(p.title)}</b><span>${esc(p.note)}</span>${tag(i) ? `<em>${tag(i)}</em>` : ""}</li>`).join("")}</ol>
+  const page = link(startPage(g)), name = esc(g.name), own = ownApp(g);
+  paint(`Connect to ${g.name}`, `<section class="wrap"><h1>Connect your agent to ${name}</h1><p class="big">You’re building an AI agent and want people to use it with their own ${name} account. This guide shows what to set up, whether you need approval, and what to do first.</p>
+    <div class="short"><h2>Short answer</h2><p><b>${esc(verdict(g) || g.summary)}</b>${verdict(g) ? ` ${esc(g.summary)}` : ""}</p><a class="btn main" href="#do" id="jump">Go to step 1</a></div>
     <dl class="quick">${item("Difficulty", g.difficulty)}${item("Your work", g.effort, "Our estimate")}${item("Waiting for approval", g.wait)}${item("Biggest problem", g.blocker.text, g.blocker.confirmed ? "" : "Not confirmed by a source")}</dl>
-    <div class="own">${verdict(g) ? `<p>${esc(g.summary)}</p><p class="lead">` : "<p>"}<b>Do you need your own app?</b> ${esc(g.need)}</p></div></section>
-    <section class="wrap"><div class="bar"><h2>What to do</h2><div class="tabs" id="tabs">${["All steps", "Your agent", "You"].map((n, i) => `<button type="button" aria-pressed="${!i}">${n}</button>`).join("")}</div></div><p class="lead" id="prog" aria-live="polite"></p>
-    <ol class="steps" id="steps">${g.steps.map((s, i) => `<li data-who="${s.who === "ai" ? "ai" : "you"}"><label><input type="checkbox" id="s${i}"><span><b>${i + 1}. ${esc(s.title)}</b><small>${esc(s.detail)}</small></span><span class="who ${s.who === "ai" ? "ai" : ""}">${s.who === "ai" ? "Your agent" : "You"}</span></label></li>`).join("")}</ol></section>
-    ${g.stuck.length ? `<section class="wrap"><h2>If you get stuck</h2><dl class="stuck">${g.stuck.map((s) => `<div><dt>${esc(s.problem)}</dt><dd>${esc(s.fix)}</dd></div>`).join("")}</dl></section>` : ""}${facts}`);
+    <div class="rule ${status}">${AI_ICON[status]}<b>Are AI agents allowed? ${AI[status]}</b><p>${esc(g.ai || "We found no clear rule. Read the developer terms before you build.")}</p></div>
+    <div class="own"><h2>Do you have to make your own app?</h2><p>${esc(own.why)}</p><p><b>${esc(own.answer)}</b></p>${own.choices ? `<ul class="stuck">${own.choices.map(([t, d, b], i) => `<li><small>Choice ${i + 1}</small><b>${esc(t)}</b><p>${esc(d)}</p><p>${esc(b)}</p></li>`).join("")}</ul>` : ""}</div></section>
+    <section class="wrap"><h2>The stages, from start to launch</h2><p class="lead">You go through these in order. ${gates ? `The colours show where you need approval.` : ""} The steps are further down.</p>
+    <ol class="path">${g.path.map((p, i) => `<li class="${kinds[i]}"><small>Stage ${i + 1}</small><b>${esc(p.title)}</b><span>${esc(p.note)}</span>${gates ? `<em>${tag[kinds[i]]}</em>` : ""}</li>`).join("")}</ol></section>
+    <section class="wrap" id="do"><h2>What to do, step by step</h2><p class="lead">Start at step 1 and tick each step when it’s done.${page ? ` If a page asks you to sign in, use your ${name} account or create one. If you then land somewhere else, open the link again.` : ""}</p><ul class="who-key"><li><span class="who ai">AI can help</span> Ask an AI tool that writes code, such as Claude Code or Cursor, to do most of the work.</li><li><span class="who">You do this</span> A person has to do it, such as signing in, paying or submitting.</li></ul>
+    <div class="acts">${page ? `<a class="btn" href="${page}" target="_blank" rel="noopener noreferrer">Open the official page</a>` : ""}<button class="btn main" id="agent">Copy the steps for my AI tool</button><button class="btn" id="share">Copy link</button>${plain}</div>
+    <details class="learn"><summary>What do these words mean?</summary><dl>
+    <div><dt>OAuth app</dt><dd>Your app’s registration with ${name}. It lets people connect their account without giving you their password.</dd></div>
+    <div><dt>Permissions</dt><dd>What your app may see or do in someone’s account. Ask only for what you need.</dd></div>
+    <div><dt>Client secret</dt><dd>A password for your app. Keep it private and never put it in your code.</dd></div>
+    <div><dt>Return address</dt><dd>The page on your site where people land after they click Allow. It’s also called a redirect URL, redirect URI or callback URL.</dd></div></dl></details>
+    <div class="bar"><p id="prog" aria-live="polite"></p><div class="tabs" id="tabs">${["All steps", "AI can help", "You do this"].map((n, i) => `<button type="button" aria-pressed="${!i}">${n}</button>`).join("")}</div></div>
+    <ol class="steps" id="steps">${g.steps.map((s, i) => `<li data-who="${s.who === "ai" ? "ai" : "you"}"><label><input type="checkbox" id="s${i}"><span><b>${i + 1}. ${esc(s.title)}</b><small>${esc(s.detail)}</small>${link(s.url) ? `<a href="${link(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open the page for step ${i + 1}: ${esc(s.title)}">Open the page</a>` : ""}</span><span class="who ${s.who === "ai" ? "ai" : ""}">${WHO(s)}</span></label></li>`).join("")}</ol></section>
+    ${g.stuck.length ? `<section class="wrap"><h2>Common problems and how to fix them</h2><p class="lead">You may not run into these. Come back here if something goes wrong.</p><dl class="stuck">${g.stuck.map((s) => `<div><dt><small>Problem</small>${esc(s.problem)}</dt><dd><small>How to fix it</small>${esc(s.fix)}</dd></div>`).join("")}</dl></section>` : ""}${facts}`);
+  document.getElementById("jump").onclick = (e) => { e.preventDefault(); document.getElementById("do").scrollIntoView(); document.getElementById("s0")?.focus({ preventScroll: true }); };
   document.getElementById("share").onclick = (e) => copy(e.currentTarget, location.origin + location.pathname);
   document.getElementById("agent").onclick = (e) => copy(e.currentTarget, forAgent(g));
   const tabs = [...document.querySelectorAll("#tabs button")];
@@ -158,8 +177,7 @@ async function guide(slug) {
   // Ticks are remembered in this browser only.
   const key = `steps:${g.slug}:${g.checkedOn}`, boxes = [...document.querySelectorAll("#steps input")];
   try { JSON.parse(localStorage.getItem(key) ?? "[]").forEach((v, i) => { if (boxes[i]) boxes[i].checked = v; }); } catch { /* storage off */ }
-  const helped = g.steps.filter((s) => s.who === "ai").length;
-  const count = () => { document.getElementById("prog").textContent = `${boxes.filter((b) => b.checked).length} of ${boxes.length} steps done. ${helped ? `Your agent can do most of the work in ${helped} of them.` : ""} You sign in, pay and submit yourself.`; };
+  const count = () => { document.getElementById("prog").textContent = `${boxes.filter((b) => b.checked).length} of ${boxes.length} steps done`; };
   document.getElementById("steps").onchange = () => { count(); try { localStorage.setItem(key, JSON.stringify(boxes.map((b) => b.checked))); } catch { /* storage off */ } };
   count();
 }

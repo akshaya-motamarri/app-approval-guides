@@ -42,17 +42,20 @@
     {
       "title": "Decide: one store or many?",
       "detail": "You can’t change this later. Many stores means “public distribution”.",
-      "who": "you"
+      "who": "you",
+      "url": "https://shopify.dev/docs/apps/launch/distribution"
     },
     {
       "title": "Create the app and a development store",
       "detail": "You can test with customer data here before review.",
-      "who": "you"
+      "who": "you",
+      "url": "https://dev.shopify.com/dashboard"
     },
     {
       "title": "Build the three required privacy messages",
       "detail": "AI can write the code that handles customer data requests and deletions.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://shopify.dev/docs/apps/build/compliance/privacy-law-compliance"
     },
     {
       "title": "Ask for customer data access",
@@ -62,7 +65,8 @@
     {
       "title": "Pay the App Store registration fee",
       "detail": "A one-time $19 per Partner account.",
-      "who": "you"
+      "who": "you",
+      "url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share"
     },
     {
       "title": "Prepare your listing and test instructions",

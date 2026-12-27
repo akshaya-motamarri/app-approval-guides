@@ -42,7 +42,8 @@
     {
       "title": "Build the agent on your computer",
       "detail": "AI can follow Swiggy’s guides, made for coding agents.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://mcp.swiggy.com/builders/docs/start/developer/"
     },
     {
       "title": "Always confirm the order",
@@ -57,17 +58,20 @@
     {
       "title": "Apply for access",
       "detail": "Send the video and your return address.",
-      "who": "you"
+      "who": "you",
+      "url": "https://mcp.swiggy.com/builders/access/"
     },
     {
       "title": "Test on Swiggy’s test system",
       "detail": "It must run well for at least 48 hours.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://mcp.swiggy.com/builders/docs/operate/access/"
     },
     {
       "title": "Go live",
       "detail": "Tell Swiggy a week before any big launch.",
-      "who": "you"
+      "who": "you",
+      "url": "https://mcp.swiggy.com/builders/docs/operate/access/"
     }
   ],
   "stuck": [

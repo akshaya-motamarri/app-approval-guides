@@ -42,22 +42,26 @@
     {
       "title": "Create a Power-Up",
       "detail": "This is Trello’s name for an app.",
-      "who": "you"
+      "who": "you",
+      "url": "https://trello.com/power-ups/admin"
     },
     {
       "title": "Get your API key",
       "detail": "Find it in the Power-Up’s settings.",
-      "who": "you"
+      "who": "you",
+      "url": "https://trello.com/power-ups/admin"
     },
     {
       "title": "Build the connection",
       "detail": "AI can write the Allow page link and the code.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/authorization/"
     },
     {
       "title": "Choose the smallest access",
       "detail": "Ask only to read if you don’t change boards.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/authorization/"
     },
     {
       "title": "Try it on a test board",

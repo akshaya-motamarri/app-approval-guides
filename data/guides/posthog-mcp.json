@@ -42,7 +42,8 @@
     {
       "title": "Write the app description file",
       "detail": "AI can write it: your app’s name, website and return addresses.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://posthog.com/docs/api/oauth"
     },
     {
       "title": "Put the file on your website",
@@ -52,12 +53,14 @@
     {
       "title": "Build the connection",
       "detail": "AI can read PostHog’s published settings and write the code.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://posthog.com/docs/api/oauth"
     },
     {
       "title": "Connect your own account",
       "detail": "Log in and click Allow to check that it works.",
-      "who": "you"
+      "who": "you",
+      "url": "https://posthog.com/docs/model-context-protocol"
     }
   ],
   "stuck": [

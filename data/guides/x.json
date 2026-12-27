@@ -42,27 +42,32 @@
     {
       "title": "Create a developer account",
       "detail": "Sign in with your X account and accept the terms.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developer.x.com/"
     },
     {
       "title": "Buy credits",
       "detail": "Set a small budget first.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developer.x.com/"
     },
     {
       "title": "Estimate your costs",
       "detail": "AI can work it out from the price list.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://docs.x.com/x-api/getting-started/pricing"
     },
     {
       "title": "Build the OAuth connection",
       "detail": "AI can write the sign-in and posting code.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://docs.x.com/fundamentals/authentication/oauth-2-0/overview"
     },
     {
       "title": "Label bot accounts",
       "detail": "Say it is a bot and who runs it.",
-      "who": "you"
+      "who": "you",
+      "url": "https://docs.x.com/developer-terms/policy"
     }
   ],
   "stuck": [

@@ -42,12 +42,14 @@
     {
       "title": "Check your idea against Uber’s rules",
       "detail": "Comparing Uber with other ride apps is not allowed.",
-      "who": "ai"
+      "who": "ai",
+      "url": "https://developer.uber.com/docs/riders/terms-of-use"
     },
     {
       "title": "Create the app",
       "detail": "Use the Uber developer dashboard.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developer.uber.com/dashboard/"
     },
     {
       "title": "Build and test it",
@@ -67,7 +69,8 @@
     {
       "title": "Ask for Full Access",
       "detail": "Send a video or screenshots of your finished app.",
-      "who": "you"
+      "who": "you",
+      "url": "https://developer.uber.com/docs/riders/guides/scopes"
     }
   ],
   "stuck": [
